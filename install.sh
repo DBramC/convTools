@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Adds convTools to your shell: appends ONE marked block to ~/.zshrc or ~/.bashrc, and changes nothing else.
+# The file as it was before is kept in ~/.convTools/backup/.
 #   ~/.convTools/install.sh          for the shell in $SHELL
 #   ~/.convTools/install.sh bash     or name it: zsh | bash
 # Running it again does nothing. ~/.convTools/uninstall.sh takes the block out.
@@ -40,7 +41,10 @@ block() { cat <<END_OF_TEXT
 END_OF_TEXT
 }
 
-backup=$rc.convtools-backup-$(date +%Y%m%d-%H%M%S)
+# The rc as it was, in ~/.convTools/backup/ (git ignores it), so the home folder gets no extra files
+name=${rc##*/}
+mkdir -p "$dir/backup"
+backup=$dir/backup/${name#.}-before-install-$(date +%Y%m%d-%H%M%S)
 [[ -e $backup ]] && backup+=.$$   # two runs in the same second keep both backups
 cp -p "$rc" "$backup"
 

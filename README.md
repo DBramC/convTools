@@ -21,6 +21,10 @@ The sheets are a help to learn and to remember, not the only source: every long 
 
 It works on any Linux with zsh or bash, and needs only `cat`, `awk` and `less`. With [kitty](https://sw.kovidgoyal.net/kitty/), `refs <sheet>` opens a new window.
 
+## How it started
+
+It started with one sheet, `convcommit`: the rules of [Conventional Commits](https://www.conventionalcommits.org), one word away while writing a commit message. That way of working (the rules of a thing, printed next to your work when you need them) grew into more: the commands of a tool, the keys of a program, the knowledge behind a topic, and a full sheet for each. The knowledge kind is still called `conv` after it, and that sheet is `commitconv` today.
+
 ## Commands
 
 ```
@@ -45,25 +49,47 @@ The short ones fit on one screen. Every topic has a `Rules` sheet, and every she
 
 ## Install
 
+You need zsh or bash, and git.
+
+**1. Get the sheets.** Clone the repo into `~/.convTools`, in the language you want:
+
 ```bash
-git clone https://github.com/DBramC/convTools ~/.convTools               # English
-git clone -b greek https://github.com/DBramC/convTools ~/.convTools      # Greek
+git clone https://github.com/DBramC/convTools ~/.convTools             # English
+git clone -b greek https://github.com/DBramC/convTools ~/.convTools    # Greek
+```
+
+**2. Add it to your shell.**
+
+```bash
 ~/.convTools/install.sh
 ```
 
-Open a new terminal and type `refs`. Update with `git -C ~/.convTools pull`.
+This adds a few marked lines at the end of `~/.zshrc`, or of `~/.bashrc` if your shell is bash (`~/.convTools/install.sh bash` to choose). Nothing else in the file changes. A copy of the file as it was goes to `~/.convTools/backup/`.
+
+**3. Try it.** Open a new terminal and type `refs`: the list of all sheets. Then type a name from the list, e.g. `dockerref`.
+
+**Update:** `git -C ~/.convTools pull`
+
+**Uninstall:**
+
+```bash
+~/.convTools/uninstall.sh    # takes those lines out of your rc, nothing else
+rm -rf ~/.convTools          # deletes the sheets, and the backups in it
+```
 
 | Branch | Language |
 |---|---|
 | `main` | English |
 | `greek` | Greek, with the technical terms in English |
 
+**Why `~/.convTools`, with a dot?** A folder whose name starts with a dot is hidden, so your home folder stays uncluttered: `ls ~` does not show it. Everything of the tool is in it, the backups too: it adds no other file to your home.
+
 ## Scripts
 
 | File | What it does |
 |---|---|
-| `install.sh` | Appends one marked block to `~/.zshrc` or `~/.bashrc` (`install.sh bash` to choose). The block only sources `convtools.zsh` or `convtools.bash`, so a `git pull` updates everything. It keeps a backup first, and does nothing if the block is already there. |
-| `uninstall.sh` | Deletes that block and nothing else, from its start line to its end line, after a backup. If the block looks broken it changes nothing and tells you. The sheets stay in `~/.convTools`. |
+| `install.sh` | Appends one marked block to `~/.zshrc` or `~/.bashrc` (`install.sh bash` to choose). The block only sources `convtools.zsh` or `convtools.bash`, so a `git pull` updates everything. It keeps a copy of the file first, in `~/.convTools/backup/`, and does nothing if the block is already there. |
+| `uninstall.sh` | Deletes that block and nothing else, from its start line to its end line, after a copy in `~/.convTools/backup/`. If the block looks broken it changes nothing and tells you. The sheets stay in `~/.convTools`. |
 | `convtools.zsh`, `convtools.bash` | Make an alias of every sheet, and the `refs` command. |
 | `catalog.awk` | Sorts and filters the catalog for `refs`. |
 | `check.py` | Checks every sheet against `convRules.md`. Needs Python 3, only if you write sheets. |
