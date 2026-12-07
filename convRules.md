@@ -11,7 +11,9 @@ python3 ~/.convTools/check.py dockerref  # one sheet
 
 It must print `OK`. The rest (what goes in a sheet, the style) is for the writer.
 
-**Want a different format?** Change this file, then the same numbers or words in `check.py` (`MAX_COLS`, `TABLE_COLS`, `MAX_LINES`, `WORDS`), then bring the sheets in line until `check.py` prints `OK` again.
+This file is the source. A language branch also has it translated as `<language>convRules.md` (`greekconvRules.md` on `greek`): it says the same, with examples in that language.
+
+**Want a different format?** Change this file (and its translations), then the same numbers or words in `check.py` (`MAX_COLS`, `TABLE_COLS`, `MAX_LINES`, `WORDS`), then bring the sheets in line until `check.py` prints `OK` again.
 
 ## 1. Names
 

@@ -78,6 +78,8 @@ Sheets follow **`convRules.md`**: names, the layout of each kind, tables, and th
 
 Want a different format for your own copy? Change `convRules.md`, and the same numbers or words in `check.py`.
 
+Want the sheets in another language? It becomes a new branch, with its own `<language>convRules.md`: [`AGENTS.md`](AGENTS.md) has the steps.
+
 **Working with an AI agent?** [`AGENTS.md`](AGENTS.md) tells it how to add or remove a topic, how to check commands on the machine first, and how the two branches stay in step.
 
 ## License
