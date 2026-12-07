@@ -28,7 +28,7 @@ Commands: opentofuref
   main.tf  variables.tf  outputs.tf  versions.tf  terraform.tfvars
 
   terraform {                            # the name of the block, not a tool
-    required_version = ">= 1.10"
+    required_version = ">= 1.10"              # versions change: check online
     required_providers {
       aws = { source = "hashicorp/aws", version = "~> 6.0" }
     }

@@ -111,6 +111,7 @@ Commands: helmref | See also: kubectlRules
   helm search repo postgres --versions      every version
   helm search hub postgres                  on Artifact Hub
   helm install db oci://registry-1.docker.io/bitnamicharts/postgresql
+  (chart sources and their terms change: check them online)
   helm registry login ghcr.io
   helm push mychart-0.1.0.tgz oci://ghcr.io/alice
 

@@ -178,6 +178,7 @@ They fit on one screen, to print next to your work.
 - **A warning** is `!` and a few words: `(the data is lost!)`.
 - **Examples** use neutral names: `alice`, `web`, `shop`, `app:1.0`, `example.com`. Never a real person's username, host or token.
 - **True on the machine:** check every command and key on a real machine (`<tool> --help`, `bindkey`, `bind -P`) instead of writing from memory. When a flag was renamed in a new version, write the new one and, once, the old one in parentheses.
+- **Things that change:** versions, dates, limits and durations change over time. Check them with an internet search before you write them, and add a few words saying so: `# versions change: check online`.
 
 ## 8. The catalog: `refs`
 

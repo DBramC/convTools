@@ -151,6 +151,7 @@ Every line of a sheet must be true **on this machine**. Never write from memory 
 | what is installed | `which <tool>`, `<tool> --version` |
 
 - When a flag was renamed in a new version (e.g. Helm 4 renamed `--atomic` to `--rollback-on-failure`), write the new one and, once, the old one in parentheses.
+- **Things that change:** versions (of tools, providers, modules, API versions), dates (a release, a retirement), limits and durations (e.g. certificate lifetimes), and the state of a project or a chart repository change over time. Check each one with a web search before you write it, as well as claims about a tool that is not installed here and every link. In the sheet, add a few words saying it changes and should be checked online: `# versions change: check online`. When you update a sheet, search again.
 - When a tool is not installed and you cannot check it, tell the user when you finish.
 
 ## 6. New topic, step by step

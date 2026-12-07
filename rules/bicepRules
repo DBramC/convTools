@@ -101,6 +101,7 @@ Commands: bicepref
 
   From the registry:
     module st 'br/public:avm/res/storage/storage-account:0.9.0' = { … }
+  API (@2023-05-01) and module versions change: check them online.
   In another scope:    scope: resourceGroup('rg-shared')
   A Key Vault secret as a param:  dbPassword: kv.getSecret('db-pass')
 

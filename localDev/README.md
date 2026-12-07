@@ -26,6 +26,7 @@ The templates have a dot in their names, so they never become aliases and `check
 3. **Fill them in.**
    - Replace `TOPIC` with the topic in capitals and `topic` with the topic name (`mytoolRules`).
    - Replace every `<…>` with your text.
+   - Versions, dates and limits change over time: check them with an internet search, and mark them as changing (`# versions change: check online`).
    - In the link lines, keep only the sheets that exist: a short sheet starts with `Everything: <topic>Rules`, and the `Rules` sheet names every short sheet of the topic. Delete `See also` if you have nothing to point to.
    - The `═` line under a heading is exactly as long as the heading.
    - Tables stay 73 columns wide: write inside a cell and pad it with spaces up to the next `│`. Text that does not fit goes on in the next row.

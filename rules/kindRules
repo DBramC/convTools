@@ -39,7 +39,7 @@ Commands: kindref | See also: kubectlRules
 
   kind create cluster -n dev --config kind-config.yaml
   Another Kubernetes version:  --image kindest/node:v1.33.1
-  (the versions: in kind's releases on GitHub)
+  (versions change: check kind's releases on GitHub)
 
 3. Your own images
 ══════════════════

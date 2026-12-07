@@ -14,7 +14,7 @@ TLS · what to know
 │ CA               │ an authority that signs certs (Let's Encrypt)      │
 │ chain            │ the server's cert → intermediate → root CA         │
 │ self-signed      │ signed by itself: others do not trust it           │
-│ Let's Encrypt    │ free, expires in 90 days: renew automatically      │
+│ Let's Encrypt    │ free, 90 days for now (check online): auto-renew   │
 │ cert-manager     │ issues and renews certificates in Kubernetes       │
 │ mTLS             │ the client shows a certificate too                 │
 └──────────────────┴────────────────────────────────────────────────────┘
