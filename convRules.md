@@ -25,6 +25,7 @@ A sheet's file name is **topic + kind**, and the kind decides the layout.
 | `conv` | short: knowledge, the concepts and the mistakes to recognize | at most 40 lines |
 | `Rules` | long: everything about the topic | at most 200 lines |
 
+- The repo keeps each sheet in the folder of its kind: `keys/`, `ref/`, `conv/`, `rules/` (`dockerref` → `ref/dockerref`, `dockerRules` → `rules/dockerRules`). `local/` is flat. The root has no sheets.
 - Every topic has **one** `Rules` sheet and one or more short sheets. A short sheet may belong to another topic's `Rules` (`kubectlref` → `kubectlRules`, `k8sconv` → `k8sRules`).
 - `Rules` always with a capital R.
 - No dot in the name: a file with a dot (`README.md`, `check.py`) is not a sheet and gets no alias.

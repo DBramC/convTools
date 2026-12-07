@@ -34,14 +34,14 @@ refs <topic><kind>…              open sheets in a new terminal, in less (:n ne
 
 A sheet's name is a topic and a kind: `docker` + `ref` = `dockerref`.
 
-| Kind | What it is | Examples |
-|---|---|---|
-| `keys` | short: the keys of a program | `termkeys`, `vimkeys`, `k9skeys` |
-| `ref` | short: the commands of a tool | `dockerref`, `gitref`, `kubectlref` |
-| `conv` | short: knowledge, the concepts and the errors to recognize | `netconv`, `yamlconv`, `commitconv` |
-| `Rules` | long: everything about the topic | `dockerRules`, `k8sRules` |
+| Kind | Folder | What it is | Examples |
+|---|---|---|---|
+| `keys` | [`keys/`](keys) | short: the keys of a program | `termkeys`, `vimkeys`, `k9skeys` |
+| `ref` | [`ref/`](ref) | short: the commands of a tool | `dockerref`, `gitref`, `kubectlref` |
+| `conv` | [`conv/`](conv) | short: knowledge, the concepts and the errors to recognize | `netconv`, `yamlconv`, `commitconv` |
+| `Rules` | [`rules/`](rules) | long: everything about the topic | `dockerRules`, `k8sRules` |
 
-The short ones fit on one screen. Every topic has a `Rules` sheet, and every sheet names the ones to read next.
+The short ones fit on one screen. Every topic has a `Rules` sheet, and every sheet names the ones to read next. The catalog, `refs`, is at the root with the docs and the scripts.
 
 ## Install
 

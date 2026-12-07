@@ -1,9 +1,9 @@
 # convTools: instructions for agents
 
-`~/.convTools` is a git repo of cheat sheets in plain text, to read in the terminal. It is a generic tool: it works on any Linux with zsh or bash and needs only `cat`, `awk` and `less` (and kitty, if there is one). Every file without a dot in its name becomes an alias of the same name that prints it:
+`~/.convTools` is a git repo of cheat sheets in plain text, to read in the terminal. It is a generic tool: it works on any Linux with zsh or bash and needs only `cat`, `awk` and `less` (and kitty, if there is one). The sheets are in four folders, one per kind (`keys/`, `ref/`, `conv/`, `rules/`), and every sheet becomes an alias of the same name that prints it:
 
 ```
-dockerref             prints ~/.convTools/dockerref
+dockerref             prints ~/.convTools/ref/dockerref
 dockerref gitref      prints both, one after the other
 refs                  the catalog, printed from the top of the screen
 refs conv             only the topics with a conv sheet (same for keys, ref). Plain refs
@@ -104,8 +104,8 @@ A sheet that lists keys that do not exist on the user's machine is worse than no
 
 ```
 ~/.convTools/
-  dockerref, gitRules, …     the repo: true everywhere
-  local/                     the user's, outside git
+  ref/dockerref, rules/gitRules, …   the repo: true everywhere
+  local/                     the user's, outside git, flat (no kind folders)
     i3keys, i3Rules          one setup: their keys, their config
     termkeys                 same name as a generic sheet: this one wins
     refs                     their rows in the catalog, their aliases
@@ -138,7 +138,7 @@ Every line of a sheet must be true **on this machine**. Never write from memory 
 
 1. Choose the kind and the name (`convRules.md` §1), and whether it is generic (repo) or personal (`local/`, §4). Ask the user before you make a topic they did not ask for.
 2. Check the tool on the machine (§5).
-3. Write the short sheet(s) and the `Rules` sheet in `~/.convTools/` or `~/.convTools/local/`, in the layout of `convRules.md`. Link related topics both ways.
+3. Write the short sheet(s) and the `Rules` sheet in the folder of their kind (`~/.convTools/ref/dockerref`, `~/.convTools/rules/dockerRules`) or in `~/.convTools/local/`, in the layout of `convRules.md`. Link related topics both ways.
 4. Add one row to `refs` (generic) or `local/refs` (personal), in the right group (`convRules.md` §8).
 5. Run `python3 ~/.convTools/check.py`: it must print `OK`.
 6. Try it in a new shell: `zsh -ic '<short>; <long>; refs; refs <kind>'`. The rc needs no change: the alias makes itself.
@@ -157,7 +157,7 @@ To remove only one kind (e.g. `dnsref`, keeping `dnsconv`): delete only that fil
 
 ## 8. Files that are not sheets
 
-Every one has a dot in its name, so it gets no alias. A new helper file needs a dot in its name too.
+The root holds only these: the sheets are in `keys/`, `ref/`, `conv/`, `rules/` and `local/`, and only files there become aliases. Keep a dot in the name of a new helper file anyway, so it can never be taken for a sheet.
 
 | File | What it is |
 |---|---|
@@ -171,5 +171,6 @@ Every one has a dot in its name, so it gets no alias. A new helper file needs a 
 | `install.sh` | appends the block to the shell's rc (§3) |
 | `uninstall.sh` | takes it out, and only it (§3) |
 | `check.py` | checks sheets and catalog against `convRules.md`. Needs Python 3, only to write sheets |
+| `keys/`, `ref/`, `conv/`, `rules/` | the sheets, one folder per kind (`rules/` holds the `Rules` sheets) |
 | `.gitignore` | keeps `local/` out of the repo |
 | `local/` | the personal sheets and `local/refs` (§4), outside git |
