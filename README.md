@@ -100,6 +100,8 @@ rm -rf ~/.convTools          # deletes the sheets, and the backups inside it
 
 Put them in `~/.convTools/local/`, which git ignores: they become aliases like the others, a sheet there takes precedence over a repo sheet with the same name, and `git pull` never touches them. Rows in `local/refs` are added to the catalog.
 
+To write a sheet by hand, start from the templates in [`localDev/`](localDev): one per kind, with the steps in its README.
+
 ## Contributing
 
 Sheets follow **`convRules.md`**: names, the layout of each kind, tables, and the catalog. Agents read it too, so a sheet written by hand and one written by an agent look the same. Run `python3 check.py` before a pull request: it must print `OK`.

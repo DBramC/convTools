@@ -1,0 +1,40 @@
+# Writing a sheet by hand
+
+These are templates for people who write their own sheets without an AI agent. An agent follows [`AGENTS.md`](../AGENTS.md) instead; the result is the same, because both follow [`convRules.md`](../convRules.md).
+
+| Template | Copy it to | For |
+|---|---|---|
+| `template.keys` | `<topic>keys` | the keys of a program |
+| `template.ref` | `<topic>ref` | the commands of a tool |
+| `template.conv` | `<topic>conv` | knowledge: concepts and errors to recognize |
+| `template.Rules` | `<topic>Rules` | everything about the topic; every topic has one |
+
+The templates have a dot in their names, so they never become aliases and `check.py` skips them.
+
+## Steps
+
+1. **Choose a topic and the kinds.** The topic is lowercase letters and digits (`docker`, `k8s`). Check that it is not a command already: `type <topic>`.
+2. **Copy the templates.** Your own sheets go in `local/`, which git ignores. A sheet for the repo goes in the folder of its kind.
+
+   ```bash
+   cd ~/.convTools
+   cp localDev/template.ref   local/mytoolref        # your own
+   cp localDev/template.Rules local/mytoolRules
+   cp localDev/template.ref   ref/mytoolref          # for the repo: ref/, keys/, conv/, rules/
+   ```
+
+3. **Fill them in.**
+   - Replace `TOPIC` with the topic in capitals and `topic` with the topic name (`mytoolRules`).
+   - Replace every `<…>` with your text.
+   - In the link lines, keep only the sheets that exist: a short sheet starts with `Everything: <topic>Rules`, and the `Rules` sheet names every short sheet of the topic. Delete `See also` if you have nothing to point to.
+   - Tables stay 73 columns wide: write inside a cell and pad it with spaces up to the next `│`. Text that does not fit goes on in the next row.
+4. **Add the catalog row**, in `local/refs` for your own sheets or in `refs` for the repo. The kinds have fixed places (`convRules.md` §8):
+
+   ```
+     mytool    │       ref        │ what it is, at most 40 characters
+   ```
+
+5. **Check it:** `python3 ~/.convTools/check.py` must print `OK`. If not, it names the file, the line and the rule.
+6. **Use it:** open a new terminal, then `mytoolref`, `refs`, `refs mytoolref`.
+
+To send a sheet to the repo, open a pull request with the sheet(s) and the catalog row. Sheets go into both branches, each in its language (`AGENTS.md` §1); if you can write only one, say so in the pull request.

@@ -1,0 +1,15 @@
+TOPIC · what to know
+
+  Everything: topicRules | Commands: topicref | See also: otherconv
+  <What the topic is about, in one sentence. Two lines at most.>
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ <term>           │ <what it is, in a few words>                       │
+│ <error message>  │ <what it means, and what to check>                 │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  <a small diagram or example, indented by 2:  client ──▶ server>
+
+  <2 to 4 lines of notes: the mistakes to recognize, where to look next>

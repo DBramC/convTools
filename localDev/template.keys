@@ -1,0 +1,15 @@
+TOPIC · keys
+
+  Everything: topicRules | See also: otherkeys
+  <What the program is, in one sentence. Two lines at most.>
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Keys             │ What it does                                       │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ Ctrl+a / Ctrl+e  │ <what the first / the second does>                 │
+│ <keys>           │ <what they do>                                     │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ <keys>           │ <the next group>                                   │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  <2 to 4 lines of notes: where the keys are set, a warning>

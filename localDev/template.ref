@@ -1,0 +1,16 @@
+TOPIC · commands
+
+  Everything: topicRules | Knowledge: topicconv | See also: otherref
+  <What the tool does, in one sentence. Two lines at most.>
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ <command>                        │ <what it does>                     │
+│ <a long command> \               │ <text that does not fit goes on    │
+│   <the rest of it>               │ in the next row, first cell empty> │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ <a command of the next group>    │ <what it does>                     │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  <2 to 4 lines of notes: a flag, a warning, where to look next>

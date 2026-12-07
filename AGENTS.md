@@ -24,14 +24,14 @@ Read this whole file, and `convRules.md`, before you change or add anything. **`
 
 ## 1. Branches
 
-| Branch | Sheets, `refs`, `README.md` | Only on this branch | Everything else |
+| Branch | Sheets, `refs`, `README.md`, `localDev/` | Only on this branch | Everything else |
 |---|---|---|---|
 | `main` | English | | English |
 | `greek` | Greek, technical terms in English | `greekconvRules.md` | the same files as `main` |
 
-- The two branches differ **only in the sheets, `refs`, `README.md`, and the translated rules**: they are in the branch's language. `AGENTS.md`, `convRules.md`, `LICENSE.md`, the scripts, `convtools.zsh`, `convtools.bash`, `catalog.awk` and `check.py` are the same in both, in English.
+- The two branches differ **only in the sheets, `refs`, `README.md`, `localDev/` (the templates), and the translated rules**: they are in the branch's language. `AGENTS.md`, `convRules.md`, `LICENSE.md`, the scripts, `convtools.zsh`, `convtools.bash`, `catalog.awk` and `check.py` are the same in both, in English.
 - A change to a shared file is made on `main` and merged into `greek` (`git checkout greek && git merge main`). Shared files merge cleanly, because they never differ between the branches; only `README.md` stops at a conflict (next point).
-- If the merge also touches sheets (they changed on both branches), keep the branch's own version of every sheet, `refs` and `README.md` before you commit the merge: `git checkout HEAD -- keys ref conv rules refs README.md`. Otherwise git can merge English lines into a Greek sheet. Then check that no line 1 uses the other language's title.
+- If the merge also touches sheets (they changed on both branches), keep the branch's own version of every sheet, `refs` and `README.md` before you commit the merge: `git checkout HEAD -- keys ref conv rules refs README.md localDev`. Otherwise git can merge English lines into a Greek sheet. Then check that no line 1 uses the other language's title.
 - `README.md` says the same in both languages. Change it on `main`, then write the same change in Greek on `greek`: the merge stops at a conflict in `README.md`, resolve it with the Greek text. Keep the kinds (`keys`, `ref`, `conv`, `Rules`), commands, file names and technical terms in English.
 - `convRules.md` is the source of the rules. `greekconvRules.md` is its Greek translation, on `greek` only, for people who write Greek sheets. A change to `convRules.md` (on `main`) is written in Greek in `greekconvRules.md` too (on `greek`), in the same commit as the merge. If the two ever disagree, `convRules.md` wins.
 - A new or changed sheet goes into both branches, each in its language, with the same layout, the same tables and the same lines where possible. If you can write only one language, write it and tell the user that the other branch still needs it.
@@ -46,7 +46,8 @@ If someone wants the tool in another language, it becomes a new branch, made lik
 3. On the new branch, translate:
    - every sheet, with the same layout, tables and names. Topic names, kinds (`keys`, `ref`, `conv`, `Rules`), commands and technical terms stay in English;
    - `refs`: its header and synopsis, and the descriptions of the rows (at most 40 characters);
-   - `README.md`.
+   - `README.md`;
+   - `localDev/`: the templates and their `README.md`, with the same layout.
 4. Create **`<language>convRules.md`** at the root (`germanconvRules.md`): `convRules.md` translated, with its examples taken from the translated sheets. It exists only on that branch, like `greekconvRules.md` on `greek`.
 5. `python3 check.py` must print `OK`. Push the branch, and add it to the branch tables of this file and of `README.md` in every branch.
 
@@ -154,6 +155,8 @@ Every line of a sheet must be true **on this machine**. Never write from memory 
 
 ## 6. New topic, step by step
 
+People who write without an agent follow `localDev/README.md` and copy the templates in `localDev/`. You do the same steps, and you may start from the templates too.
+
 1. Choose the kind and the name (`convRules.md` §1), and whether it is generic (repo) or personal (`local/`, §4). Ask the user before you make a topic they did not ask for.
 2. Check the tool on the machine (§5).
 3. Write the short sheet(s) and the `Rules` sheet in the folder of their kind (`~/.convTools/ref/dockerref`, `~/.convTools/rules/dockerRules`) or in `~/.convTools/local/`, in the layout of `convRules.md`. Link related topics both ways.
@@ -190,6 +193,7 @@ The root holds only these: the sheets are in `keys/`, `ref/`, `conv/`, `rules/` 
 | `uninstall.sh` | takes it out, and only it (§3) |
 | `check.py` | checks sheets and catalog against `convRules.md`. Needs Python 3, only to write sheets |
 | `<language>convRules.md` | `convRules.md` translated, only on that language's branch (`greekconvRules.md` on `greek`, §1) |
+| `localDev/` | a template per kind (`template.ref` …) and `README.md`: how to write a sheet by hand, without an agent. In the branch's language |
 | `keys/`, `ref/`, `conv/`, `rules/` | the sheets, one folder per kind (`rules/` holds the `Rules` sheets) |
 | `.gitignore` | keeps `local/` and `backup/` out of the repo |
 | `backup/` | copies of the rc from before install.sh and uninstall.sh changed it, outside git |

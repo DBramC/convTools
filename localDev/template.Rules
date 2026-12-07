@@ -1,0 +1,24 @@
+TOPIC · everything
+Keys: topickeys | Commands: topicref | Knowledge: topicconv
+
+1. How it works
+═══════════════
+
+  <a small diagram:  input ──▶ step ──▶ result>
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ <term>           │ <what it is>                                       │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+2. <Title>
+══════════
+
+  <commands or options in a table, examples indented by 2,
+  the common mistakes and how to debug them>
+
+3. More
+═══════
+
+  <man page> | <official docs> | <a book or a site>
