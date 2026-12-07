@@ -6,12 +6,12 @@ NETWORKING · εντολές
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Εντολή                           │ Τι δείχνει                         │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ip -br a                         │ οι IP μου, μία γραμμή ανά κάρτα    │
+│ ip -br a                         │ οι IP, μία γραμμή ανά κάρτα        │
 │ ip r                             │ routes: default via = gateway      │
-│ ss -tulpn                        │ ποια ports ακούνε, και ποιο process│
+│ ss -tulpn                        │ ποια ports ακούνε και ποιο process │
 │ sudo lsof -i :8080               │ ποιος κρατάει το port 8080         │
-│ ping -c 3 10.0.1.15              │ φτάνω; (κάποιοι κόβουν το ping)    │
-│ traceroute example.com           │ από ποιους routers περνάω          │
+│ ping -c 3 10.0.1.15              │ απαντάει; (κάποιοι κόβουν το ping) │
+│ traceroute example.com           │ οι routers στη διαδρομή            │
 │ nc -zv host 5432                 │ είναι ανοιχτό το port;             │
 │ curl -v http://host:8080/health  │ όλη η συνομιλία HTTP               │
 │ dig +short example.com           │ σε ποια IP δείχνει το όνομα        │
@@ -19,7 +19,7 @@ NETWORKING · εντολές
 │ nmcli dev show                   │ IP, gateway, DNS της κάθε κάρτας   │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ cat /etc/hosts                   │ ονόματα που λύνονται τοπικά        │
-│ cat /etc/resolv.conf             │ ποιον DNS server ρωτάω             │
+│ cat /etc/resolv.conf             │ ποιος DNS server χρησιμοποιείται   │
 │ sudo nft list ruleset            │ οι κανόνες του firewall            │
 └──────────────────────────────────┴────────────────────────────────────┘
 

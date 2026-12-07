@@ -19,7 +19,7 @@ KIND · όλα
 │ context           │ kind-<όνομα> στο ~/.kube/config                   │
 │ node image        │ kindest/node:vX.Y.Z: ποια έκδοση Kubernetes       │
 │ extraPortMappings │ port του laptop → port του node, για να φτάνεις   │
-│                   │ NodePort ή ingress                                │
+│                   │ σε ένα NodePort                                   │
 │ extraMounts       │ φάκελος του laptop μέσα στο node                  │
 └───────────────────┴───────────────────────────────────────────────────┘
 
@@ -31,15 +31,9 @@ KIND · όλα
     apiVersion: kind.x-k8s.io/v1alpha4
     nodes:
       - role: control-plane
-        labels:
-          ingress-ready: "true"           # εδώ θα τρέξει το ingress
         extraPortMappings:
-          - containerPort: 80             # το :80 του node
-            hostPort: 80                  # στο localhost:80 μου
-          - containerPort: 443
-            hostPort: 443
-          - containerPort: 30080          # ένα NodePort
-            hostPort: 30080
+          - containerPort: 30080          # ένα NodePort του node
+            hostPort: 30080               # στο localhost:30080 σου
       - role: worker
       - role: worker
 
@@ -47,7 +41,7 @@ KIND · όλα
   Άλλη έκδοση Kubernetes:  --image kindest/node:v1.33.1
   (οι εκδόσεις: στα releases του kind στο GitHub)
 
-3. Δικά μου images
+3. Δικά σου images
 ══════════════════
 
   docker build -t shop:1.0 .
@@ -57,45 +51,44 @@ KIND · όλα
   Κάθε νέο build: νέο tag (1.1) ή ξανά kind load + rollout restart.
   Έλεγχος:  docker exec dev-control-plane crictl images | grep shop
 
-4. Πώς φτάνω την εφαρμογή
+4. Πρόσβαση στην εφαρμογή
 ═════════════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
 │ Τρόπος               │ Τι χρειάζεται                                  │
 ├──────────────────────┼────────────────────────────────────────────────┤
 │ port-forward         │ τίποτα: kubectl port-forward svc/web 8080:80   │
-│ NodePort             │ Service type NodePort με nodePort: 30080, και  │
+│ NodePort             │ Service τύπου NodePort με nodePort: 30080, και │
 │                      │ το ίδιο στα extraPortMappings                  │
-│ Ingress              │ ingress controller + ports 80/443 στο config   │
+│ Ingress              │ cloud-provider-kind, να τρέχει στο laptop      │
 │ LoadBalancer         │ cloud-provider-kind, ή MetalLB                 │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  Ingress NGINX για kind:
-    kubectl apply -f \
-      https://kind.sigs.k8s.io/examples/ingress/deploy-ingress-nginx.yaml
-    kubectl wait -n ingress-nginx --for=condition=ready pod \
-      -l app.kubernetes.io/component=controller --timeout=90s
-  Μετά, Ingress με host shop.localhost → http://shop.localhost
+  Το cloud-provider-kind (v0.9+) δίνει IPs σε LoadBalancer και Ingress:
+    go install sigs.k8s.io/cloud-provider-kind@latest  (ή ένα release)
+    cloud-provider-kind               να τρέχει συνέχεια· θέλει docker
+  Μετά:  kubectl get ingress  →  στο ADDRESS είναι η IP που ανοίγεις
+  Το Ingress NGINX αποσύρθηκε τον Μάρτιο του 2026: όχι σε νέα clusters.
 
 5. Πολλά clusters
 ═════════════════
 
   kind create cluster -n dev      και      kind create cluster -n prod
   kubectl config get-contexts               kind-dev, kind-prod
-  kubectl --context kind-prod get pods      χωρίς να αλλάξω context
-  helm και k9s ακολουθούν το τρέχον context.
+  kubectl --context kind-prod get pods      χωρίς αλλαγή context
+  Το helm και το k9s ακολουθούν το τρέχον context.
 
 6. Debug
 ════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Βλέπω                            │ Κοίτα                              │
+│ Σύμπτωμα                         │ Κοίτα                              │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ErrImagePull για δικό μου image  │ kind load, και IfNotPresent        │
-│ create cluster αποτυγχάνει       │ --retain και kind export logs      │
+│ ErrImagePull για δικό σου image  │ kind load, και IfNotPresent        │
+│ το create cluster αποτυγχάνει    │ --retain και kind export logs      │
 │ too many open files              │ inotify limits: δες Known Issues   │
-│ δεν φτάνω το NodePort            │ extraPortMappings στο config, που  │
-│                                  │ μπαίνουν μόνο στο create           │
+│ το NodePort δεν απαντά           │ extraPortMappings στο config, που  │
+│                                  │ ισχύουν μόνο στο create            │
 │ το cluster χάθηκε μετά το reboot │ docker ps -a: ξεκίνα τα containers │
 └──────────────────────────────────┴────────────────────────────────────┘
 

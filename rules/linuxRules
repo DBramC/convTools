@@ -10,10 +10,10 @@ LINUX · όλα
 │ /etc         │ ρυθμίσεις όλου του συστήματος                          │
 │ /var/log     │ logs, όσα δεν είναι στο journalctl                     │
 │ /var/lib     │ δεδομένα υπηρεσιών: docker, postgres, jenkins          │
-│ /home/user   │ τα δικά μου, ~                                         │
+│ /home/alice  │ ο φάκελος του χρήστη, ~                                │
 │ /tmp         │ προσωρινά, σβήνονται στο reboot                        │
 │ /usr/bin     │ προγράμματα του συστήματος                             │
-│ /usr/local   │ προγράμματα που έβαλα με το χέρι                       │
+│ /usr/local   │ προγράμματα εγκατεστημένα με το χέρι                   │
 │ /opt         │ μεγάλα προγράμματα σε δικό τους φάκελο                 │
 │ /proc, /sys  │ το kernel ως αρχεία: /proc/cpuinfo, /proc/meminfo      │
 │ /dev         │ συσκευές: δίσκοι, /dev/null                            │
@@ -30,9 +30,9 @@ LINUX · όλα
 ┌───────┬──────────────────────────┬────────────────────────────────────┐
 │ Bit   │ Αρχείο                   │ Φάκελος                            │
 ├───────┼──────────────────────────┼────────────────────────────────────┤
-│ r = 4 │ διαβάζω                  │ βλέπω τα ονόματα (ls)              │
-│ w = 2 │ αλλάζω                   │ φτιάχνω και σβήνω αρχεία μέσα      │
-│ x = 1 │ εκτελώ                   │ μπαίνω (cd)                        │
+│ r = 4 │ ανάγνωση                 │ εμφάνιση των ονομάτων (ls)         │
+│ w = 2 │ αλλαγή                   │ δημιουργία και διαγραφή αρχείων    │
+│ x = 1 │ εκτέλεση                 │ είσοδος (cd)                       │
 └───────┴──────────────────────────┴────────────────────────────────────┘
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
@@ -51,7 +51,7 @@ LINUX · όλα
 ═══════════════════
 
   sudo useradd -m -s /bin/bash app      νέος χρήστης με home
-  sudo usermod -aG docker $USER         σε group (ισχύει μετά από login)
+  sudo usermod -aG docker $USER         σε group (ισχύει μετά από νέο login)
   sudo passwd app                       κωδικός
   sudo -u app whoami                    εντολή ως άλλος χρήστης
   sudo visudo                           ρυθμίσεις sudo, με έλεγχο
@@ -63,7 +63,7 @@ LINUX · όλα
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ps aux --sort=-%mem | head       │ ποιοι τρώνε μνήμη                  │
+│ ps aux --sort=-%mem | head       │ ταξινόμηση κατά μνήμη              │
 │ ps -ef --forest                  │ ποιος ξεκίνησε ποιον               │
 │ pgrep -a java  /  pkill java     │ βρες / σταμάτα με όνομα            │
 │ kill -15 PID                     │ SIGTERM: κλείσε σωστά (default)    │
@@ -89,7 +89,7 @@ LINUX · όλα
 │ sudo systemctl disable x         │ όχι στο boot                       │
 │ systemctl list-units --failed    │ ό,τι απέτυχε                       │
 │ systemctl cat x                  │ το αρχείο της υπηρεσίας            │
-│ sudo systemctl edit x            │ δικές μου αλλαγές, χωριστά         │
+│ sudo systemctl edit x            │ οι αλλαγές σου σε drop-in αρχείο   │
 │ sudo systemctl daemon-reload     │ μετά από αλλαγή σε .service        │
 │ systemctl list-timers            │ τα timers, ο νέος cron (cronRules) │
 └──────────────────────────────────┴────────────────────────────────────┘
@@ -97,6 +97,7 @@ LINUX · όλα
   /etc/systemd/system/app.service:
     [Unit]
     Description=My app
+    Wants=network-online.target
     After=network-online.target
     [Service]
     User=app
@@ -112,10 +113,10 @@ LINUX · όλα
 
   journalctl -u app -f                 ζωντανά
   journalctl -u app --since "1 hour ago"
-  journalctl -b -p warning             warnings και πάνω, από το boot
+  journalctl -b -p warning             warnings και σοβαρότερα, αυτό το boot
   journalctl -k                        μηνύματα του kernel (dmesg)
   journalctl --disk-usage              πόσο χώρο πιάνουν
-  tail -f /var/log/nginx/error.log     παλιά logs σε αρχεία
+  tail -f /var/log/nginx/error.log     logs που γράφονται σε αρχεία
 
 7. Δίσκοι
 ═════════
@@ -124,9 +125,9 @@ LINUX · όλα
 │ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ df -h                            │ ελεύθερος χώρος ανά δίσκο          │
-│ df -i                            │ inodes: γεμάτο με πολλά μικρά      │
+│ df -i                            │ inodes (πολλά μικρά αρχεία)        │
 │ du -sh * | sort -h               │ τι πιάνει χώρο εδώ                 │
-│ du -xh / | sort -h | tail -20    │ τα 20 μεγαλύτερα σε όλο το δίσκο   │
+│ du -xh / | sort -h | tail -20    │ οι 20 μεγαλύτεροι φάκελοι του /    │
 │ lsblk  /  sudo blkid             │ δίσκοι και partitions / UUID       │
 │ mount  /  /etc/fstab             │ τι είναι mounted / τι στο boot     │
 │ sudo lsof +L1                    │ σβησμένα αρχεία που κρατάει ακόμα  │
@@ -140,7 +141,7 @@ LINUX · όλα
 ═══════════════════════════
 
   sudo apt update                      νέα λίστα πακέτων
-  sudo apt upgrade                     ενημέρωσε ό,τι έχω
+  sudo apt upgrade                     ενημέρωσε τα εγκατεστημένα πακέτα
   apt search x / apt show x            ψάξε / πληροφορίες
   sudo apt install x / remove x        εγκατάσταση / αφαίρεση
   dpkg -L x                            τα αρχεία ενός πακέτου

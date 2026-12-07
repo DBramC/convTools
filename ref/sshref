@@ -15,10 +15,10 @@ SSH · εντολές
 │ scp host:/var/log/app.log .      │ αντιγραφή από τον server           │
 │ rsync -avz site/ host:/srv/site/ │ συγχρονισμός φακέλου, μόνο αλλαγές │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ssh -L 5432:localhost:5432 host  │ η βάση του server στο δικό μου     │
+│ ssh -L 5432:localhost:5432 host  │ η βάση του server στο δικό σου     │
 │                                  │ localhost:5432                     │
 │ ssh -J bastion user@private      │ μέσα από bastion host              │
-│ ssh -v user@host                 │ debug: γιατί δεν μπαίνω            │
+│ ssh -v user@host                 │ debug: γιατί αποτυγχάνει η σύνδεση │
 │ ssh-keygen -R host               │ σβήσε το παλιό fingerprint         │
 └──────────────────────────────────┴────────────────────────────────────┘
 

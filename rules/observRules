@@ -12,8 +12,8 @@ OBSERVABILITY · όλα
 ┌──────────────────┬────────────────────────────────────────────────────┐
 │ Λέξη             │ Τι είναι                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ monitoring       │ ξέρω ότι κάτι χάλασε                               │
-│ observability    │ καταλαβαίνω ΓΙΑΤΙ, από ό,τι βγάζει το σύστημα      │
+│ monitoring       │ ξέρεις ότι κάτι χάλασε                             │
+│ observability    │ καταλαβαίνεις ΓΙΑΤΙ, από ό,τι βγάζει το σύστημα    │
 │ scrape           │ ο Prometheus ρωτάει την εφαρμογή, κάθε 15-60s      │
 │ exporter         │ βγάζει metrics για κάτι που δεν έχει δικά του:     │
 │                  │ node_exporter (μηχάνημα), postgres_exporter        │
@@ -32,7 +32,7 @@ OBSERVABILITY · όλα
 │ counter    │ μόνο ανεβαίνει: http_requests_total. Το κοιτάς με        │
 │            │ rate(), ο σκέτος αριθμός δεν λέει τίποτα                 │
 │ gauge      │ ανεβαίνει και κατεβαίνει: μνήμη, ουρά, connections       │
-│ histogram  │ κατανομή σε buckets: latency. Από εδώ το p95             │
+│ histogram  │ κατανομή σε buckets: latency. Από εδώ βγαίνει το p95     │
 │ summary    │ σαν histogram, αλλά δεν αθροίζεται σε πολλά pods         │
 └────────────┴──────────────────────────────────────────────────────────┘
 
@@ -40,7 +40,7 @@ OBSERVABILITY · όλα
 ═════════
 
   http_requests_total{job="web"}                 οι σειρές, τώρα
-  rate(http_requests_total[5m])                  requests/s, μέσο 5 λεπτών
+  rate(http_requests_total[5m])                  requests/s, μέσος όρος 5m
   sum by (status) (rate(http_requests_total[5m]))       ανά status
   sum(rate(http_requests_total{status=~"5.."}[5m]))
     / sum(rate(http_requests_total[5m]))         ποσοστό errors
@@ -67,14 +67,14 @@ OBSERVABILITY · όλα
 │ ERROR    │ κάτι απέτυχε και θέλει προσοχή                             │
 │ WARN     │ περίεργο αλλά συνεχίζει: retry, fallback                   │
 │ INFO     │ σημαντικά γεγονότα: ξεκίνησε, παραγγελία ολοκληρώθηκε      │
-│ DEBUG    │ λεπτομέρειες, κλειστό στο prod                             │
+│ DEBUG    │ λεπτομέρειες, απενεργοποιημένο στο prod                    │
 └──────────┴────────────────────────────────────────────────────────────┘
 
   Ποτέ στα logs: κωδικούς, tokens, κάρτες, προσωπικά δεδομένα.
-  Το trace_id ενώνει logs και trace του ίδιου request.
+  Το trace_id συνδέει τα logs και το trace του ίδιου request.
 
-5. Μέθοδοι: τι να μετρήσω
-═════════════════════════
+5. Μέθοδοι: τι να μετράς
+════════════════════════
 
   RED, για services:   Rate, Errors, Duration
   USE, για πόρους:     Utilization, Saturation, Errors
@@ -123,7 +123,7 @@ OBSERVABILITY · όλα
 └──────────────────────┴────────────────────────────────────────────────┘
 
   Kubernetes:  kube-prometheus-stack (Helm) = Prometheus, Grafana,
-  Alertmanager, exporters. ServiceMonitor λέει τι να γίνει scrape.
+  Alertmanager, exporters. Ένα ServiceMonitor ορίζει τι θα γίνει scrape.
 
 8. Περισσότερα
 ══════════════

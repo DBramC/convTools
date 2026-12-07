@@ -7,7 +7,7 @@ JENKINS · ό,τι πρέπει να ξέρεις
   pipeline {
       agent any                               // πού τρέχει
       environment {
-          IMAGE = 'ghcr.io/user/app'
+          IMAGE = 'ghcr.io/alice/app'
           GHCR  = credentials('ghcr-token')   // → GHCR_USR, GHCR_PSW
       }
       triggers { pollSCM('H/5 * * * *') }     // κοιτάει το git ανά 5'
@@ -20,7 +20,7 @@ JENKINS · ό,τι πρέπει να ξέρεις
           }
       }
       post {
-          failure { echo 'Έσπασε' }           // always, success, failure
+          failure { echo 'Απέτυχε' }          // always, success, failure
       }
   }
 
@@ -29,12 +29,12 @@ JENKINS · ό,τι πρέπει να ξέρεις
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ job / pipeline   │ μία δουλειά, με το Jenkinsfile της                 │
 │ multibranch      │ ένα pipeline ανά branch και PR, αυτόματα           │
-│ build            │ ένα τρέξιμο: #42, με logs και αποτέλεσμα           │
+│ build            │ μία εκτέλεση: #42, με logs και αποτέλεσμα          │
 │ agent / node     │ το μηχάνημα ή container όπου τρέχουν τα steps      │
 │ workspace        │ ο φάκελος με το checkout, σε κάθε build            │
 │ credentials      │ κωδικοί και tokens, ποτέ μέσα στο Jenkinsfile      │
 │ artifact         │ αρχείο που κρατιέται μετά το build (.jar)          │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  'μονά' = το $X το λύνει το shell (ασφαλές για secrets)
-  "διπλά" = το ${X} το λύνει ο Groovy πριν το shell
+  'μονά' = το shell αντικαθιστά το $X (ασφαλές για secrets)
+  "διπλά" = το Groovy αντικαθιστά το ${X} πριν από το shell

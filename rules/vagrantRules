@@ -19,7 +19,7 @@ VAGRANT · όλα
 └──────────────┴────────────────────────────────────────────────────────┘
 
   Boxes:  portal.cloud.hashicorp.com/vagrant/discover
-  Κάθε box λέει ποιους providers υποστηρίζει: για εδώ θέλεις libvirt.
+  Κάθε box λέει ποιους providers υποστηρίζει: διάλεξε ένα για τον δικό σου.
 
 2. Vagrantfile
 ══════════════
@@ -70,7 +70,7 @@ VAGRANT · όλα
 └──────────────────────────────────┴────────────────────────────────────┘
 
   Τρέχει στο πρώτο vagrant up. Μετά: vagrant provision, ή
-  vagrant up --provision. Πρέπει να ξανατρέχει χωρίς να χαλάει.
+  vagrant up --provision. Πρέπει να ξανατρέχει χωρίς να χαλάει τίποτα.
 
 4. Εντολές
 ══════════
@@ -98,20 +98,20 @@ VAGRANT · όλα
     virsh net-list --all              τα δίκτυα
   Το synced folder με libvirt χρησιμοποιεί NFS ή rsync:
     config.vm.synced_folder ".", "/vagrant", type: "rsync"
-    vagrant rsync-auto                ξανά συγχρονισμός σε κάθε αλλαγή
+    vagrant rsync-auto                συγχρονίζει ξανά σε κάθε αλλαγή
 
 6. Δεν ξεκινάει
 ═══════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Βλέπω                            │ Κοίτα                              │
+│ Σύμπτωμα                         │ Κοίτα                              │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ box … doesn't support libvirt    │ άλλο box, ή --provider virtualbox  │
-│ permission denied στο libvirt    │ groups: libvirt (μετά από login)   │
+│ permission denied στο libvirt    │ μπες στο group libvirt, ξανά login │
 │ NFS ρωτάει κωδικό / αποτυγχάνει  │ type: "rsync" στο synced_folder    │
 │ IP σε σύγκρουση                  │ άλλο subnet στο private_network    │
 │ το VM δεν εμφανίζεται            │ vagrant global-status --prune      │
-│ θέλω λεπτομέρειες                │ VAGRANT_LOG=info vagrant up        │
+│ περισσότερες λεπτομέρειες        │ VAGRANT_LOG=info vagrant up        │
 └──────────────────────────────────┴────────────────────────────────────┘
 
 7. Περισσότερα

@@ -12,10 +12,10 @@ TLS · ό,τι πρέπει να ξέρεις
 │ SAN              │ τα ονόματα που καλύπτει: shop.example.com,         │
 │                  │ *.example.com                                      │
 │ CA               │ αρχή που υπογράφει certificates (Let's Encrypt)    │
-│ chain            │ το δικό μου cert → intermediate → root CA          │
+│ chain            │ το cert του server → intermediate → root CA        │
 │ self-signed      │ υπογεγραμμένο από τον εαυτό του: οι άλλοι δεν το   │
 │                  │ εμπιστεύονται                                      │
-│ Let's Encrypt    │ δωρεάν, λήγει σε 90 μέρες: ανανέωση αυτόματα       │
+│ Let's Encrypt    │ δωρεάν, λήγει σε 90 μέρες: αυτόματη ανανέωση       │
 │ cert-manager     │ βγάζει και ανανεώνει certificates στο Kubernetes   │
 │ mTLS             │ και ο client δείχνει certificate                   │
 └──────────────────┴────────────────────────────────────────────────────┘

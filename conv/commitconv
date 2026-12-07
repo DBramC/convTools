@@ -23,5 +23,3 @@ CONVENTIONAL COMMITS · ό,τι πρέπει να ξέρεις
   Breaking change   feat(config)!: require TODO_OWNER
   Τίτλος + body     git commit -m "feat: add page" -m "Explain why."
   Σωστή μορφή       κενό μετά το ":"  |  add, όχι added  |  χωρίς τελεία
-
-  Όλοι οι κανόνες:  commitRules

@@ -1,8 +1,8 @@
 OPENTOFU · εντολές
 
   Όλα: opentofuRules
-  Γράφω σε .tf τι υποδομή θέλω, το tofu τη φτιάχνει και θυμάται
-  τι έφτιαξε στο state.
+  Περιγράφεις την υποδομή σε αρχεία .tf· το tofu τη φτιάχνει και
+  καταγράφει στο state τι έφτιαξε.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Εντολή                           │ Τι κάνει                           │
@@ -13,7 +13,7 @@ OPENTOFU · εντολές
 │ tofu plan                        │ τι θα αλλάξει, χωρίς να το κάνει   │
 │ tofu plan -out=tf.plan           │ κράτα το plan                      │
 │ tofu apply tf.plan               │ κάνε ακριβώς αυτό το plan          │
-│ tofu apply                       │ plan και ερώτηση yes               │
+│ tofu apply                       │ plan, μετά ζητάει yes              │
 │ tofu destroy                     │ σβήσε ό,τι έφτιαξε                 │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ tofu output                      │ τα outputs, π.χ. IP, URL           │
@@ -23,6 +23,6 @@ OPENTOFU · εντολές
 └──────────────────────────────────┴────────────────────────────────────┘
 
   -var 'env=dev' | -var-file=prod.tfvars | -target=x.y | -exclude=x.y
-  -replace=x.y | state κρυπτογραφημένο: encryption { } (opentofuRules)
+  -replace=x.y | κρυπτογραφημένο state: encryption { } (opentofuRules)
 
   Plan:  + φτιάχνει  ~ αλλάζει  - σβήνει  -/+ σβήνει και ξαναφτιάχνει

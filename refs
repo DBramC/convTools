@@ -2,14 +2,14 @@ REFS · κατάλογος                               ~/.convTools | AGENTS.m
 ΣΥΝΟΨΗ
   [<θέμα><είδος>]…         τύπωσε εδώ
   refs [keys|ref|conv]     ο κατάλογος, ή μόνο ένα είδος
-  refs <θέμα><είδος>…      τύπωσε σε νέο terminal, με less  (:n :p, q)
-  είδος: keys πλήκτρα | ref εντολές | conv γνώση | και Rules όλα, παντού
+  refs <θέμα><είδος>…      άνοιξε σε νέο terminal, με less  (:n :p, q)
+  είδος: keys πλήκτρα | ref εντολές | conv γνώση | Rules: όλα, σε κάθε θέμα
 
   Θέμα      │ Είδος            │ Για
   ──────────┼──────────────────┼─────────────────────────────────────────
   term      │ keys             │ terminal: zsh, bash
   vim       │ keys             │ η γλώσσα του vim
-  k9s       │ keys             │ το Kubernetes σε οθόνη
+  k9s       │ keys             │ το Kubernetes σε terminal UI
   linux     │       ref        │ δικαιώματα, processes, systemd, δίσκοι
   bash      │       ref        │ pipes, μεταβλητές, scripts
   ssh       │       ref        │ κλειδιά, config, tunnels, rsync
@@ -18,7 +18,7 @@ REFS · κατάλογος                               ~/.convTools | AGENTS.m
   docker    │       ref        │ Dockerfile, compose, debug
   kubectl   │       ref        │ Kubernetes, YAML, debug pods
   kind      │       ref        │ Kubernetes σε docker
-  helm      │       ref        │ values, δικά μου charts
+  helm      │       ref        │ values, δικά σου charts
   ansible   │       ref        │ inventory, playbooks, roles, vault
   vagrant   │       ref        │ VMs με Vagrantfile και libvirt
   terraform │       ref        │ state, modules
@@ -35,7 +35,7 @@ REFS · κατάλογος                               ~/.convTools | AGENTS.m
   jenkins   │            conv  │ Jenkinsfile: stages, when, credentials
   deploy    │            conv  │ rolling, blue/green, canary, rollback
   k8s       │            conv  │ οι έννοιες: pod, service, probes
-  secrets   │            conv  │ κωδικοί: πού μπαίνουν και πού ποτέ
+  secrets   │            conv  │ κωδικοί: πού μπαίνουν, πού απαγορεύονται
   observ    │            conv  │ logs, metrics, traces, alerts
   db        │            conv  │ βάσεις: SQL, psql, backups
   cron      │            conv  │ cron, systemd timers

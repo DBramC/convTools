@@ -7,7 +7,7 @@ GH · εντολές
 │ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ gh auth login  /  gh auth status │ σύνδεση / με ποιον λογαριασμό      │
-│ gh repo clone user/repo          │ clone                              │
+│ gh repo clone alice/repo         │ clone                              │
 │ gh repo create app --private \   │ νέο repo από τον φάκελο, με push   │
 │   --source . --push              │                                    │
 │ gh browse                        │ άνοιξε το repo στον browser        │
@@ -20,7 +20,7 @@ GH · εντολές
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ gh run list                      │ τα τελευταία runs των Actions      │
 │ gh run watch                     │ παρακολούθησε ένα run ζωντανά      │
-│ gh run view --log-failed         │ μόνο τα logs που απέτυχαν          │
+│ gh run view --log-failed         │ logs μόνο από steps που απέτυχαν   │
 │ gh issue list  /  issue create   │ issues                             │
 └──────────────────────────────────┴────────────────────────────────────┘
 

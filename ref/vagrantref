@@ -12,17 +12,17 @@ VAGRANT · εντολές
 │ vagrant ssh  /  vagrant ssh web  │ μπες στο VM / σε ένα από πολλά     │
 │ vagrant status                   │ τα VMs αυτού του φακέλου           │
 │ vagrant global-status --prune    │ όλα τα VMs, σε όλους τους φακέλους │
-│ vagrant halt                     │ σβήσε (power off)                  │
+│ vagrant halt                     │ κλείσε τα VMs (power off)          │
 │ vagrant reload --provision       │ restart με το νέο Vagrantfile, και │
 │                                  │ ξανά provisioning                  │
 │ vagrant provision                │ ξανά μόνο το provisioning          │
 │ vagrant destroy -f               │ σβήσε τα VMs εντελώς               │
 │ vagrant snapshot save clean      │ snapshot / γύρνα πίσω:             │
 │                                  │ vagrant snapshot restore clean     │
-│ vagrant box list                 │ τα boxes που έχω κατεβάσει         │
+│ vagrant box list                 │ τα boxes που έχεις κατεβάσει       │
 │ vagrant ssh-config               │ ρυθμίσεις για ssh, scp, ansible    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  Εδώ τρέχει με libvirt (KVM):  vagrant up --provider=libvirt, ή
+  Με libvirt (KVM):  vagrant up --provider=libvirt, ή
   export VAGRANT_DEFAULT_PROVIDER=libvirt. Θέλει box που υποστηρίζει
   libvirt, π.χ. generic/debian12.

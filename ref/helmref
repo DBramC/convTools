@@ -2,7 +2,7 @@ HELM · εντολές
 
   Όλα: helmRules | Δες και: kubectlref
   chart = πακέτο από YAML με κενά   release = ένα install του, με όνομα
-  values = τα κενά.   Helm 4.
+  values = ό,τι γεμίζει τα κενά.   Helm 4.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Εντολή                           │ Τι κάνει                           │
@@ -10,15 +10,15 @@ HELM · εντολές
 │ helm repo add bitnami <url>      │ πρόσθεσε αποθήκη charts            │
 │ helm repo update                 │ φέρε τις νέες εκδόσεις             │
 │ helm search repo nginx           │ ψάξε chart                         │
-│ helm show values bitnami/nginx   │ όλα τα values που αλλάζουν         │
+│ helm show values bitnami/nginx   │ κάθε value που μπορείς να αλλάξεις │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ helm upgrade --install web \     │ install ή upgrade, ό,τι χρειάζεται │
 │   bitnami/nginx -f values.yaml   │                                    │
 │ helm list -A                     │ τα releases σε όλα τα namespaces   │
 │ helm status web                  │ κατάσταση και οδηγίες του chart    │
-│ helm get values web              │ τα values που έδωσα                │
-│ helm history web                 │ οι εκδόσεις του release            │
-│ helm rollback web 2              │ πίσω στην έκδοση 2                 │
+│ helm get values web              │ τα values που έδωσες               │
+│ helm history web                 │ τα revisions του release           │
+│ helm rollback web 2              │ πίσω στο revision 2                │
 │ helm uninstall web               │ σβήσε το release                   │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ helm create mychart              │ νέο chart με έτοιμα templates      │

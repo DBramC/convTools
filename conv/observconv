@@ -7,7 +7,7 @@ OBSERVABILITY · ό,τι πρέπει να ξέρεις
 │ Είδος    │ Τι λέει                                                    │
 ├──────────┼────────────────────────────────────────────────────────────┤
 │ logs     │ τι έγινε, ένα ένα γεγονός: "order 42 failed: timeout"      │
-│ metrics  │ αριθμοί στον χρόνο: requests/s, errors, latency, CPU       │
+│ metrics  │ χρονοσειρές αριθμών: requests/s, errors, latency, CPU      │
 │ traces   │ η διαδρομή ενός request από service σε service             │
 └──────────┴────────────────────────────────────────────────────────────┘
 
@@ -20,9 +20,9 @@ OBSERVABILITY · ό,τι πρέπει να ξέρεις
 │ saturation       │ πόσο γεμάτο: CPU, μνήμη, δίσκος, connections       │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  Prometheus τραβάει (scrape) το /metrics κάθε εφαρμογής ──▶
-  Grafana δείχνει dashboards ──▶ Alertmanager στέλνει alerts
-  Logs: στο stdout, σε JSON. Τα μαζεύει Loki, ELK ή το cloud.
+  Ο Prometheus τραβάει (scrape) το /metrics κάθε εφαρμογής ──▶
+  το Grafana δείχνει dashboards ──▶ ο Alertmanager στέλνει alerts
+  Logs: στο stdout, σε JSON. Τα μαζεύει το Loki, το ELK ή το cloud.
 
-  SLI = τι μετράς (99.2% χωρίς error)   SLO = στόχος (99.9%)
+  SLI = τι μετράς (99.2% χωρίς error)   SLO = ο στόχος (99.9%)
   Alert για ό,τι νιώθει ο χρήστης, όχι για κάθε CPU spike.

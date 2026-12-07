@@ -18,9 +18,9 @@ DOCKER · εντολές
 │ docker inspect web               │ όλες οι λεπτομέρειες, σε JSON      │
 │ docker system prune              │ σβήσε ό,τι δεν χρησιμοποιείται     │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ docker compose up -d --build     │ ανέβασε όλο το compose.yaml        │
+│ docker compose up -d --build     │ ξεκίνα ό,τι ορίζει το compose.yaml │
 │ docker compose logs -f web       │ τα logs ενός service               │
-│ docker compose down              │ κατέβασέ τα (-v: και τα volumes)   │
+│ docker compose down              │ σταμάτα τα όλα (-v: και volumes)   │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   -e KEY=val   μεταβλητή περιβάλλοντος     -v ./data:/data   φάκελος

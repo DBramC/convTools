@@ -10,23 +10,23 @@ GIT · όλα
 ┌─────────────┬─────────────────────────────────────────────────────────┐
 │ Λέξη        │ Τι είναι                                                │
 ├─────────────┼─────────────────────────────────────────────────────────┤
-│ commit      │ φωτογραφία όλου του project, με id (abc123) και γονιό   │
+│ commit      │ στιγμιότυπο όλου του project, με id (abc123) και γονέα  │
 │ branch      │ ένα όνομα που δείχνει σε ένα commit και προχωράει       │
-│ HEAD        │ πού είμαι τώρα | HEAD~1 = ένα commit πίσω               │
+│ HEAD        │ πού βρίσκεσαι τώρα | HEAD~1 = ένα commit πίσω           │
 │ origin      │ το remote, π.χ. το GitHub | origin/main = το main εκεί  │
-│ staging     │ ό,τι έκανα add, αυτό μπαίνει στο επόμενο commit         │
+│ staging     │ ό,τι έκανες add· μπαίνει στο επόμενο commit             │
 │ tag         │ σταθερό όνομα σε commit, π.χ. v1.2.0                    │
 └─────────────┴─────────────────────────────────────────────────────────┘
 
-2. Βλέπω
-════════
+2. Επισκόπηση
+═════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Εντολή                           │ Τι δείχνει                         │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ git log --oneline --graph --all  │ όλα τα branches σαν δέντρο         │
 │ git log -p f                     │ κάθε αλλαγή του αρχείου f          │
-│ git log --author=x --since=1.week│ φίλτρα                             │
+│ git log --since=1.week           │ φίλτρα: και --author=alice         │
 │ git log -S "κείμενο"             │ commits που πρόσθεσαν / έβγαλαν το │
 │                                  │ κείμενο                            │
 │ git show abc123                  │ ένα commit με τις αλλαγές του      │
@@ -36,24 +36,24 @@ GIT · όλα
 │ git remote -v                    │ πού κάνει push                     │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-3. Undo: τι θέλω να αναιρέσω
-════════════════════════════
+3. Undo: τι θέλεις να αναιρέσεις
+════════════════════════════════
 
 ┌───────────────────────────┬───────────────────────────────────────────┐
-│ Θέλω                      │ Εντολή                                    │
+│ Θέλεις                    │ Εντολή                                    │
 ├───────────────────────────┼───────────────────────────────────────────┤
 │ αλλαγές πριν το add       │ git restore f                             │
 │ βγάλε από το staging      │ git restore --staged f                    │
-│ άλλαξε το τελευταίο commit│ git commit --amend   (μόνο πριν το push)  │
-│ ξε-commit, αλλαγές staged │ git reset --soft HEAD~1                   │
-│ ξε-commit, αλλαγές έξω    │ git reset HEAD~1                          │
-│ πέτα commit ΚΑΙ αλλαγές   │ git reset --hard HEAD~1   (χάνονται!)     │
+│ αλλαγή τελευταίου commit  │ git commit --amend   (μόνο πριν το push)  │
+│ αναίρεση commit, staged   │ git reset --soft HEAD~1                   │
+│ αναίρεση commit, unstaged │ git reset HEAD~1                          │
+│ σβήσε commit ΚΑΙ αλλαγές  │ git reset --hard HEAD~1   (χάνονται!)     │
 │ αναίρεση μετά το push     │ git revert abc123   (νέο commit, ασφαλές) │
-│ πέτα νέα αρχεία           │ git clean -n  να δεις, μετά  git clean -fd│
+│ σβήσε νέα αρχεία          │ git clean -n να δεις, μετά git clean -fd  │
 │ γύρνα σε παλιά κατάσταση  │ git reflog,  git reset --hard HEAD@{n}    │
 └───────────────────────────┴───────────────────────────────────────────┘
 
-  Ό,τι έγινε push: revert, όχι reset. Το reset ξαναγράφει την ιστορία.
+  Ό,τι έγινε push: revert, όχι reset. Το reset ξαναγράφει το ιστορικό.
 
 4. Branches, merge, rebase
 ══════════════════════════
@@ -63,8 +63,8 @@ GIT · όλα
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ git switch -c feat/x             │ νέο branch από εδώ                 │
 │ git push -u origin feat/x        │ πρώτο push του branch              │
-│ git merge feat/x                 │ ενώνει, με merge commit αν θέλει   │
-│ git rebase main                  │ βάζει τα commits μου πάνω στο main │
+│ git merge feat/x                 │ ενώνει· merge commit αν χρειαστεί  │
+│ git rebase main                  │ βάζει τα commits σου πάνω στο main │
 │ git rebase --continue / --abort  │ μετά από conflict / ακύρωση        │
 │ git cherry-pick abc123           │ αντίγραψε ένα commit εδώ           │
 │ git push --force-with-lease      │ push μετά από rebase, με ασφάλεια  │
@@ -72,18 +72,18 @@ GIT · όλα
 │ git push origin --delete feat/x  │ σβήσε το branch στο remote         │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  merge: κρατάει την ιστορία όπως έγινε.  rebase: ευθεία γραμμή, αλλά
+  merge: κρατάει το ιστορικό όπως έγινε.  rebase: ευθεία γραμμή, αλλά
   ποτέ σε branch που δουλεύουν κι άλλοι.
 
 5. Conflicts
 ════════════
 
-  <<<<<<< HEAD          το δικό μου
+  <<<<<<< HEAD          το δικό σου
   =======
   >>>>>>> feat/x        αυτό που έρχεται
 
   1. git status             ποια αρχεία
-  2. άνοιξε το αρχείο, κράτα ό,τι θες, σβήσε τα <<< === >>>
+  2. άνοιξε το αρχείο, κράτα ό,τι θέλεις, σβήσε τα <<< === >>>
      (VS Code: Accept Current / Incoming | ή:  git mergetool)
   3. git add f
   4. git commit  ή  git rebase --continue
@@ -96,8 +96,8 @@ GIT · όλα
   git stash list / pop / drop  δες / φέρε πίσω / σβήσε
   git tag v1.2.0 && git push origin v1.2.0
   git fetch --prune            ενημέρωσε, σβήσε όσα σβήστηκαν στο remote
-  git clone git@github.com:user/repo.git
-  git remote add origin git@github.com:user/repo.git
+  git clone git@github.com:alice/repo.git
+  git remote add origin git@github.com:alice/repo.git
 
 7. .gitignore
 ═════════════
@@ -113,4 +113,4 @@ GIT · όλα
 ══════════════
 
   git help <εντολή> | git-scm.com/book (Pro Git, δωρεάν)
-  Χάθηκε κάτι: ohshitgit.com
+  Χάθηκε κάτι: dangitgit.com

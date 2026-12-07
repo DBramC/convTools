@@ -12,13 +12,13 @@ DEPLOY · όλα
 │ Λέξη             │ Τι είναι                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ CI               │ κάθε commit: build και test αυτόματα               │
-│ CD delivery      │ κάθε commit μπορεί να πάει prod, με ένα κουμπί     │
-│ CD deployment    │ κάθε commit πάει prod μόνο του                     │
+│ CD delivery      │ κάθε commit μπορεί να πάει στο prod, με ένα κουμπί │
+│ CD deployment    │ κάθε commit πάει στο prod μόνο του                 │
 │ artifact         │ αυτό που φτιάχνει το build: image, jar             │
 │ promote          │ το ίδιο artifact στο επόμενο περιβάλλον            │
 │ environment      │ dev, staging, prod: ίδιο image, άλλο config        │
 │ rollback         │ πίσω στο προηγούμενο artifact                      │
-│ zero downtime    │ ο χρήστης δεν βλέπει τίποτα                        │
+│ zero downtime    │ ο χρήστης δεν καταλαβαίνει τίποτα                  │
 └──────────────────┴────────────────────────────────────────────────────┘
 
   Build once: ποτέ ξανά build για prod. Αυτό που δοκιμάστηκε είναι
@@ -35,13 +35,13 @@ DEPLOY · όλα
         maxUnavailable: 0     # κανένα λιγότερο: χωρίς downtime
     minReadySeconds: 10       # ready τόσα δευτερόλεπτα πριν το επόμενο
 
-  kubectl set image deploy/web web=ghcr.io/me/web:1.4.3
+  kubectl set image deploy/web web=ghcr.io/alice/web:1.4.3
   kubectl rollout status deploy/web        περίμενε, exit ≠ 0 αν αποτύχει
   kubectl rollout undo deploy/web          πίσω
 
-  Για να μη χάνονται requests όταν σβήνει ένα pod: η εφαρμογή
-  τελειώνει ό,τι κάνει στο SIGTERM (graceful shutdown), και
-  terminationGracePeriodSeconds αρκετό γι' αυτό.
+  Για να μη χάνονται requests όταν σβήνει ένα pod: με το SIGTERM η
+  εφαρμογή ολοκληρώνει ό,τι κάνει (graceful shutdown), και το
+  terminationGracePeriodSeconds είναι αρκετό γι' αυτό.
 
 3. Blue/green και canary
 ════════════════════════
@@ -53,7 +53,7 @@ DEPLOY · όλα
 
   Canary:
     ένα δεύτερο Deployment με 1 replica δίπλα στα 9 παλιά: ~10%
-    ακριβή ποσοστά: ingress-nginx canary annotations, Istio,
+    ακριβή ποσοστά: weights του Gateway API, Istio,
     Argo Rollouts, Flagger
 
 ┌────────────────┬──────────────────────────────────────────────────────┐
@@ -72,7 +72,7 @@ DEPLOY · όλα
   δουλεύει και με τις δύο: expand / contract.
 
     1. expand:    πρόσθεσε τη νέα στήλη (nullable). Deploy.
-    2. migrate:   ο κώδικας γράφει και στις δύο, γέμισε τα παλιά.
+    2. migrate:   ο κώδικας γράφει και στις δύο· γέμισε τις παλιές γραμμές.
     3. contract:  σβήσε την παλιά στήλη, σε επόμενο deploy.
 
   Ποτέ rename ή drop στήλης στο ίδιο deploy με τον κώδικα.
@@ -81,12 +81,12 @@ DEPLOY · όλα
 5. GitOps
 ═════════
 
-  Push:  το CI τρέχει kubectl/helm apply στον cluster
-  Pull:  ένα εργαλείο μέσα στον cluster κοιτάει ένα git repo και
-         κάνει τον cluster ίδιο με αυτό (Argo CD, Flux)
+  Push:  το CI τρέχει kubectl/helm apply στο cluster
+  Pull:  ένα εργαλείο μέσα στο cluster κοιτάει ένα git repo και
+         κάνει το cluster ίδιο με αυτό (Argo CD, Flux)
 
   Με GitOps το deploy είναι ένα commit που αλλάζει το tag του image,
-  και το rollback ένα git revert. Το CI δεν χρειάζεται πρόσβαση στον
+  και το rollback ένα git revert. Το CI δεν χρειάζεται πρόσβαση στο
   cluster.
 
 6. Checklist πριν το prod
@@ -95,7 +95,7 @@ DEPLOY · όλα
   [ ] image με tag έκδοσης ή digest, όχι :latest
   [ ] readinessProbe, resources, πάνω από 1 replica
   [ ] migrations συμβατές με την προηγούμενη έκδοση
-  [ ] ξέρω πώς κάνω rollback, και το έχω δοκιμάσει
+  [ ] το rollback είναι γνωστό και δοκιμασμένο
   [ ] dashboards και alerts για τη νέα έκδοση (observconv)
   [ ] όχι Παρασκευή απόγευμα
 

@@ -11,13 +11,13 @@ JENKINS · όλα
 ┌──────────────────┬────────────────────────────────────────────────────┐
 │ Λέξη             │ Τι είναι                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ controller       │ ο Jenkins server: UI, ρυθμίσεις, σειρά των builds  │
+│ controller       │ ο Jenkins server: UI, ρυθμίσεις, ουρά των builds   │
 │ agent            │ τρέχει τα builds· ο controller ιδανικά κανένα      │
-│ executor         │ πόσα builds μαζί σε έναν agent                     │
+│ executor         │ πόσα builds ταυτόχρονα σε έναν agent               │
 │ pipeline job     │ ένα Jenkinsfile, από SCM ή γραμμένο στο UI         │
 │ multibranch      │ βρίσκει branches και PRs με Jenkinsfile μόνος του  │
-│ declarative      │ pipeline { … }: η δομημένη σύνταξη, αυτή θες       │
-│ scripted         │ node { … }: σκέτος Groovy, για ειδικές περιπτώσεις │
+│ declarative      │ pipeline { … }: η δομημένη σύνταξη· προτίμησέ τη   │
+│ scripted         │ node { … }: σκέτο Groovy, για ειδικές περιπτώσεις  │
 │ shared library   │ κοινός κώδικας Groovy για πολλά Jenkinsfiles       │
 │ plugin           │ σχεδόν όλα είναι plugins: git, docker, credentials │
 └──────────────────┴────────────────────────────────────────────────────┘
@@ -55,14 +55,14 @@ JENKINS · όλα
 ════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Γράφω                            │ Τι κάνει                           │
+│ Γράφεις                          │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ agent any                        │ όποιος agent είναι ελεύθερος       │
 │ agent { label 'linux' }          │ agent με αυτό το label             │
 │ agent { docker {                 │ τα steps μέσα σε container: ίδια   │
 │   image 'eclipse-temurin:21' } } │ εργαλεία σε κάθε agent (plugin     │
 │                                  │ Docker Pipeline)                   │
-│ agent none + agent σε stage      │ διαφορετικό agent ανά stage        │
+│ agent none + agent σε stage      │ διαφορετικός agent ανά stage       │
 │ agent { kubernetes { … } }       │ pod ανά build (plugin kubernetes)  │
 └──────────────────────────────────┴────────────────────────────────────┘
 
@@ -76,26 +76,26 @@ JENKINS · όλα
   when { environment name: 'ENV', value: 'prod' }
   when { expression { params.DEPLOY } }
   when { allOf { branch 'main'; not { changeRequest() } } }
-  when { beforeAgent true; branch 'main' }     έλεγξε πριν πιάσει agent
+  when { beforeAgent true; branch 'main' }     έλεγχος πριν δεσμευτεί agent
 
 5. Credentials
 ══════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Τύπος                            │ Πώς το παίρνω                      │
+│ Τύπος                            │ Πώς το παίρνεις                    │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ username + password              │ X = credentials('id') →            │
 │                                  │ X_USR, X_PSW (και X = user:pass)   │
 │ secret text (token)              │ X = credentials('id') → $X         │
 │ secret file (kubeconfig)         │ X = credentials('id') → path       │
 │ SSH key                          │ sshagent(['id']) { sh 'ssh …' }    │
-│ μέσα σε ένα μόνο σημείο          │ withCredentials([string(           │
+│ μόνο σε ένα σημείο               │ withCredentials([string(           │
 │                                  │   credentialsId: 'id',             │
 │                                  │   variable: 'T')]) { sh '…$T' }    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   sh 'echo $GHCR_PSW | docker login ghcr.io -u $GHCR_USR --password-stdin'
-  Μονά εισαγωγικά: το secret δεν περνάει από τον Groovy, και ο
+  Μονά εισαγωγικά: το secret δεν περνάει από το Groovy, και ο
   Jenkins το κρύβει στα logs (****). Με διπλά, εμφανίζεται warning.
 
 6. Μεταβλητές που υπάρχουν πάντα
@@ -118,8 +118,8 @@ JENKINS · όλα
 │ retry(3) { … }                   │ ξαναδοκίμασε                       │
 │ timeout(5) { … }                 │ όριο σε λεπτά                      │
 │ dir('app') { … }                 │ cd για τα steps μέσα               │
-│ stash / unstash                  │ αρχεία από stage σε άλλο agent     │
-│ archiveArtifacts 'target/*.jar'  │ κράτα αρχεία στο build             │
+│ stash / unstash                  │ αρχεία από ένα stage σε άλλο       │
+│ archiveArtifacts 'target/*.jar'  │ κράτα αρχεία μαζί με το build      │
 │ junit '**/TEST-*.xml'            │ αποτελέσματα tests στο UI          │
 │ cleanWs()                        │ σβήσε το workspace                 │
 └──────────────────────────────────┴────────────────────────────────────┘
@@ -136,7 +136,7 @@ JENKINS · όλα
 
   webhook (GitHub → Jenkins)    το καλύτερο: τρέχει αμέσως
   pollSCM('H/5 * * * *')        κοιτάει το git κάθε 5 λεπτά
-  cron('H 2 * * *')             κάθε βράδυ, ό,τι κι αν άλλαξε
+  cron('H 2 * * *')             κάθε βράδυ, είτε άλλαξε κάτι είτε όχι
   H = ένας σταθερός τυχαίος αριθμός ανά job, για να μην ξεκινάνε όλα
   μαζί (cronRules).
 
@@ -144,13 +144,13 @@ JENKINS · όλα
 ══════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Βλέπω                            │ Συνήθως                            │
+│ Σύμπτωμα                         │ Συνήθως                            │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ docker: permission denied        │ ο χρήστης jenkins δεν είναι στο    │
 │                                  │ group docker                       │
 │ ./mvnw: Permission denied        │ git update-index --chmod=+x mvnw   │
 │ No such DSL method               │ λείπει plugin, ή λάθος σύνταξη     │
-│ το $X είναι άδειο                │ διπλά εισαγωγικά σε Groovy: \$X    │
+│ το $X είναι άδειο                │ διπλά εισαγωγικά στο Groovy: \$X   │
 │ το build κολλάει για πάντα       │ input χωρίς απάντηση: timeout      │
 │ γέμισε ο δίσκος                  │ buildDiscarder, cleanWs, docker    │
 │                                  │ system prune                       │

@@ -11,8 +11,8 @@ GITFLOW · ό,τι πρέπει να ξέρεις
 │ Μοντέλο          │ Πώς                                                │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ GitHub flow      │ main + μικρά branches + PR. Το πιο συνηθισμένο     │
-│ Trunk-based      │ όλοι στο main, branches λίγες ώρες, ό,τι δεν       │
-│                  │ είναι έτοιμο κρύβεται με feature flags             │
+│ Trunk-based      │ όλοι στο main, branches ως 1-2 μέρες, ό,τι δεν     │
+│                  │ είναι έτοιμο κρύβεται πίσω από feature flags       │
 │ Git Flow         │ main, develop, feature/, release/, hotfix/.        │
 │                  │ Για εκδόσεις με πρόγραμμα. Βαρύ για web apps       │
 └──────────────────┴────────────────────────────────────────────────────┘
@@ -20,8 +20,8 @@ GITFLOW · ό,τι πρέπει να ξέρεις
   git switch -c feature/login           νέο branch από το main
   git push -u origin feature/login      ανέβασέ το
   gh pr create --fill                   άνοιξε PR
-  git fetch && git rebase origin/main   πάρε τα νέα του main
+  git fetch && git rebase origin/main   φέρε τις αλλαγές του main
   git push --force-with-lease           μετά από rebase, με ασφάλεια
 
-  Μικρά PR, μία αλλαγή το καθένα. Το main προστατευμένο: μόνο με PR,
-  περασμένο CI και review.
+  Μικρά PR, μία αλλαγή στο καθένα. Το main είναι προστατευμένο: αλλάζει
+  μόνο με PR, αφού περάσουν το CI και το review.

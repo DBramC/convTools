@@ -22,7 +22,7 @@ KUBECTL · εντολές
 │ kubectl rollout undo deploy/web  │ πίσω στην προηγούμενη έκδοση       │
 │ kubectl get events -w            │ τι γίνεται στο cluster, ζωντανά    │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ kubectl config get-contexts      │ σε ποια clusters έχω πρόσβαση      │
+│ kubectl config get-contexts      │ σε ποια clusters έχεις πρόσβαση    │
 │ kubectl config use-context dev   │ άλλαξε cluster (context)           │
 │ kubectl config set-context \     │ namespace που ισχύει χωρίς -n      │
 │   --current --namespace=dev      │                                    │

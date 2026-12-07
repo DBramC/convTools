@@ -11,21 +11,21 @@ LINUX · εντολές
 │ sudo chown user:group f          │ αλλαγή ιδιοκτήτη                   │
 │ df -h  /  du -sh * | sort -h     │ ελεύθερος δίσκος / τι πιάνει χώρο  │
 │ free -h                          │ μνήμη                              │
-│ ps aux | grep java               │ βρες process                       │
-│ top  /  htop                     │ ποιος τρώει CPU και μνήμη          │
-│ kill 1234  /  kill -9 1234       │ σταμάτα / με το ζόρι               │
+│ ps aux | grep java               │ βρες ένα process                   │
+│ top  /  htop                     │ τι χρησιμοποιεί CPU και μνήμη      │
+│ kill 1234  /  kill -9 1234       │ σταμάτα / αναγκαστικά (SIGKILL)    │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ systemctl status docker          │ τρέχει; και τα τελευταία logs      │
 │ sudo systemctl restart docker    │ restart (start, stop, enable)      │
 │ journalctl -u docker -f          │ logs μιας υπηρεσίας, ζωντανά       │
-│ journalctl -p err -b             │ λάθη από το τελευταίο boot         │
+│ journalctl -p err -b             │ λάθη στο τρέχον boot               │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ sudo apt update && sudo apt \    │ ενημέρωσε το σύστημα               │
 │   upgrade                        │                                    │
-│ apt search x / apt install x     │ ψάξε / εγκατέστησε (με sudo)       │
-│ id  /  groups                    │ ποιος είμαι, σε ποια groups        │
+│ apt search x / apt install x     │ ψάξε / εγκατάστησε (με sudo)       │
+│ id  /  groups                    │ ποιος είσαι, σε ποια groups        │
 │ uname -a  /  cat /etc/os-release │ kernel / διανομή                   │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   755 = rwx r-x r-x (φάκελοι, scripts)   644 = rw- r-- r-- (αρχεία)
-  600 = μόνο εγώ (κλειδιά, .env)
+  600 = μόνο ο ιδιοκτήτης (κλειδιά, .env)

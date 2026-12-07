@@ -1,8 +1,8 @@
 TERRAFORM · εντολές
 
   Όλα: terraformRules
-  Γράφω σε .tf τι υποδομή θέλω, το terraform τη φτιάχνει και θυμάται
-  τι έφτιαξε στο state.
+  Περιγράφεις την υποδομή σε αρχεία .tf· το terraform τη φτιάχνει και
+  καταγράφει στο state τι έφτιαξε.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Εντολή                           │ Τι κάνει                           │
@@ -13,7 +13,7 @@ TERRAFORM · εντολές
 │ terraform plan                   │ τι θα αλλάξει, χωρίς να το κάνει   │
 │ terraform plan -out=tf.plan      │ κράτα το plan                      │
 │ terraform apply tf.plan          │ κάνε ακριβώς αυτό το plan          │
-│ terraform apply                  │ plan και ερώτηση yes               │
+│ terraform apply                  │ plan, μετά ζητάει yes              │
 │ terraform destroy                │ σβήσε ό,τι έφτιαξε                 │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ terraform output                 │ τα outputs, π.χ. IP, URL           │

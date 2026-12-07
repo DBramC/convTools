@@ -6,8 +6,8 @@ GIT · εντολές
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ git status -sb                   │ τι άλλαξε, σε ποιο branch είμαι    │
-│ git diff  /  git diff --staged   │ αλλαγές εκτός / μέσα στο commit    │
+│ git status -sb                   │ τι άλλαξε, σε ποιο branch είσαι    │
+│ git diff  /  git diff --staged   │ αλλαγές όχι staged / staged        │
 │ git add -p                       │ διάλεξε κομμάτια για το commit     │
 │ git commit -m "feat: add x"      │ commit                             │
 │ git commit --amend               │ διόρθωσε το τελευταίο, πριν push   │
@@ -20,10 +20,10 @@ GIT · εντολές
 │ git branch -d feat/x             │ σβήσε branch που έγινε merge       │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ git restore f                    │ πέτα τις αλλαγές του f             │
-│ git restore --staged f           │ βγάλε το f από το commit           │
-│ git reset --soft HEAD~1          │ ξε-commit, οι αλλαγές μένουν       │
+│ git restore --staged f           │ βγάλε το f από το staging          │
+│ git reset --soft HEAD~1          │ αναίρεσε το commit, κράτα αλλαγές  │
 │ git revert abc123                │ νέο commit που αναιρεί, μετά push  │
-│ git stash  /  git stash pop      │ κράτα στην άκρη / φέρ' τα πίσω     │
+│ git stash  /  git stash pop      │ κράτα στην άκρη / φέρε τα πίσω     │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   Χάθηκε κάτι;  git reflog  δείχνει πού ήταν το HEAD, και επιστρέφεις

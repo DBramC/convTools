@@ -59,10 +59,10 @@ K9S · όλα
 │ a                │ attach στο container                               │
 │ Shift+f          │ port-forward· :pf τα ενεργά                        │
 │ r                │ deploy / sts / ds: rollout restart                 │
-│ x                │ secret: δες τις τιμές decoded                      │
+│ x                │ secret: δες τις τιμές αποκωδικοποιημένες           │
 │ Ctrl+d           │ delete (ρωτάει)                                    │
 │ Ctrl+k           │ kill: delete χωρίς αναμονή                         │
-│ Space            │ επίλεξε πολλά, για delete μαζί                     │
+│ Space            │ επίλεξε πολλά, για να τα σβήσεις μαζί              │
 └──────────────────┴────────────────────────────────────────────────────┘
 
 5. Logs
@@ -72,11 +72,11 @@ K9S · όλα
 │ Πλήκτρο          │ Τι κάνει                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ s                │ autoscroll on / off                                │
-│ w                │ σπάσε τις μεγάλες γραμμές                          │
+│ w                │ αναδίπλωση των μεγάλων γραμμών                     │
 │ t                │ timestamps                                         │
 │ f                │ πλήρης οθόνη                                       │
 │ /                │ φίλτρο μέσα στα logs                               │
-│ Ctrl+s           │ σώσε σε αρχείο                                     │
+│ Ctrl+s           │ αποθήκευση σε αρχείο                               │
 └──────────────────┴────────────────────────────────────────────────────┘
 
 6. Ταξινόμηση και εμφάνιση
@@ -85,7 +85,7 @@ K9S · όλα
   Shift+c  CPU | Shift+m  μνήμη | Shift+n  όνομα | Shift+a  ηλικία
   Ctrl+w   wide: περισσότερες στήλες (node, IP)
   Ctrl+e   header on / off
-  CPU και μνήμη θέλουν metrics-server στον cluster.
+  Η CPU και η μνήμη θέλουν metrics-server στο cluster.
 
 7. Χρήσιμες οθόνες
 ══════════════════
@@ -93,15 +93,15 @@ K9S · όλα
   :xray deploy      ένα deployment με όλα όσα εξαρτώνται από αυτό
   :pulses           σύνοψη του cluster, ζωντανά
   :events           τι έγινε πρόσφατα
-  :helm             τα releases της helm
+  :helm             τα releases του helm
 
 8. Ρυθμίσεις
 ════════════
 
   ~/.config/k9s/config.yaml     γενικά (π.χ. readOnly, refreshRate)
-  ~/.config/k9s/aliases.yaml    δικές μου συντομίες: dp → deployments
-  ~/.config/k9s/hotkeys.yaml    δικά μου πλήκτρα για οθόνες
-  ~/.config/k9s/plugins.yaml    δικές μου εντολές πάνω σε ένα resource
+  ~/.config/k9s/aliases.yaml    δικές σου συντομίες: dp → deployments
+  ~/.config/k9s/hotkeys.yaml    δικά σου πλήκτρα για οθόνες
+  ~/.config/k9s/plugins.yaml    δικές σου εντολές πάνω σε ένα resource
   ~/.config/k9s/skins/          χρώματα
 
 9. Περισσότερα

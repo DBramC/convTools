@@ -12,13 +12,14 @@ HTTP · εντολές
 │   -w '%{http_code}\n' URL        │                                    │
 │ curl -L URL                      │ ακολούθα τα redirects              │
 │ curl --json '{"name":"x"}' URL   │ POST με JSON (και τα headers του)  │
-│ curl -H "Authorization: Bearer \ │ με token                           │
-│   $TOKEN" URL                    │                                    │
+│ curl --oauth2-bearer "$TOKEN" \  │ με token (Authorization: Bearer)   │
+│   URL                            │                                    │
 │ curl -u user:pass URL            │ Basic auth                         │
 │ curl -fsS URL                    │ για scripts: σφάλμα αν 4xx/5xx     │
 │ curl --retry 5 --retry-delay 2   │ ξαναδοκίμασε, π.χ. μετά από deploy │
-│ curl --resolve shop.test:443:\   │ στείλε στην IP σαν να ήταν το      │
-│   10.0.1.15 https://shop.test    │ domain, χωρίς DNS                  │
+│ curl --resolve \                 │ στείλε στην IP σαν να ήταν το      │
+│   shop.test:443:10.0.1.15 \      │ domain, χωρίς DNS                  │
+│   https://shop.test              │                                    │
 │ curl -o file URL                 │ κατέβασε σε αρχείο                 │
 └──────────────────────────────────┴────────────────────────────────────┘
 

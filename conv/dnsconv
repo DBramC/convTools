@@ -23,4 +23,4 @@ DNS · ό,τι πρέπει να ξέρεις
   Kubernetes   <service>.<namespace>.svc.cluster.local
   Docker       το όνομα του container, σε δικό σου network
 
-  NXDOMAIN = το όνομα δεν υπάρχει    SERVFAIL = ο server δεν μπόρεσε
+  NXDOMAIN = το όνομα δεν υπάρχει    SERVFAIL = ο server απέτυχε

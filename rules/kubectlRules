@@ -8,29 +8,29 @@ KUBECTL · όλα
                                   ▲
                           ConfigMap, Secret, PVC
 
-  Γράφω στο YAML τι θέλω (spec), ο cluster το κάνει να ισχύει (status).
-  Σβήνω ένα pod: το Deployment φτιάχνει αμέσως άλλο.
+  Γράφεις στο YAML τι θέλεις (spec)· το cluster το εφαρμόζει (status).
+  Σβήνεις ένα pod: το Deployment φτιάχνει αμέσως άλλο.
 
-┌─────────────┬───────┬─────────────────────────────────────────────────┐
-│ Είδος       │ Short │ Τι είναι                                        │
-├─────────────┼───────┼─────────────────────────────────────────────────┤
-│ Pod         │ po    │ ένα ή περισσότερα containers μαζί, προσωρινό    │
-│ Deployment  │ deploy│ κρατάει N pods ζωντανά, κάνει rolling update    │
-│ ReplicaSet  │ rs    │ το φτιάχνει το Deployment, δεν το πειράζω       │
-│ Service     │ svc   │ σταθερό όνομα και IP για pods με ίδια labels    │
-│ Ingress     │ ing   │ HTTP από έξω, με domain και path                │
-│ ConfigMap   │ cm    │ ρυθμίσεις ως env ή αρχεία                       │
-│ Secret      │ secret│ για κωδικούς: base64, όχι κρυπτογράφηση         │
-│ PVC         │ pvc   │ ζητάω δίσκο που μένει όταν πεθάνει το pod       │
-│ Namespace   │ ns    │ ξεχωριστός χώρος για ονόματα, π.χ. dev, prod    │
-│ StatefulSet │ sts   │ για βάσεις: σταθερό όνομα και δίσκος ανά pod    │
-│ DaemonSet   │ ds    │ ένα pod σε κάθε node                            │
-│ Job/CronJob │ cj    │ τρέχει μία φορά / με πρόγραμμα                  │
-│ Node        │ no    │ μηχάνημα του cluster                            │
-└─────────────┴───────┴─────────────────────────────────────────────────┘
+┌─────────────┬────────┬────────────────────────────────────────────────┐
+│ Είδος       │ Short  │ Τι είναι                                       │
+├─────────────┼────────┼────────────────────────────────────────────────┤
+│ Pod         │ po     │ ένα ή περισσότερα containers μαζί, προσωρινό   │
+│ Deployment  │ deploy │ κρατάει N pods ζωντανά, κάνει rolling update   │
+│ ReplicaSet  │ rs     │ το φτιάχνει το Deployment· μην το πειράζεις    │
+│ Service     │ svc    │ σταθερό όνομα και IP για pods με ίδια labels   │
+│ Ingress     │ ing    │ HTTP από έξω, με domain και path               │
+│ ConfigMap   │ cm     │ ρυθμίσεις ως env ή αρχεία                      │
+│ Secret      │ secret │ για κωδικούς: base64, όχι κρυπτογράφηση        │
+│ PVC         │ pvc    │ αίτημα για δίσκο που μένει μετά το pod         │
+│ Namespace   │ ns     │ ξεχωριστός χώρος για ονόματα, π.χ. dev, prod   │
+│ StatefulSet │ sts    │ για βάσεις: σταθερό όνομα και δίσκος ανά pod   │
+│ DaemonSet   │ ds     │ ένα pod σε κάθε node                           │
+│ Job/CronJob │ cj     │ τρέχει μία φορά / με πρόγραμμα                 │
+│ Node        │ no     │ μηχάνημα του cluster                           │
+└─────────────┴────────┴────────────────────────────────────────────────┘
 
-2. Βλέπω
-════════
+2. Επισκόπηση
+═════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Εντολή                           │ Τι δείχνει                         │
@@ -42,14 +42,14 @@ KUBECTL · όλα
 │ kubectl get deploy web -o yaml   │ όλο το YAML, όπως είναι τώρα       │
 │ kubectl get po -o jsonpath=\     │ ένα πεδίο, π.χ. τα IPs             │
 │   '{.items[*].status.podIP}'     │                                    │
-│ kubectl get endpoints web        │ σε ποια pods στέλνει το service    │
+│ kubectl describe svc web         │ σε ποια pods στέλνει το service    │
 │ kubectl top po  /  top no        │ CPU και μνήμη (θέλει metrics)      │
 │ kubectl api-resources            │ όλα τα είδη και τα short names     │
 │ kubectl explain deploy.spec      │ τεκμηρίωση για κάθε πεδίο          │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-3. Φτιάχνω και αλλάζω
-═════════════════════
+3. Δημιουργία και αλλαγές
+═════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Εντολή                           │ Τι κάνει                           │
@@ -59,14 +59,14 @@ KUBECTL · όλα
 │ kubectl diff -f app.yaml         │ τι θα αλλάξει, πριν το apply       │
 │ kubectl create deploy web \      │ γρήγορα χωρίς αρχείο               │
 │   --image=nginx --replicas=2     │                                    │
-│ kubectl create deploy web \      │ βγάλε το YAML σε αρχείο, για       │
-│   --image=nginx \                │ αρχή χωρίς να γράψω από το μηδέν   │
+│ kubectl create deploy web \      │ γράψε το YAML σε αρχείο, για να    │
+│   --image=nginx \                │ μην το γράψεις από το μηδέν        │
 │   --dry-run=client -o yaml > d.y │                                    │
 │ kubectl expose deploy web \      │ φτιάξε service για το deployment   │
 │   --port=80                      │                                    │
 │ kubectl set image deploy/web \   │ νέα έκδοση image, rolling update   │
 │   web=nginx:1.27                 │                                    │
-│ kubectl edit deploy web          │ αλλαγή στον $EDITOR, σώσε = apply  │
+│ kubectl edit deploy web          │ άλλαξε στον $EDITOR, σώσε = apply  │
 │ kubectl label po web-x env=dev   │ βάλε label                         │
 │ kubectl delete po web-x          │ σβήσε, το deployment φτιάχνει νέο  │
 │ kubectl delete deploy web        │ σβήσε το deployment και τα pods    │
@@ -76,7 +76,7 @@ KUBECTL · όλα
 ═══════════
 
   kubectl rollout status deploy/web          περίμενε να τελειώσει
-  kubectl rollout history deploy/web         οι εκδόσεις
+  kubectl rollout history deploy/web         τα revisions
   kubectl rollout undo deploy/web            πίσω μία
   kubectl rollout undo deploy/web --to-revision=2
   kubectl rollout restart deploy/web         νέα pods, π.χ. μετά από αλλαγή cm
@@ -95,14 +95,14 @@ KUBECTL · όλα
 │ CreateContainerConfig… │ λείπει ConfigMap ή Secret                    │
 │ OOMKilled              │ ξεπέρασε το limits.memory                    │
 │ Running, 0/1 Ready     │ αποτυγχάνει το readinessProbe                │
-│ Service χωρίς endpoints│ το selector δεν ταιριάζει με τα labels       │
+│ Service, 0 endpoints   │ το selector δεν ταιριάζει με τα labels       │
 └────────────────────────┴──────────────────────────────────────────────┘
 
   kubectl logs web-x -c sidecar             container μέσα σε pod με πολλά
-  kubectl logs deploy/web --all-containers  logs από το deployment
+  kubectl logs deploy/web --all-pods        όλα τα pods του deployment
   kubectl run tmp --rm -it --image=busybox -- sh
                                             προσωρινό pod για wget, nslookup
-  kubectl debug -it web-x --image=busybox   debug container δίπλα στο pod
+  kubectl debug -it web-x --image=busybox   debug container μέσα στο pod
   kubectl port-forward po/web-x 8080:80     δοκίμασε το pod χωρίς service
 
 6. Το YAML
@@ -137,13 +137,13 @@ KUBECTL · όλα
     selector: {app: web}              # βρίσκει τα pods με αυτό το label
     ports: [{port: 80, targetPort: 80}]
 
-  Μέσα στον cluster:  http://web  ή  http://web.<namespace>.svc
+  Μέσα στο cluster:  http://web  ή  http://web.<namespace>.svc
 
 7. Contexts και namespaces
 ══════════════════════════
 
-  kubectl config get-contexts                   ποια clusters ξέρω
-  kubectl config current-context                σε ποιο είμαι
+  kubectl config get-contexts                   τα contexts του kubeconfig σου
+  kubectl config current-context                ποιο είναι ενεργό
   kubectl config use-context kind-x             άλλαξε cluster
   kubectl config set-context --current --namespace=dev
   kubectl create ns dev                         νέο namespace

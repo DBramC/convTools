@@ -30,7 +30,7 @@ CRON · όλα
 2. crontab στο Linux
 ════════════════════
 
-  crontab -e                     τα δικά μου jobs
+  crontab -e                     τα δικά σου jobs
   crontab -l                     δες τα
   sudo crontab -e -u app         ενός άλλου χρήστη
   /etc/cron.d/backup             του συστήματος: έχει και πεδίο χρήστη
@@ -40,7 +40,7 @@ CRON · όλα
   Μέσα στο crontab:
     SHELL=/bin/bash
     PATH=/usr/local/bin:/usr/bin:/bin
-    MAILTO=""                      μην στέλνεις email με την έξοδο
+    MAILTO=""                      μη στέλνεις email με την έξοδο
     */5 * * * * /opt/app/check.sh >> /var/log/check.log 2>&1
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
@@ -51,16 +51,16 @@ CRON · όλα
 │ το % στην εντολή                 │ \% : στο crontab το % = νέα γραμμή │
 │ δεν είναι εκτελέσιμο             │ chmod +x, και #! στην αρχή         │
 │ τρέχει δύο φορές μαζί            │ flock -n /tmp/x.lock cmd           │
-│ λάθος ώρα                        │ timedatectl: ο server είναι σε UTC │
+│ λάθος ώρα                        │ timedatectl: συχνά είναι σε UTC    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-3. systemd timers (η νέα εκδοχή)
-════════════════════════════════
+3. systemd timers (η νεότερη λύση)
+══════════════════════════════════
 
   /etc/systemd/system/backup.timer:
     [Timer]
     OnCalendar=*-*-* 02:30:00      κάθε μέρα 02:30
-    Persistent=true                αν ήταν κλειστό, τρέξε όταν ανοίξει
+    Persistent=true                αν ήταν σβηστό, τρέχει μόλις ανοίξει
     [Install]
     WantedBy=timers.target
   + backup.service με το ExecStart= (linuxRules §5)
@@ -78,8 +78,8 @@ CRON · όλα
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ Kubernetes       │ CronJob: schedule: "0 2 * * *", timeZone:          │
 │                  │ "Europe/Athens", concurrencyPolicy: Forbid         │
-│ GitHub Actions   │ on: schedule: - cron: "0 2 * * *" | πάντα UTC,     │
-│                  │ μπορεί να καθυστερήσει, ελάχιστο κάθε 5 λεπτά      │
+│ GitHub Actions   │ on: schedule: - cron: "0 2 * * *" | UTC αν δεν     │
+│                  │ οριστεί timezone:· ίσως αργήσει· ελάχιστο 5 λεπτά  │
 │ Jenkins          │ triggers { cron('H 2 * * *') } | H = σταθερό       │
 │                  │ "τυχαίο" ανά job, για να μην ξεκινάνε όλα μαζί     │
 │                  │ H/15 = κάθε 15 λεπτά, σε σταθερό λεπτό ανά job     │

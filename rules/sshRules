@@ -13,14 +13,14 @@ SSH · όλα
 │ id_ed25519       │ ιδιωτικό κλειδί: ποτέ δεν φεύγει από το μηχάνημα   │
 │ id_ed25519.pub   │ δημόσιο: το δίνεις σε servers, GitHub, cloud       │
 │ authorized_keys  │ (server) ποια δημόσια κλειδιά μπαίνουν             │
-│ known_hosts      │ (client) τα fingerprints των servers που ξέρω      │
+│ known_hosts      │ (client) τα fingerprints των γνωστών servers       │
 │ config           │ (client) ονόματα και ρυθμίσεις ανά server          │
 │ sshd_config      │ (server, /etc/ssh) ρυθμίσεις του SSH server        │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  Πρώτη σύνδεση: "authenticity of host can't be established" = δεν
-  ξέρω ακόμα αυτόν τον server. Αν αλλάξει αργότερα, το ssh σταματάει:
-  είτε ξαναστήθηκε ο server (ssh-keygen -R host), είτε κάποιος στη μέση.
+  Πρώτη σύνδεση: "authenticity of host can't be established" = ο client
+  δεν ξέρει ακόμα αυτόν τον server. Αν αλλάξει αργότερα, το ssh σταματάει:
+  είτε ξαναστήθηκε ο server (ssh-keygen -R host), είτε κάποιος παρεμβάλλεται.
 
 2. Κλειδιά
 ══════════
@@ -51,19 +51,19 @@ SSH · όλα
       IdentityFile ~/.ssh/github_ed25519
 
   Host *
-      ServerAliveInterval 60     # να μην κλείνει όταν δεν γράφω
+      ServerAliveInterval 60     # να μην κλείνει όταν δεν γράφεις
 
   Το config ισχύει και για scp, rsync, git, ansible.
 
 4. ssh-agent
 ════════════
 
-  Κρατάει τα κλειδιά ανοιχτά, για να μη γράφω passphrase κάθε φορά.
+  Κρατάει τα κλειδιά ανοιχτά, για να μη γράφεις το passphrase κάθε φορά.
     eval "$(ssh-agent)"          ξεκίνα (συνήθως το κάνει το desktop)
     ssh-add                      πρόσθεσε το default κλειδί
     ssh-add -l                   ποια κρατάει
     ssh -A host                  agent forwarding: μόνο σε servers που
-                                 εμπιστεύομαι, ο root εκεί τον χρησιμοποιεί
+                                 εμπιστεύεσαι· ο root εκεί τον χρησιμοποιεί
 
 5. Αρχεία
 ═════════
@@ -72,7 +72,7 @@ SSH · όλα
 │ Εντολή                               │ Τι κάνει                       │
 ├──────────────────────────────────────┼────────────────────────────────┤
 │ scp -r dir host:/srv/                │ φάκελος                        │
-│ rsync -avz src/ host:/dst/           │ μόνο αλλαγές, κρατάει δικαιώμ. │
+│ rsync -avz src/ host:/dst/           │ μόνο αλλαγές, με τα δικαιώματα │
 │ rsync -avz --delete src/ host:/dst/  │ σβήνει ό,τι λείπει από το src  │
 │ rsync -avzn …                        │ -n: δοκιμή, δείξε τι θα γίνει  │
 │ sftp host                            │ interactive: ls, get, put      │
@@ -87,10 +87,10 @@ SSH · όλα
 │ Εντολή                               │ Τι κάνει                       │
 ├──────────────────────────────────────┼────────────────────────────────┤
 │ ssh -L 8080:localhost:80 host        │ local: το :80 του server στο   │
-│                                      │ δικό μου localhost:8080        │
+│                                      │ δικό σου localhost:8080        │
 │ ssh -L 5432:db.internal:5432 bastion │ μια βάση που βλέπει μόνο ο     │
 │                                      │ bastion                        │
-│ ssh -R 9000:localhost:3000 host      │ remote: το δικό μου :3000 στο  │
+│ ssh -R 9000:localhost:3000 host      │ remote: το δικό σου :3000 στο  │
 │                                      │ :9000 του server               │
 │ ssh -D 1080 host                     │ SOCKS proxy μέσω του server    │
 │ ssh -N -f -L …                       │ μόνο tunnel, στο παρασκήνιο    │
@@ -107,8 +107,8 @@ SSH · όλα
   sudo systemctl reload ssh        κράτα ανοιχτή μια σύνδεση ως δοκιμή!
   journalctl -u ssh -f             ποιος προσπαθεί να μπει
 
-8. Δεν μπαίνω
-═════════════
+8. Η σύνδεση αποτυγχάνει
+════════════════════════
 
 ┌───────────────────────────────┬───────────────────────────────────────┐
 │ Μήνυμα                        │ Συνήθως                               │

@@ -14,11 +14,11 @@ DNS · όλα
 ┌───────────────┬───────────────────────────────────────────────────────┐
 │ Λέξη          │ Τι είναι                                              │
 ├───────────────┼───────────────────────────────────────────────────────┤
-│ resolver      │ ρωτάει για λογαριασμό μου και κρατάει cache           │
+│ resolver      │ ρωτάει για λογαριασμό του client, κρατάει cache       │
 │ authoritative │ ο server που ορίζει τα records ενός domain            │
 │ zone          │ όλα τα records ενός domain, σε έναν πάροχο DNS        │
-│ registrar     │ από όπου αγόρασα το domain· εκεί ορίζω τους NS        │
-│ TTL           │ πόση ώρα μένει μια απάντηση στις caches               │
+│ registrar     │ από όπου αγοράστηκε το domain· εκεί ορίζονται οι NS   │
+│ TTL           │ πόσο χρόνο μένει μια απάντηση στις caches             │
 │ apex          │ το σκέτο domain, example.com, χωρίς www               │
 └───────────────┴───────────────────────────────────────────────────────┘
 
@@ -44,7 +44,7 @@ DNS · όλα
 3. Αλλαγές και TTL
 ══════════════════
 
-  "Propagation" δεν υπάρχει: απλά οι caches κρατάνε την παλιά τιμή
+  "Propagation" δεν υπάρχει: απλώς οι caches κρατάνε την παλιά τιμή
   μέχρι να λήξει το TTL.
     1. Μέρες πριν: TTL στα 300.
     2. Αλλαγή της IP.
@@ -58,8 +58,8 @@ DNS · όλα
 │ Αρχείο / εντολή      │ Τι κάνει                                       │
 ├──────────────────────┼────────────────────────────────────────────────┤
 │ /etc/hosts           │ ονόματα που λύνονται τοπικά, πριν το DNS       │
-│ /etc/resolv.conf     │ nameserver = ποιον ρωτάω, search = τι προσθέτω │
-│                      │ σε σκέτα ονόματα                               │
+│ /etc/resolv.conf     │ nameserver = ποιος ρωτιέται, search = τι       │
+│                      │ προστίθεται σε σκέτα ονόματα                   │
 │ /etc/nsswitch.conf   │ hosts: με ποια σειρά (files, dns, mdns…)       │
 │ getent hosts x       │ όπως το λύνει κάθε πρόγραμμα                   │
 │ dig / host           │ ρωτάνε τον DNS κατευθείαν, χωρίς /etc/hosts    │
@@ -69,8 +69,8 @@ DNS · όλα
 5. Docker και Kubernetes
 ════════════════════════
 
-  Docker:  σε δικό σου network (όχι το default bridge), ο DNS
-  127.0.0.11 λύνει τα ονόματα των containers και των services του
+  Docker:  σε δικό σου network (όχι το default bridge), ο DNS server
+  στο 127.0.0.11 λύνει τα ονόματα των containers και των services του
   compose.
 
   Kubernetes:  το CoreDNS λύνει:
@@ -87,12 +87,12 @@ DNS · όλα
 ═══════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Βλέπω                │ Συνήθως                                        │
+│ Βλέπεις              │ Συνήθως                                        │
 ├──────────────────────┼────────────────────────────────────────────────┤
 │ NXDOMAIN             │ λάθος όνομα, ή το record δεν φτιάχτηκε ακόμα   │
-│ SERVFAIL             │ ο server δεν μπόρεσε: DNSSEC, NS που δεν       │
-│                      │ απαντάνε                                       │
-│ timeout              │ δεν φτάνω τον DNS server: firewall στο port 53 │
+│ SERVFAIL             │ ο server απέτυχε: DNSSEC, NS που δεν           │
+│                      │ απαντούν                                       │
+│ timeout              │ ο DNS server δεν απαντά: firewall, port 53     │
 │ παλιά IP             │ cache: περίμενε το TTL, ή ρώτα τον NS          │
 │ δουλεύει με dig,     │ το /etc/hosts ή το search domain αλλάζει την   │
 │ όχι στο πρόγραμμα    │ απάντηση: getent hosts                         │
@@ -105,4 +105,4 @@ DNS · όλα
 
   man dig | man resolv.conf
   Kubernetes: kubernetes.io/docs/concepts/services-networking/dns-pod-service
-  Ελεύθερο βιβλίο: "How DNS works" (howdns.works), jvns.ca για DNS
+  Δωρεάν υλικό: "How DNS works" (howdns.works), jvns.ca για DNS

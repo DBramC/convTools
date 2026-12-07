@@ -17,7 +17,7 @@ ANSIBLE · όλα
 │ role         │ φάκελος με tasks, templates, defaults για ένα θέμα     │
 │ handler      │ task που τρέχει μόνο αν κάτι άλλαξε (π.χ. restart)     │
 │ facts        │ ό,τι μαζεύει από τον server: OS, IP, μνήμη             │
-│ idempotent   │ δεύτερη φορά = καμία αλλαγή (ok, όχι changed)          │
+│ idempotent   │ δεύτερη εκτέλεση = καμία αλλαγή (ok, όχι changed)      │
 └──────────────┴────────────────────────────────────────────────────────┘
 
 2. Inventory
@@ -38,7 +38,7 @@ ANSIBLE · όλα
 
   group_vars/web.yml     μεταβλητές για όλο το group web
   host_vars/web1.yml     μόνο για τον web1
-  ansible.cfg:  [defaults] inventory = inventory.yml, για να μη γράφω -i
+  ansible.cfg:  [defaults] inventory = inventory.yml, για να μη χρειάζεται -i
 
 3. Playbook
 ═══════════
@@ -79,16 +79,16 @@ ANSIBLE · όλα
 │ lineinfile           │ μία γραμμή σε αρχείο                           │
 │ service / systemd    │ start, stop, enable                            │
 │ user / group         │ χρήστες                                        │
-│ authorized_key       │ SSH κλειδί σε χρήστη                           │
+│ authorized_key       │ κλειδί SSH για έναν χρήστη                     │
 │ git                  │ clone / pull                                   │
 │ get_url / unarchive  │ κατέβασε / αποσυμπίεσε                         │
-│ command / shell      │ οτιδήποτε άλλο· δεν είναι idempotent μόνα τους │
+│ command / shell      │ οτιδήποτε άλλο· όχι idempotent από μόνα τους   │
 │ debug                │ τύπωσε μεταβλητή: msg: "{{ x }}"               │
 │ docker_container     │ community.docker: containers                   │
-│ k8s                  │ kubernetes.core: YAML στον cluster             │
+│ k8s                  │ kubernetes.core: YAML στο cluster              │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  Γράφε το πλήρες όνομα: ansible.builtin.copy, όχι σκέτο copy.
+  Γράψε το πλήρες όνομα: ansible.builtin.copy, όχι σκέτο copy.
 
 5. Μεταβλητές, συνθήκες, loops
 ══════════════════════════════
@@ -104,7 +104,7 @@ ANSIBLE · όλα
 
   Σειρά (λίγο απλοποιημένη, το τελευταίο κερδίζει):
     role defaults < inventory / group_vars < host_vars < play vars
-    < role vars < set_fact / register < -e στη γραμμή
+    < role vars < set_fact / register < -e στη γραμμή εντολών
 
 6. Roles
 ════════
@@ -132,7 +132,7 @@ ANSIBLE · όλα
   ansible-vault edit / view / encrypt / decrypt  αρχείο
   ansible-playbook site.yml --ask-vault-pass
   ansible-playbook site.yml --vault-password-file ~/.vault_pass
-  Συνήθεια:  vault_db_password στο vault.yml, και db_password:
+  Σύμβαση:  vault_db_password στο vault.yml, και db_password:
   "{{ vault_db_password }}" σε απλό αρχείο, για να φαίνεται τι υπάρχει.
 
 8. Debug
@@ -144,7 +144,7 @@ ANSIBLE · όλα
 │ ansible-playbook … -v / -vvv     │ περισσότερες λεπτομέρειες          │
 │ … --check --diff                 │ τι θα άλλαζε, χωρίς αλλαγές        │
 │ … --syntax-check                 │ λάθη στο YAML                      │
-│ … --list-tasks / --list-hosts    │ τι θα τρέξει, σε ποιους            │
+│ … --list-tasks / --list-hosts    │ τι θα τρέξει, σε ποιους servers    │
 │ … --start-at-task "Site config"  │ ξεκίνα από εκεί                    │
 │ … --step                         │ ερώτηση πριν από κάθε task         │
 │ ansible web1 -m setup            │ όλα τα facts ενός server           │
@@ -152,7 +152,7 @@ ANSIBLE · όλα
 └──────────────────────────────────┴────────────────────────────────────┘
 
   UNREACHABLE = πρόβλημα SSH (sshRules §8).  FAILED = το task απέτυχε.
-  changed σε κάθε τρέξιμο = το task δεν είναι idempotent.
+  changed σε κάθε εκτέλεση = το task δεν είναι idempotent.
 
 9. Περισσότερα
 ══════════════

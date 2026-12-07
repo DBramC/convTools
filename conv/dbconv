@@ -1,7 +1,7 @@
 ΒΑΣΕΙΣ · ό,τι πρέπει να ξέρεις
 
   Όλα: dbRules | Δες και: secretsconv
-  Ό,τι πρέπει να μείνει όταν σβήσει το container.
+  Βάσεις δεδομένων: ό,τι πρέπει να μείνει όταν σβηστεί ένα container.
 
 ┌────────────────┬───────┬──────────────────────────────────────────────┐
 │ Βάση           │ Port  │ Για                                          │
@@ -14,13 +14,13 @@
 └────────────────┴───────┴──────────────────────────────────────────────┘
 
   postgresql://user:pass@db:5432/shop        ή JDBC:
-  jdbc:postgresql://db:5432/shop             (user, pass χωριστά)
+  jdbc:postgresql://db:5432/shop             (user και password χωριστά)
 
   Docker:  χωρίς δικό σου volume, νέο container = άδεια βάση
     docker run -d --name db -e POSTGRES_PASSWORD=… \
       -v pgdata:/var/lib/postgresql/data -p 5432:5432 postgres:17
   Kubernetes:  StatefulSet + PVC, ή managed βάση (RDS, Azure DB)
 
-  Backup που δεν δοκίμασες να κάνεις restore δεν είναι backup.
+  Ένα backup που δεν δοκίμασες ποτέ να κάνεις restore δεν είναι backup.
   Αλλαγές στο schema με migrations (Flyway, Liquibase), όχι με το χέρι.
   UPDATE και DELETE χωρίς WHERE = όλος ο πίνακας!

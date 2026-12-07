@@ -7,7 +7,7 @@ HELM · όλα
   Για Helm 4: όπου ένα flag άλλαξε όνομα, το παλιό είναι σε παρένθεση.
 
   chart (templates + values.yaml)
-        + τα δικά μου values ──▶ YAML ──▶ cluster = release
+        + τα δικά σου values ──▶ YAML ──▶ cluster = release
 
 ┌─────────────┬─────────────────────────────────────────────────────────┐
 │ Λέξη        │ Τι είναι                                                │
@@ -15,7 +15,7 @@ HELM · όλα
 │ chart       │ φάκελος ή .tgz με templates Kubernetes και defaults     │
 │ values      │ οι ρυθμίσεις που μπαίνουν στα κενά των templates        │
 │ release     │ ένα install του chart, με όνομα, σε ένα namespace       │
-│ revision    │ κάθε upgrade ή rollback = νέα έκδοση του release        │
+│ revision    │ κάθε upgrade ή rollback = νέο revision                  │
 │ repo        │ αποθήκη charts σε URL, ή OCI registry (oci://…)         │
 │ hook        │ Job που τρέχει πριν / μετά το install, π.χ. migration   │
 └─────────────┴─────────────────────────────────────────────────────────┘
@@ -39,7 +39,7 @@ HELM · όλα
 │ κράτα τα προηγούμενα στο upgrade │ --reset-then-reuse-values          │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  Τα values κρατάω σε αρχείο στο git, όχι σε --set που ξεχνιέται.
+  Κράτα τα values σε αρχείο στο git, όχι σε --set που ξεχνιέται.
 
 3. Install, upgrade, rollback
 ═════════════════════════════
@@ -48,28 +48,29 @@ HELM · όλα
 │ Επιλογή                          │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ upgrade --install                │ install αν λείπει, αλλιώς upgrade  │
-│ -n dev --create-namespace        │ σε namespace, φτιάξ' το αν λείπει  │
+│ -n dev --create-namespace        │ σε namespace, νέο αν δεν υπάρχει   │
 │ --version 18.2.0                 │ συγκεκριμένη έκδοση του chart      │
 │ --wait --timeout 5m              │ περίμενε να είναι Ready τα pods    │
 │ --rollback-on-failure            │ αν αποτύχει, γύρνα πίσω μόνο του   │
 │                                  │ (στη v3 λεγόταν --atomic)          │
 │ --dry-run=server                 │ δοκιμή χωρίς αλλαγές               │
-│ helm rollback web                │ στην προηγούμενη έκδοση            │
-│ helm uninstall web --keep-history│ σβήσε, κράτα την ιστορία           │
+│ helm rollback web                │ στο προηγούμενο revision           │
+│ helm uninstall web \             │ σβήσε, αλλά κράτα το history       │
+│   --keep-history                 │                                    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-4. Βλέπω τι έγινε
-═════════════════
+4. Τι έγινε
+═══════════
 
   helm list -A -a                  όλα, και όσα απέτυχαν
   helm status web                  κατάσταση + τα NOTES του chart
   helm get values web --all        όλα τα values, και τα defaults
-  helm get manifest web            το YAML που μπήκε στον cluster
+  helm get manifest web            το YAML που μπήκε στο cluster
   helm history web                 revisions, με το γιατί απέτυχαν
   helm show chart bitnami/nginx    έκδοση, περιγραφή του chart
   helm pull bitnami/nginx --untar  κατέβασε το chart να το διαβάσεις
 
-5. Δικό μου chart
+5. Δικό σου chart
 ═════════════════
 
   helm create mychart
@@ -89,7 +90,7 @@ HELM · όλα
 │ {{ .Chart.AppVersion }}          │ από το Chart.yaml                  │
 │ {{ .Values.x | default "a" }}    │ το x, ή "a" αν λείπει              │
 │ {{ .Values.x | quote }}          │ μέσα σε " "                        │
-│ {{- if .Values.ingress.enabled }}│ κομμάτι μόνο αν ισχύει, ως το      │
+│ {{- if .Values.tls.enabled }}    │ κομμάτι μόνο αν ισχύει, ως το      │
 │   …  {{- end }}                  │ end | το - σβήνει τα κενά δίπλα    │
 │ {{- range .Values.ports }}       │ μία φορά για κάθε στοιχείο         │
 │ {{- toYaml .Values.res |         │ ολόκληρο block YAML με εσοχή 12    │
@@ -111,7 +112,7 @@ HELM · όλα
   helm search hub postgres                  στο Artifact Hub
   helm install db oci://registry-1.docker.io/bitnamicharts/postgresql
   helm registry login ghcr.io
-  helm push mychart-0.1.0.tgz oci://ghcr.io/user
+  helm push mychart-0.1.0.tgz oci://ghcr.io/alice
 
 7. Περισσότερα
 ══════════════

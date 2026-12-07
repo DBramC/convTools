@@ -6,8 +6,8 @@ KUBERNETES · όλα
 
   kubectl apply ──▶ API server ──▶ etcd (η επιθυμητή κατάσταση)
                         │
-         controllers: κάνε την πραγματικότητα ίδια με το etcd
-         scheduler:   διάλεξε node για κάθε νέο pod
+         controllers: κάνουν την πραγματικότητα ίδια με το etcd
+         scheduler:   διαλέγει node για κάθε νέο pod
                         │
                         ▼
          node: kubelet ξεκινάει τα containers (containerd)
@@ -31,13 +31,13 @@ KUBERNETES · όλα
   metadata: { name: web, namespace: shop }
   spec:
     replicas: 3
-    selector: { matchLabels: { app: web } }     # ποια pods είναι δικά μου
+    selector: { matchLabels: { app: web } }     # ποια pods διαχειρίζεται
     template:
       metadata: { labels: { app: web } }        # ίδιο με το selector!
       spec:
         containers:
           - name: web
-            image: ghcr.io/me/web:1.4.2         # ποτέ :latest σε prod
+            image: ghcr.io/alice/web:1.4.2      # ποτέ :latest σε prod
             ports: [{ containerPort: 8080 }]
             envFrom: [{ configMapRef: { name: web-config } }]
             resources:
@@ -78,8 +78,8 @@ KUBERNETES · όλα
 ┌────────────────┬──────────────────────────────────────────────────────┐
 │ Πεδίο          │ Τι κάνει                                             │
 ├────────────────┼──────────────────────────────────────────────────────┤
-│ requests       │ τόσα κρατάει ο scheduler για το pod στο node         │
-│ limits cpu     │ πάνω από αυτό: throttling, το pod αργεί              │
+│ requests       │ ό,τι δεσμεύει ο scheduler για το pod στο node        │
+│ limits cpu     │ πάνω από αυτό: throttling, το pod επιβραδύνεται      │
 │ limits memory  │ πάνω από αυτό: OOMKilled, restart                    │
 └────────────────┴──────────────────────────────────────────────────────┘
 
@@ -115,7 +115,7 @@ KUBERNETES · όλα
 ├────────────────────┼──────────────────────────────────────────────────┤
 │ ServiceAccount     │ η ταυτότητα του pod απέναντι στο API             │
 │ Role, RoleBinding  │ τι επιτρέπεται, σε ποιον, σε ένα namespace       │
-│ ClusterRole        │ το ίδιο, σε όλο τον cluster                      │
+│ ClusterRole        │ το ίδιο, σε όλο το cluster                       │
 │ NetworkPolicy      │ ποια pods μιλάνε με ποια. Χωρίς αυτήν: όλα       │
 │                    │ με όλα. Θέλει CNI που την υποστηρίζει            │
 │ securityContext    │ runAsNonRoot: true, readOnlyRootFilesystem       │
@@ -133,7 +133,7 @@ KUBERNETES · όλα
 │ ContainerCreating    │ κατεβάζει image, ή λείπει Secret/ConfigMap     │
 │ ImagePullBackOff     │ λάθος όνομα ή tag, ή private registry          │
 │                      │ χωρίς imagePullSecrets                         │
-│ CrashLoopBackOff     │ η εφαρμογή σκάει: kubectl logs -p              │
+│ CrashLoopBackOff     │ η εφαρμογή πέφτει: kubectl logs -p             │
 │ OOMKilled            │ πέρασε το limit της μνήμης                     │
 │ Running, 0/1 Ready   │ αποτυγχάνει το readinessProbe                  │
 └──────────────────────┴────────────────────────────────────────────────┘

@@ -30,13 +30,13 @@ OPENTOFU · όλα
   terraform {                            # το όνομα του block, όχι εργαλείο
     required_version = ">= 1.10"
     required_providers {
-      aws = { source = "hashicorp/aws", version = "~> 5.0" }
+      aws = { source = "hashicorp/aws", version = "~> 6.0" }
     }
-    backend "s3" {                       # state κοινό για την ομάδα
+    backend "s3" {                       # κοινό state για την ομάδα
       bucket       = "my-tfstate"
       key          = "app/terraform.tfstate"
       region       = "eu-central-1"
-      use_lockfile = true                # ένας apply τη φορά
+      use_lockfile = true                # ένα apply τη φορά
     }
   }
 
@@ -62,7 +62,7 @@ OPENTOFU · όλα
 ════════════════════════════
 
   default  <  TF_VAR_x  <  terraform.tfvars  <  *.auto.tfvars
-           <  -var-file=  <  -var        (το τελευταίο κερδίζει)
+           <  -var και -var-file, με τη σειρά που δίνονται
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Στο variable                     │ Τι κάνει                           │
@@ -70,7 +70,7 @@ OPENTOFU · όλα
 │ type = list(string)              │ string number bool list map object │
 │ default = "dev"                  │ αν δεν δοθεί                       │
 │ sensitive = true                 │ δεν τυπώνεται στο plan             │
-│ validation { condition = …       │ δικός μου έλεγχος με μήνυμα        │
+│ validation { condition = …       │ δικός σου έλεγχος, με μήνυμα       │
 │   error_message = "…" }          │                                    │
 │ nullable = false                 │ δεν δέχεται null                   │
 └──────────────────────────────────┴────────────────────────────────────┘
@@ -79,9 +79,9 @@ OPENTOFU · όλα
 ═══════════════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Γράφω                            │ Τι κάνει                           │
+│ Κώδικας                          │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ count = 3                        │ 3 ίδια, με count.index | x[0]      │
+│ count = 3                        │ 3 αντίγραφα, με count.index | x[0] │
 │ count = var.on ? 1 : 0           │ υπάρχει μόνο αν ισχύει             │
 │ for_each = toset(["a", "b"])     │ ένα ανά κλειδί, each.key           │
 │ for_each = var.users             │ από map: each.key, each.value      │
@@ -95,7 +95,7 @@ OPENTOFU · όλα
   σβήσεις το πρώτο, ξαναφτιάχνονται όλα τα επόμενα.
 
   lifecycle {
-    prevent_destroy       = true     # λάθος αν το plan το σβήνει
+    prevent_destroy       = true     # σφάλμα αν το plan το σβήνει
     create_before_destroy = true     # το νέο πριν σβηστεί το παλιό
     ignore_changes        = [tags]   # αλλαγές απ' έξω δεν πειράζονται
   }
@@ -105,7 +105,7 @@ OPENTOFU · όλα
 
   module "vpc" {
     source  = "./modules/vpc"                  # ή από το registry:
-    # source = "terraform-aws-modules/vpc/aws"  version = "~> 5.0"
+    # source = "terraform-aws-modules/vpc/aws"  version = "~> 6.0"
     cidr    = "10.0.0.0/16"
   }
   … = module.vpc.vpc_id                        # το output του module
@@ -123,7 +123,7 @@ OPENTOFU · όλα
 │ tofu state show x.y              │ τα πεδία ενός                      │
 │ tofu state mv x.a x.b            │ μετονομασία χωρίς να ξαναφτιαχτεί  │
 │ tofu state rm x.y                │ ξέχνα το, μένει στο cloud          │
-│ tofu import x.y <id>             │ πάρε κάτι που υπάρχει ήδη          │
+│ tofu import x.y <id>             │ διαχειρίσου κάτι που υπάρχει ήδη   │
 │ tofu plan -refresh-only          │ τι άλλαξε απ' έξω (drift)          │
 │ tofu apply -replace=x.y          │ ξαναφτιάξε αυτό το resource        │
 │ tofu force-unlock <id>           │ ξεκλείδωσε κολλημένο lock          │
@@ -140,7 +140,7 @@ OPENTOFU · όλα
 
   tofu workspace new dev       ξεχωριστό state, ίδιος κώδικας
   tofu workspace select prod
-  terraform.workspace               το όνομα μέσα στον κώδικα
+  terraform.workspace          το όνομα μέσα στον κώδικα
 
   Για dev / prod με διαφορές: ένας φάκελος ανά περιβάλλον που καλεί
   τα ίδια modules, με δικό του backend και .tfvars.
@@ -159,12 +159,12 @@ OPENTOFU · όλα
   TF_LOG=DEBUG tofu plan       όλη η επικοινωνία με το API
   tofu graph | dot -Tpng > g.png
   tofu providers               ποιοι providers και από πού
-  tofu test                         tests στα *.tofutest.hcl / *.tftest.hcl
+  tofu test                    tests στα *.tofutest.hcl / *.tftest.hcl
 
 10. Μόνο στο OpenTofu
 ═════════════════════
 
-  Ανοιχτό λογισμικό (MPL 2.0) του Linux Foundation.
+  Ανοιχτό λογισμικό (MPL 2.0), υπό το Linux Foundation.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Χαρακτηριστικό                   │ Τι κάνει                           │
@@ -175,8 +175,8 @@ OPENTOFU · όλα
 │                                  │ source (με default ή -var)         │
 │ for_each σε provider             │ ένας provider ανά region / account │
 │ αρχεία .tofu                     │ αν υπάρχει a.tofu, αγνοείται a.tf  │
-│ OCI registry                     │ providers και modules από registry │
-│                                  │ containers, π.χ. ghcr.io           │
+│ OCI registry                     │ providers και modules από          │
+│                                  │ container registries, π.χ. ghcr.io │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   Κρυπτογράφηση state:

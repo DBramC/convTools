@@ -1,7 +1,7 @@
 KUBERNETES · ό,τι πρέπει να ξέρεις
 
   Όλα: k8sRules | Δες και: kubectlref, deployconv
-  Γράφεις τι θέλεις (YAML), ο cluster το κάνει να ισχύει και το
+  Γράφεις τι θέλεις (YAML), το cluster το κάνει να ισχύει και το
   ξαναφτιάχνει όταν χαλάσει.   Deployment ──▶ ReplicaSet ──▶ Pods
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
@@ -20,10 +20,10 @@ KUBERNETES · ό,τι πρέπει να ξέρεις
 │ Namespace        │ φάκελος για αντικείμενα: dev, prod, monitoring     │
 │ PVC              │ δίσκος που μένει όταν το pod πεθάνει               │
 │ StatefulSet      │ pods με σταθερό όνομα και δίσκο: βάσεις (dbconv)   │
-│ Job, CronJob     │ τρέξε μέχρι να τελειώσει / με πρόγραμμα (cronconv) │
+│ Job, CronJob     │ τρέχει ως το τέλος / με πρόγραμμα (cronconv)       │
 └──────────────────┴────────────────────────────────────────────────────┘
 
   Service types:  ClusterIP μόνο μέσα | NodePort port σε κάθε node |
                   LoadBalancer IP από τον cloud provider
-  Μέσα στον cluster:  http://web (ίδιο namespace)  http://web.shop
-  Probes:  readiness = δέξου κίνηση | liveness = ζεις; αλλιώς restart
+  Μέσα στο cluster:  http://web (ίδιο namespace)  http://web.shop
+  Probes:  readiness = δέχεται κίνηση | liveness = λειτουργεί; αλλιώς restart

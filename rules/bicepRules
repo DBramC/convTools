@@ -18,11 +18,11 @@ BICEP · όλα
 │ output      │ έξοδος, π.χ. ένα id ή URL                               │
 │ scope       │ πού γίνεται το deploy: resource group, subscription,    │
 │             │ management group, tenant                                │
-│ existing    │ κάτι που υπάρχει ήδη: το διαβάζω, δεν το φτιάχνω        │
+│ existing    │ κάτι που υπάρχει ήδη: διαβάζεται, δεν δημιουργείται     │
 └─────────────┴─────────────────────────────────────────────────────────┘
 
-  Δεν υπάρχει state αρχείο. Ό,τι σβήσω από τον κώδικα ΜΕΝΕΙ στο Azure,
-  εκτός αν χρησιμοποιήσω deployment stacks (§7).
+  Δεν υπάρχει αρχείο state. Ό,τι σβήσεις από τον κώδικα ΜΕΝΕΙ στο Azure,
+  εκτός αν χρησιμοποιείς deployment stacks (§7).
 
 2. Ένα αρχείο
 ═════════════
@@ -56,7 +56,7 @@ BICEP · όλα
 
   Αναφορά:  st.id   st.name   st.properties.primaryEndpoints.blob
 
-3. Parameters: το .bicepparam
+3. Παράμετροι: το .bicepparam
 ═════════════════════════════
 
   using 'main.bicep'
@@ -65,19 +65,19 @@ BICEP · όλα
   param dbPassword = readEnvironmentVariable('DB_PASSWORD')
 
   Ένα .bicepparam ανά περιβάλλον: dev.bicepparam, prod.bicepparam
-  Από τη γραμμή:  -p dev.bicepparam  ή  -p env=prod
+  Από τη γραμμή εντολών:  -p dev.bicepparam  ή  -p env=prod
 
 4. Συνθήκες, loops, εξαρτήσεις
 ══════════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Γράφω                            │ Τι κάνει                           │
+│ Κώδικας                          │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ resource x '…' = if (env ==      │ υπάρχει μόνο αν ισχύει             │
 │   'prod') { … }                  │                                    │
 │ resource x '…' = [for n in       │ ένα για κάθε στοιχείο              │
 │   names: { name: n … }]          │                                    │
-│ [for (n, i) in names: …]         │ με τον αριθμό i                    │
+│ [for (n, i) in names: …]         │ με τον δείκτη i                    │
 │ x[0].id                          │ το πρώτο από το loop               │
 │ parent: st                       │ child resource, π.χ. container     │
 │                                  │ μέσα σε storage account            │
@@ -85,7 +85,7 @@ BICEP · όλα
 │ a.?b  /  a ?? 'def'              │ ασφαλές πεδίο / default αν null    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  Οι εξαρτήσεις βγαίνουν μόνες τους όταν χρησιμοποιώ το st.id κάπου.
+  Οι εξαρτήσεις μπαίνουν αυτόματα όταν χρησιμοποιείς κάπου το st.id.
 
   resource kv 'Microsoft.KeyVault/vaults@2023-07-01' existing = {
     name: 'kv-shop'
@@ -114,12 +114,12 @@ BICEP · όλα
 │ az deployment sub create \       │ σε subscription, π.χ. για να       │
 │   -l westeurope                  │ φτιάξει τα resource groups         │
 │ … what-if                        │ τι θα αλλάξει                      │
-│ … create --confirm-with-what-if  │ what-if και μετά ερώτηση           │
+│ … create --confirm-with-what-if  │ what-if, μετά ζητάει επιβεβαίωση   │
 │ … create --mode Complete         │ σβήνει ό,τι στο group δεν είναι    │
 │                                  │ στο αρχείο: προσοχή!               │
 │ az deployment group list -g rg \ │ τα προηγούμενα deploys             │
 │   -o table                       │                                    │
-│ az deployment group show -g rg \ │ outputs και λάθη ενός deploy       │
+│ az deployment group show -g rg \ │ outputs και σφάλματα ενός deploy   │
 │   -n main                        │                                    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
@@ -142,7 +142,7 @@ BICEP · όλα
   az bicep decompile -f old.json          ARM JSON → Bicep
   az bicep lint -f main.bicep
   bicepconfig.json                        ρυθμίσεις του linter
-  VS Code: extension Bicep, με συμπλήρωση των τύπων του Azure
+  VS Code: το extension Bicep, με συμπλήρωση των τύπων του Azure
 
 9. Περισσότερα
 ══════════════

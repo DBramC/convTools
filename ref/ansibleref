@@ -1,13 +1,13 @@
 ANSIBLE · εντολές
 
   Όλα: ansibleRules | Δες και: yamlconv, sshref
-  Ρυθμίζει πολλούς servers μέσω SSH, χωρίς agent. Γράφω τι θέλω σε
-  YAML (playbook), και ξανατρέχει χωρίς να χαλάει.
+  Ρυθμίζει πολλούς servers μέσω SSH, χωρίς agent. Περιγράφεις σε YAML
+  (playbook) το αποτέλεσμα· αν το ξανατρέξεις, δεν αλλάζει τίποτα.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ansible all -i inv.ini -m ping   │ φτάνω σε όλους;                    │
+│ ansible all -i inv.ini -m ping   │ απαντούν όλοι;                     │
 │ ansible web -a 'uptime'          │ μία εντολή σε ένα group            │
 │ ansible web -b -m apt \          │ ad-hoc module, με sudo (-b)        │
 │   -a 'name=nginx state=present'  │                                    │
@@ -16,11 +16,11 @@ ANSIBLE · εντολές
 │   --check --diff                 │                                    │
 │ … --limit web1                   │ μόνο σε αυτόν                      │
 │ … --tags nginx                   │ μόνο τα tasks με αυτό το tag       │
-│ … -e version=1.2                 │ μεταβλητή από τη γραμμή            │
+│ … -e version=1.2                 │ μεταβλητή από τη γραμμή εντολών    │
 │ … -K                             │ ζήτα τον κωδικό του sudo           │
 │ ansible-inventory --graph        │ οι servers και τα groups           │
 │ ansible-doc apt                  │ τεκμηρίωση ενός module             │
-│ ansible-vault edit secrets.yml   │ κρυπτογραφημένα secrets            │
+│ ansible-vault edit secrets.yml   │ άλλαξε κρυπτογραφημένο αρχείο      │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   inv.ini:   [web]                    site.yml:   - hosts: web

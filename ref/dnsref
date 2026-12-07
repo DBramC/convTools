@@ -1,25 +1,25 @@
 DNS · εντολές
 
   Όλα: dnsRules | Γνώση: dnsconv | Δες και: netref
-  Ρώτα τους DNS servers: ποια IP έχει ένα όνομα, και ποιος το ξέρει.
+  Ρώτα τους DNS servers ποια IP έχει ένα όνομα και ποιος είναι υπεύθυνος.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Εντολή                           │ Τι δείχνει                         │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ dig +short example.com           │ μόνο τις IP                        │
+│ dig +short example.com           │ μόνο οι IP                         │
 │ dig example.com                  │ όλη η απάντηση, με TTL και status  │
-│ dig example.com MX               │ άλλο record: MX, TXT, NS, CNAME…   │
+│ dig example.com MX               │ άλλα records: MX, TXT, NS, CNAME   │
 │ dig @1.1.1.1 example.com         │ ρώτα συγκεκριμένο DNS server       │
 │ dig +trace example.com           │ όλη η διαδρομή, από τους root      │
 │ dig -x 8.8.8.8                   │ reverse: IP → όνομα                │
 │ dig +short NS example.com        │ ποιοι servers είναι υπεύθυνοι      │
-│ host example.com                 │ σύντομη απάντηση, όλα τα records   │
+│ host example.com                 │ σύντομη απάντηση: A, AAAA και MX   │
 │ getent hosts example.com         │ όπως το λύνουν τα προγράμματα, με  │
 │                                  │ το /etc/hosts                      │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ cat /etc/resolv.conf             │ ποιον DNS server ρωτάω             │
-│ nmcli dev show | grep DNS        │ ο DNS της κάθε σύνδεσης            │
-│ sudoedit /etc/hosts              │ δικό μου: 127.0.0.1 shop.test      │
+│ cat /etc/resolv.conf             │ ποιος DNS server χρησιμοποιείται   │
+│ nmcli dev show | grep DNS        │ οι DNS servers κάθε σύνδεσης       │
+│ sudoedit /etc/hosts              │ τοπικό όνομα: 127.0.0.1 shop.test  │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   Μέσα σε pod:  kubectl run tmp --rm -it --image=busybox -- nslookup web

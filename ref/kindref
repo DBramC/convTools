@@ -12,7 +12,7 @@ KIND · εντολές
 │   --config kind-config.yaml      │ ports)                             │
 │ kind get clusters                │ ποια clusters υπάρχουν             │
 │ kind get nodes -n dev            │ τα nodes (= containers)            │
-│ kind load docker-image app:1.0 \ │ βάλε δικό μου image στα nodes,     │
+│ kind load docker-image app:1.0 \ │ βάλε δικό σου image στα nodes,     │
 │   -n dev                         │ χωρίς registry                     │
 │ kind delete cluster -n dev       │ σβήσε το cluster                   │
 │ kind export kubeconfig -n dev    │ ξαναγράψε το ~/.kube/config        │

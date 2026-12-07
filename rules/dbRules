@@ -17,7 +17,7 @@
 │ transaction      │ όλα ή τίποτα: BEGIN … COMMIT / ROLLBACK            │
 │ migration        │ αρχείο με αλλαγή στο schema, στο git, με σειρά     │
 │ connection pool  │ ανοιχτές συνδέσεις που ξαναχρησιμοποιούνται        │
-│ replica          │ αντίγραφο για διάβασμα ή για failover              │
+│ replica          │ αντίγραφο για ανάγνωση ή για failover              │
 └──────────────────┴────────────────────────────────────────────────────┘
 
 2. SQL που χρειάζεσαι
@@ -26,7 +26,7 @@
   SELECT id, email FROM users WHERE active = true ORDER BY id LIMIT 10;
   SELECT status, count(*) FROM orders GROUP BY status;
   SELECT o.id, u.email FROM orders o JOIN users u ON u.id = o.user_id;
-  INSERT INTO users (email) VALUES ('a@b.gr');
+  INSERT INTO users (email) VALUES ('alice@example.com');
   UPDATE users SET active = false WHERE id = 7;
   DELETE FROM sessions WHERE created < now() - interval '30 days';
 
@@ -67,7 +67,7 @@
   GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app;
 
   Η εφαρμογή ΔΕΝ συνδέεται ως postgres / root. Δικός της χρήστης,
-  μόνο τα δικαιώματα που χρειάζεται. Ο κωδικός από Secret (secretsconv).
+  μόνο τα δικαιώματα που χρειάζεται. Ο κωδικός από ένα Secret (secretsconv).
 
 5. Backup και restore
 ═════════════════════
@@ -82,10 +82,10 @@
 │ mysql shop < shop.sql            │ restore MySQL                      │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  3-2-1:  3 αντίγραφα, σε 2 διαφορετικά μέσα, 1 εκτός του χώρου.
+  3-2-1:  3 αντίγραφα, σε 2 διαφορετικά μέσα, 1 σε άλλη τοποθεσία.
   Αυτόματα (cron, CronJob), με έλεγχο ότι έγιναν, και restore που
-  δοκιμάζεται τακτικά. Snapshot δίσκου όσο γράφει η βάση: μπορεί
-  να μη στέκει. Για point-in-time: WAL archiving (pgBackRest).
+  δοκιμάζεται τακτικά. Ένα snapshot δίσκου όσο γράφει η βάση μπορεί
+  να μην είναι συνεπές. Για point-in-time: WAL archiving (pgBackRest).
 
 6. Σε containers και Kubernetes
 ═══════════════════════════════
@@ -101,22 +101,22 @@
 
   Kubernetes:  StatefulSet με volumeClaimTemplates, ή operator
   (CloudNativePG, Zalando) που κάνει replicas και backups.
-  Στο prod συχνά: managed βάση στο cloud, και η εφαρμογή μόνο στον
+  Στο prod συχνά: managed βάση στο cloud, και μόνο η εφαρμογή στον
   cluster.
 
 7. Όταν κάτι δεν πάει καλά
 ══════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Βλέπω                            │ Κοίτα                              │
+│ Βλέπεις                          │ Κοίτα                              │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ connection refused               │ τρέχει; σωστό host/port; listen_   │
-│                                  │ addresses; firewall (netconv)      │
+│ connection refused               │ τρέχει; σωστό host/port;           │
+│                                  │ listen_addresses, firewall         │
 │ password authentication failed   │ χρήστης, κωδικός, pg_hba.conf      │
-│ too many connections             │ pool μικρότερο, max_connections    │
+│ too many connections             │ μικρότερο pool, max_connections    │
 │ αργά queries                     │ EXPLAIN ANALYZE, λείπει index      │
 │ γέμισε ο δίσκος                  │ df -h, μέγεθος volume, παλιά logs  │
-│ τα data χάθηκαν μετά από restart │ δεν υπήρχε volume / PVC            │
+│ χάθηκαν τα δεδομένα στο restart  │ δεν υπήρχε volume / PVC            │
 └──────────────────────────────────┴────────────────────────────────────┘
 
 8. Περισσότερα

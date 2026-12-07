@@ -28,15 +28,15 @@ TERRAFORM · όλα
   main.tf  variables.tf  outputs.tf  versions.tf  terraform.tfvars
 
   terraform {
-    required_version = ">= 1.9"
+    required_version = ">= 1.11"                # S3 use_lockfile
     required_providers {
-      aws = { source = "hashicorp/aws", version = "~> 5.0" }
+      aws = { source = "hashicorp/aws", version = "~> 6.0" }
     }
-    backend "s3" {                       # state κοινό για την ομάδα
+    backend "s3" {                       # κοινό state για την ομάδα
       bucket       = "my-tfstate"
       key          = "app/terraform.tfstate"
       region       = "eu-central-1"
-      use_lockfile = true                # ένας apply τη φορά
+      use_lockfile = true                # ένα apply τη φορά
     }
   }
 
@@ -49,7 +49,7 @@ TERRAFORM · όλα
 
   locals { tags = { app = "shop" } }
 
-  resource "aws_s3_bucket" "logs" {      # τύπος + όνομα στο terraform
+  resource "aws_s3_bucket" "logs" {      # τύπος + όνομα στον κώδικα
     bucket = "shop-logs-${terraform.workspace}"
     tags   = local.tags
   }
@@ -62,7 +62,7 @@ TERRAFORM · όλα
 ════════════════════════════
 
   default  <  TF_VAR_x  <  terraform.tfvars  <  *.auto.tfvars
-           <  -var-file=  <  -var        (το τελευταίο κερδίζει)
+           <  -var και -var-file, με τη σειρά που δίνονται
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Στο variable                     │ Τι κάνει                           │
@@ -70,7 +70,7 @@ TERRAFORM · όλα
 │ type = list(string)              │ string number bool list map object │
 │ default = "dev"                  │ αν δεν δοθεί                       │
 │ sensitive = true                 │ δεν τυπώνεται στο plan             │
-│ validation { condition = …       │ δικός μου έλεγχος με μήνυμα        │
+│ validation { condition = …       │ δικός σου έλεγχος, με μήνυμα       │
 │   error_message = "…" }          │                                    │
 │ nullable = false                 │ δεν δέχεται null                   │
 └──────────────────────────────────┴────────────────────────────────────┘
@@ -79,9 +79,9 @@ TERRAFORM · όλα
 ═══════════════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Γράφω                            │ Τι κάνει                           │
+│ Κώδικας                          │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ count = 3                        │ 3 ίδια, με count.index | x[0]      │
+│ count = 3                        │ 3 αντίγραφα, με count.index | x[0] │
 │ count = var.on ? 1 : 0           │ υπάρχει μόνο αν ισχύει             │
 │ for_each = toset(["a", "b"])     │ ένα ανά κλειδί, each.key           │
 │ for_each = var.users             │ από map: each.key, each.value      │
@@ -95,7 +95,7 @@ TERRAFORM · όλα
   σβήσεις το πρώτο, ξαναφτιάχνονται όλα τα επόμενα.
 
   lifecycle {
-    prevent_destroy       = true     # λάθος αν το plan το σβήνει
+    prevent_destroy       = true     # σφάλμα αν το plan το σβήνει
     create_before_destroy = true     # το νέο πριν σβηστεί το παλιό
     ignore_changes        = [tags]   # αλλαγές απ' έξω δεν πειράζονται
   }
@@ -105,7 +105,7 @@ TERRAFORM · όλα
 
   module "vpc" {
     source  = "./modules/vpc"                  # ή από το registry:
-    # source = "terraform-aws-modules/vpc/aws"  version = "~> 5.0"
+    # source = "terraform-aws-modules/vpc/aws"  version = "~> 6.0"
     cidr    = "10.0.0.0/16"
   }
   … = module.vpc.vpc_id                        # το output του module
@@ -123,7 +123,7 @@ TERRAFORM · όλα
 │ terraform state show x.y         │ τα πεδία ενός                      │
 │ terraform state mv x.a x.b       │ μετονομασία χωρίς να ξαναφτιαχτεί  │
 │ terraform state rm x.y           │ ξέχνα το, μένει στο cloud          │
-│ terraform import x.y <id>        │ πάρε κάτι που υπάρχει ήδη          │
+│ terraform import x.y <id>        │ διαχειρίσου κάτι που υπάρχει ήδη   │
 │ terraform plan -refresh-only     │ τι άλλαξε απ' έξω (drift)          │
 │ terraform apply -replace=x.y     │ ξαναφτιάξε αυτό το resource        │
 │ terraform force-unlock <id>      │ ξεκλείδωσε κολλημένο lock          │

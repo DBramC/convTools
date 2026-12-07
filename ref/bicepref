@@ -16,7 +16,7 @@ BICEP · εντολές
 │ az deployment group create \     │ κάνε το deploy                     │
 │   -g rg-dev -f main.bicep \      │                                    │
 │   -p main.bicepparam             │                                    │
-│ az bicep build -f main.bicep     │ λάθη, και το ARM JSON που βγαίνει  │
+│ az bicep build -f main.bicep     │ λάθη και το ARM JSON που παράγει   │
 │ az bicep lint -f main.bicep      │ καλές πρακτικές                    │
 │ az group delete -n rg-dev        │ σβήσε το group και ό,τι έχει μέσα  │
 └──────────────────────────────────┴────────────────────────────────────┘

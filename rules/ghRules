@@ -8,8 +8,8 @@ GH · όλα
   gh auth status                 με ποιον λογαριασμό, ποια scopes
   gh auth refresh -s workflow    πρόσθεσε δικαίωμα (π.χ. για workflows)
   gh auth setup-git              το git χρησιμοποιεί το login του gh
-  Μέσα σε repo, το gh ξέρει μόνο του ποιο repo είναι.
-  Αλλού:  -R user/repo
+  Μέσα σε ένα repo, το gh το αναγνωρίζει μόνο του.
+  Αλλού:  -R alice/repo
 
 2. Repos
 ════════
@@ -21,9 +21,9 @@ GH · όλα
 │   --clone                        │                                    │
 │ gh repo create --source . \      │ ανέβασε έναν υπάρχοντα φάκελο      │
 │   --private --push               │                                    │
-│ gh repo fork user/repo --clone   │ fork και clone                     │
+│ gh repo fork alice/repo --clone  │ fork και clone                     │
 │ gh repo view --web               │ στον browser                       │
-│ gh repo list user                │ τα repos ενός χρήστη               │
+│ gh repo list alice               │ τα repos ενός χρήστη               │
 │ gh repo sync                     │ fork: φέρε τις αλλαγές του αρχικού │
 └──────────────────────────────────┴────────────────────────────────────┘
 
@@ -35,8 +35,8 @@ GH · όλα
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ gh pr create --fill              │ τίτλος και κείμενο από τα commits  │
 │ gh pr create --draft --base dev  │ draft, προς άλλο branch            │
-│ gh pr list --author @me          │ τα δικά μου                        │
-│ gh pr status                     │ τα PRs που με αφορούν              │
+│ gh pr list --author @me          │ τα δικά σου                        │
+│ gh pr status                     │ τα PRs που σε αφορούν              │
 │ gh pr view 12 --comments         │ με τα σχόλια                       │
 │ gh pr diff 12                    │ οι αλλαγές                         │
 │ gh pr checkout 12                │ το branch του PR τοπικά            │
@@ -54,7 +54,7 @@ GH · όλα
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ gh run list -w ci.yml            │ τα runs ενός workflow              │
 │ gh run watch                     │ διάλεξε run και δες το ζωντανά     │
-│ gh run view 123 --log-failed     │ μόνο τα logs που απέτυχαν          │
+│ gh run view 123 --log-failed     │ logs μόνο από steps που απέτυχαν   │
 │ gh run rerun 123 --failed        │ ξανά μόνο τα jobs που απέτυχαν     │
 │ gh workflow list                 │ τα workflows                       │
 │ gh workflow run deploy.yml \     │ τρέξε workflow με                  │
@@ -87,7 +87,7 @@ GH · όλα
     gh api repos/{owner}/{repo}/branches --jq '.[].name'
     gh api user --jq .login
     gh api -X POST repos/{owner}/{repo}/issues -f title=x
-  {owner} και {repo} συμπληρώνονται από το repo όπου είμαι.
+  {owner} και {repo} συμπληρώνονται από το repo όπου βρίσκεσαι.
 
 8. Χρήσιμα
 ══════════
@@ -95,7 +95,7 @@ GH · όλα
   gh browse src/main.go:42           το αρχείο στη γραμμή, στον browser
   gh search repos kind --language go
   gh gist create f.txt --public
-  gh alias set co 'pr checkout'      δικά μου: gh co 12
+  gh alias set co 'pr checkout'      δικό σου alias: gh co 12
   GH_TOKEN=…                         για CI, αντί για gh auth login
 
 9. Περισσότερα
