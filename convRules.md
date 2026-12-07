@@ -1,5 +1,7 @@
 # convRules: how a sheet is written
 
+A **sheet** is one cheat sheet: a plain text file with no dot in its name, in `keys/`, `ref/`, `conv/`, `rules/` or `local/`. Each sheet is also an alias that prints it. `refs` (the catalog) and the files at the root are not sheets.
+
 Every sheet follows these rules, whoever writes it: a person or an agent. `check.py` checks the parts that a program can check (names, line 1, the link line, sections, tables, widths, length), so run it after every change:
 
 ```bash
