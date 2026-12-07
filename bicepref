@@ -1,26 +1,26 @@
-BICEP · commands
+BICEP · εντολές
 
-  Everything: bicepRules
-  Microsoft's language for infrastructure on Azure. It has no state:
-  Azure itself knows what exists.
+  Όλα: bicepRules
+  Γλώσσα της Microsoft για υποδομή στο Azure. Δεν έχει state: το
+  ίδιο το Azure ξέρει τι υπάρχει.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ az login                         │ sign in to Azure                   │
-│ az account set -s <sub>          │ choose a subscription              │
-│ az group create -n rg-dev \      │ create a resource group            │
+│ az login                         │ σύνδεση στο Azure                  │
+│ az account set -s <sub>          │ διάλεξε subscription               │
+│ az group create -n rg-dev \      │ φτιάξε resource group              │
 │   -l westeurope                  │                                    │
-│ az deployment group what-if \    │ what will change, changing nothing │
+│ az deployment group what-if \    │ τι θα αλλάξει, χωρίς να το κάνει   │
 │   -g rg-dev -f main.bicep        │                                    │
-│ az deployment group create \     │ deploy it                          │
+│ az deployment group create \     │ κάνε το deploy                     │
 │   -g rg-dev -f main.bicep \      │                                    │
 │   -p main.bicepparam             │                                    │
-│ az bicep build -f main.bicep     │ errors, and the ARM JSON it makes  │
-│ az bicep lint -f main.bicep      │ good practices                     │
-│ az group delete -n rg-dev        │ delete the group and all inside it │
+│ az bicep build -f main.bicep     │ λάθη, και το ARM JSON που βγαίνει  │
+│ az bicep lint -f main.bicep      │ καλές πρακτικές                    │
+│ az group delete -n rg-dev        │ σβήσε το group και ό,τι έχει μέσα  │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  param name string           input         var x = 'a'     value
-  resource st 'Type@api' = { … }            output id string = st.id
-  Install:  az bicep install  (needs the Azure CLI, az)
+  param name string           είσοδος       var x = 'a'     τιμή
+  resource st 'Τύπος@api' = { … }           output id string = st.id
+  Εγκατάσταση:  az bicep install  (θέλει το Azure CLI, az)

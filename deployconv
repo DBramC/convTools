@@ -1,27 +1,26 @@
-DEPLOY · what to know
+DEPLOY · ό,τι πρέπει να ξέρεις
 
-  Everything: deployRules | See also: semverconv, k8sconv
-  How a new version gets to production without anything going down.
+  Όλα: deployRules | Δες και: semverconv, k8sconv
+  Πώς πάει μια νέα έκδοση στο production χωρίς να πέσει τίποτα.
 
-  build once ──▶ image:1.4.2 ──▶ dev ──▶ staging ──▶ prod
-                 (the same image everywhere, only the config changes)
+  build μία φορά ──▶ image:1.4.2 ──▶ dev ──▶ staging ──▶ prod
+                     (το ίδιο image παντού, αλλάζει μόνο το config)
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Strategy         │ How                                                │
+│ Στρατηγική       │ Πώς                                                │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ Recreate         │ delete the old ones, start the new. Has downtime   │
-│ Rolling          │ a few at a time: a new pod is ready, an old one    │
-│                  │ goes. The default of a Deployment                  │
-│ Blue/green       │ two equal environments, only where the traffic     │
-│                  │ points changes. Rollback in seconds, double cost   │
-│ Canary           │ 5% of the traffic to the new one, watch the        │
-│                  │ errors, then all of it                             │
-│ Feature flag     │ the code is in but switched off; it switches on    │
-│                  │ without a deploy                                   │
+│ Recreate         │ σβήσε τα παλιά, ξεκίνα τα νέα. Έχει downtime       │
+│ Rolling          │ λίγα λίγα: νέο pod ready, ένα παλιό φεύγει. Το     │
+│                  │ default του Deployment                             │
+│ Blue/green       │ δύο ίδια περιβάλλοντα, αλλάζει μόνο πού δείχνει η  │
+│                  │ κίνηση. Rollback σε δευτερόλεπτα, διπλό κόστος     │
+│ Canary           │ 5% της κίνησης στη νέα, κοιτάς errors, μετά όλη    │
+│ Feature flag     │ ο κώδικας είναι μέσα αλλά κλειστός, ανοίγει χωρίς  │
+│                  │ deploy                                             │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  Without a readinessProbe, rolling sends traffic to pods that are not
-  ready. The probe is what makes zero downtime.
+  Χωρίς readinessProbe το rolling στέλνει κίνηση σε pods που δεν
+  είναι έτοιμα. Η probe είναι αυτό που κάνει το zero downtime.
 
   Rollback:  kubectl rollout undo deploy/web | helm rollback web
-  Database:  first add the column, then deploy, then drop the old one
+  Βάση:      πρώτα πρόσθεσε στήλη, μετά deploy, μετά σβήσε την παλιά

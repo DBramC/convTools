@@ -1,27 +1,27 @@
-GH · commands
+GH · εντολές
 
-  Everything: ghRules | See also: gitref
-  The GitHub CLI: repos, PRs, issues, Actions from the terminal.
+  Όλα: ghRules | Δες και: gitref
+  Το GitHub CLI: repos, PRs, issues, Actions από το terminal.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ gh auth login  /  gh auth status │ sign in / with which account       │
-│ gh repo clone alice/repo         │ clone                              │
-│ gh repo create app --private \   │ new repo from this folder, pushed  │
+│ gh auth login  /  gh auth status │ σύνδεση / με ποιον λογαριασμό      │
+│ gh repo clone user/repo          │ clone                              │
+│ gh repo create app --private \   │ νέο repo από τον φάκελο, με push   │
 │   --source . --push              │                                    │
-│ gh browse                        │ open the repo in the browser       │
+│ gh browse                        │ άνοιξε το repo στον browser        │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ gh pr create --fill              │ a PR from the branch, its commits  │
-│ gh pr list  /  gh pr view 12     │ the PRs / one                      │
-│ gh pr checkout 12                │ get the PR's branch locally        │
-│ gh pr checks                     │ do the checks pass?                │
+│ gh pr create --fill              │ PR από το branch, με τα commits    │
+│ gh pr list  /  gh pr view 12     │ τα PRs / ένα                       │
+│ gh pr checkout 12                │ φέρε το branch του PR τοπικά       │
+│ gh pr checks                     │ περνάνε τα checks;                 │
 │ gh pr merge 12 --squash          │ merge                              │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ gh run list                      │ the latest runs of Actions         │
-│ gh run watch                     │ follow a run live                  │
-│ gh run view --log-failed         │ only the logs that failed          │
+│ gh run list                      │ τα τελευταία runs των Actions      │
+│ gh run watch                     │ παρακολούθησε ένα run ζωντανά      │
+│ gh run view --log-failed         │ μόνο τα logs που απέτυχαν          │
 │ gh issue list  /  issue create   │ issues                             │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  Most of them take --web: open the same thing in the browser.
+  Οι περισσότερες δέχονται --web: άνοιξε το ίδιο στον browser.

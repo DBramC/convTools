@@ -1,30 +1,27 @@
-VIM · keys
+VIM · πλήκτρα
 
-  Everything: vimRules
-  Esc = normal mode, where you move and give commands.
+  Όλα: vimRules
+  Esc = normal mode, εκεί κινείσαι και δίνεις εντολές.
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Keys             │ What it does                                       │
+│ Πλήκτρα          │ Τι κάνει                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ i / a / o        │ write before / after the cursor / on a new line    │
-│ :w  :q  :wq  :q! │ save / quit / both / quit without saving           │
-│ h j k l          │ left, down, up, right                              │
-│ w / b            │ next / previous word                               │
-│ 0 / $            │ start / end of the line                            │
-│ gg / G / 42G     │ start / end of the file / line 42                  │
+│ i / a / o        │ γράψε πριν / μετά τον κέρσορα / σε νέα γραμμή      │
+│ :w  :q  :wq  :q! │ αποθήκευση / έξοδος / και τα δύο / χωρίς αποθήκευση│
+│ h j k l          │ αριστερά, κάτω, πάνω, δεξιά                        │
+│ w / b            │ επόμενη / προηγούμενη λέξη                         │
+│ 0 / $            │ αρχή / τέλος γραμμής                               │
+│ gg / G / 42G     │ αρχή / τέλος αρχείου / γραμμή 42                   │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ dd / yy / p      │ cut a line / copy a line / paste                   │
-│ x                │ delete a character                                 │
-│ ciw / ci"        │ change the word / what is inside the " "           │
+│ dd / yy / p      │ κόψε γραμμή / αντίγραψε γραμμή / επικόλλησε        │
+│ x                │ σβήσε ένα γράμμα                                   │
+│ ciw / ci"        │ άλλαξε τη λέξη / ό,τι είναι μέσα στα " "           │
 │ u / Ctrl+r       │ undo / redo                                        │
-│ .                │ repeat the last change                             │
-│ v / V            │ select characters / lines                          │
+│ .                │ κάνε ξανά την τελευταία αλλαγή                     │
+│ v / V            │ επιλογή γραμμάτων / γραμμών                        │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ /word  n / N     │ search, next / previous                            │
-│ :%s/old/new/g    │ replace in the whole file                          │
+│ /λέξη  n / N     │ αναζήτηση, επόμενο / προηγούμενο                   │
+│ :%s/old/new/g    │ αντικατάσταση σε όλο το αρχείο                     │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  The logic:  [count] verb object    d3w = delete 3 words
-
-  True everywhere: Neovim, vim on a server or a container, VS Code's vim
-  extension.  From the start, with exercises:  vimtutor  or  nvim +Tutor
+  Η λογική:  [αριθμός] ρήμα αντικείμενο    d3w = σβήσε 3 λέξεις

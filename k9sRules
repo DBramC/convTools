@@ -1,110 +1,110 @@
-K9S · everything
-Keys: k9skeys | See also: kubectlRules
+K9S · όλα
+Πλήκτρα: k9skeys | Δες και: kubectlRules
 
-  The keys change with the screen and the version: on every screen ?
-  shows the right ones. These are the most common.
+  Τα πλήκτρα αλλάζουν ανάλογα με την οθόνη και την έκδοση: σε κάθε
+  οθόνη το ? δείχνει τα σωστά. Εδώ είναι τα πιο συνηθισμένα.
 
-1. Starting
+1. Ξεκίνημα
 ═══════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ k9s                              │ with kubectl's current context     │
-│ k9s --context kind-dev           │ on another cluster                 │
-│ k9s -n shop  /  k9s -A           │ in a namespace / in all of them    │
-│ k9s -c deploy                    │ start at the deployments           │
-│ k9s --readonly                   │ read only, for production          │
-│ k9s info                         │ where the config, skins, logs are  │
+│ k9s                              │ με το τρέχον context του kubectl   │
+│ k9s --context kind-dev           │ σε άλλο cluster                    │
+│ k9s -n shop  /  k9s -A           │ σε namespace / σε όλα              │
+│ k9s -c deploy                    │ ξεκίνα από τα deployments          │
+│ k9s --readonly                   │ μόνο ανάγνωση, για production      │
+│ k9s info                         │ πού είναι config, skins, logs      │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-2. Moving
+2. Κίνηση
 ═════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Keys             │ What it does                                       │
+│ Πλήκτρο          │ Τι κάνει                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ :<kind>          │ :pod :deploy :svc :ing :cm :secret :pvc :no :ns    │
-│                  │ :events :ctx :crd | Tab completes                  │
-│ :pod shop        │ pods in a given namespace                          │
-│ :ctx             │ switch cluster                                     │
-│ Enter            │ in: ns → pods, deploy → pods, pod → containers     │
-│ Esc              │ back, or clear the filter                          │
-│ j / k, ↑ / ↓     │ up, down                                           │
-│ 0 / 1…9          │ all namespaces / the recent namespaces             │
-│ Ctrl+a           │ all the kinds and their short names                │
+│ :<είδος>         │ :pod :deploy :svc :ing :cm :secret :pvc :no :ns    │
+│                  │ :events :ctx :crd | Tab συμπληρώνει                │
+│ :pod shop        │ pods σε συγκεκριμένο namespace                     │
+│ :ctx             │ άλλαξε cluster                                     │
+│ Enter            │ μέσα: ns → pods, deploy → pods, pod → containers   │
+│ Esc              │ πίσω, ή σβήσε το φίλτρο                            │
+│ j / k, ↑ / ↓     │ πάνω, κάτω                                         │
+│ 0 / 1…9          │ όλα τα namespaces / τα πρόσφατα namespaces         │
+│ Ctrl+a           │ όλα τα είδη και οι συντομίες τους                  │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-3. Filters
-══════════
+3. Φίλτρα
+═════════
 
-  /shop          the ones that match (regex)
-  /!shop         the ones that do NOT match
-  /-l app=shop   by label
+  /shop          όσα ταιριάζουν (regex)
+  /!shop         όσα ΔΕΝ ταιριάζουν
+  /-l app=shop   με label
   /-f shp        fuzzy
-  Ctrl+z         only the ones with a problem (not Running / Ready)
+  Ctrl+z         μόνο όσα έχουν πρόβλημα (όχι Running / Ready)
 
-4. Actions
-══════════
+4. Ενέργειες
+════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Keys             │ What it does                                       │
+│ Πλήκτρο          │ Τι κάνει                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ d                │ describe, with the Events                          │
-│ y                │ the YAML                                           │
-│ e                │ edit in $EDITOR, :wq = apply                       │
+│ d                │ describe, με τα Events                             │
+│ y                │ το YAML                                            │
+│ e                │ edit στο $EDITOR, :wq = apply                      │
 │ l                │ logs                                               │
-│ p                │ logs of the previous container (after a crash)     │
+│ p                │ logs του προηγούμενου container (μετά από crash)   │
 │ s                │ pod/container: shell | deploy: scale               │
-│ a                │ attach to the container                            │
-│ Shift+f          │ port-forward; :pf the active ones                  │
+│ a                │ attach στο container                               │
+│ Shift+f          │ port-forward· :pf τα ενεργά                        │
 │ r                │ deploy / sts / ds: rollout restart                 │
-│ x                │ secret: see the values decoded                     │
-│ Ctrl+d           │ delete (asks)                                      │
-│ Ctrl+k           │ kill: delete without waiting                       │
-│ Space            │ select several, to delete them together            │
+│ x                │ secret: δες τις τιμές decoded                      │
+│ Ctrl+d           │ delete (ρωτάει)                                    │
+│ Ctrl+k           │ kill: delete χωρίς αναμονή                         │
+│ Space            │ επίλεξε πολλά, για delete μαζί                     │
 └──────────────────┴────────────────────────────────────────────────────┘
 
 5. Logs
 ═══════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Keys             │ What it does                                       │
+│ Πλήκτρο          │ Τι κάνει                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ s                │ autoscroll on / off                                │
-│ w                │ wrap the long lines                                │
+│ w                │ σπάσε τις μεγάλες γραμμές                          │
 │ t                │ timestamps                                         │
-│ f                │ full screen                                        │
-│ /                │ filter inside the logs                             │
-│ Ctrl+s           │ save to a file                                     │
+│ f                │ πλήρης οθόνη                                       │
+│ /                │ φίλτρο μέσα στα logs                               │
+│ Ctrl+s           │ σώσε σε αρχείο                                     │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-6. Sorting and display
-══════════════════════
+6. Ταξινόμηση και εμφάνιση
+══════════════════════════
 
-  Shift+c  CPU | Shift+m  memory | Shift+n  name | Shift+a  age
-  Ctrl+w   wide: more columns (node, IP)
+  Shift+c  CPU | Shift+m  μνήμη | Shift+n  όνομα | Shift+a  ηλικία
+  Ctrl+w   wide: περισσότερες στήλες (node, IP)
   Ctrl+e   header on / off
-  CPU and memory need metrics-server in the cluster.
+  CPU και μνήμη θέλουν metrics-server στον cluster.
 
-7. Useful screens
-═════════════════
+7. Χρήσιμες οθόνες
+══════════════════
 
-  :xray deploy      a deployment with everything that depends on it
-  :pulses           a summary of the cluster, live
-  :events           what happened lately
-  :helm             the helm releases
+  :xray deploy      ένα deployment με όλα όσα εξαρτώνται από αυτό
+  :pulses           σύνοψη του cluster, ζωντανά
+  :events           τι έγινε πρόσφατα
+  :helm             τα releases της helm
 
-8. Settings
-═══════════
+8. Ρυθμίσεις
+════════════
 
-  ~/.config/k9s/config.yaml     general (e.g. readOnly, refreshRate)
-  ~/.config/k9s/aliases.yaml    my own short names: dp → deployments
-  ~/.config/k9s/hotkeys.yaml    my own keys for screens
-  ~/.config/k9s/plugins.yaml    my own commands on a resource
-  ~/.config/k9s/skins/          colors
+  ~/.config/k9s/config.yaml     γενικά (π.χ. readOnly, refreshRate)
+  ~/.config/k9s/aliases.yaml    δικές μου συντομίες: dp → deployments
+  ~/.config/k9s/hotkeys.yaml    δικά μου πλήκτρα για οθόνες
+  ~/.config/k9s/plugins.yaml    δικές μου εντολές πάνω σε ένα resource
+  ~/.config/k9s/skins/          χρώματα
 
-9. More
-═══════
+9. Περισσότερα
+══════════════
 
   k9scli.io | github.com/derailed/k9s

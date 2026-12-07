@@ -1,25 +1,25 @@
-VAGRANT · everything
-Commands: vagrantref | See also: ansibleRules
+VAGRANT · όλα
+Εντολές: vagrantref | Δες και: ansibleRules
 
-1. How it works
-═══════════════
+1. Η λογική
+═══════════
 
   Vagrantfile ──vagrant up──▶ provider (libvirt / VirtualBox) ──▶ VMs
-       │                          box = a ready OS image
-       └──provision──▶ a shell script or Ansible inside the VM
+       │                          box = έτοιμο image λειτουργικού
+       └──provision──▶ shell script ή Ansible μέσα στο VM
 
 ┌──────────────┬────────────────────────────────────────────────────────┐
-│ Term         │ What it is                                             │
+│ Λέξη         │ Τι είναι                                               │
 ├──────────────┼────────────────────────────────────────────────────────┤
-│ box          │ a ready image: generic/debian12, generic/ubuntu2204    │
-│ provider     │ which program runs the VMs: libvirt, VirtualBox        │
-│ provisioner  │ what sets the VM up after boot: shell, ansible, file   │
-│ synced dir   │ the project's folder inside the VM, at /vagrant        │
-│ .vagrant/    │ the state of the VMs; not in git                       │
+│ box          │ έτοιμο image: generic/debian12, generic/ubuntu2204     │
+│ provider     │ ποιο πρόγραμμα τρέχει τα VMs: libvirt, VirtualBox      │
+│ provisioner  │ τι στήνει το VM μετά το boot: shell, ansible, file     │
+│ synced dir   │ ο φάκελος του project μέσα στο VM, στο /vagrant        │
+│ .vagrant/    │ η κατάσταση των VMs· όχι στο git                       │
 └──────────────┴────────────────────────────────────────────────────────┘
 
   Boxes:  portal.cloud.hashicorp.com/vagrant/discover
-  Every box says which providers it supports: pick one for yours.
+  Κάθε box λέει ποιους providers υποστηρίζει: για εδώ θέλεις libvirt.
 
 2. Vagrantfile
 ══════════════
@@ -45,7 +45,7 @@ Commands: vagrantref | See also: ansibleRules
     end
   end
 
-  Many alike VMs with a loop:
+  Πολλά ίδια VMs με loop:
     (1..3).each do |i|
       config.vm.define "node#{i}" do |n|
         n.vm.network :private_network, ip: "192.168.56.#{10 + i}"
@@ -56,66 +56,66 @@ Commands: vagrantref | See also: ansibleRules
 ═══════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ In the Vagrantfile               │ What it does                       │
+│ Στο Vagrantfile                  │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ vm.provision :shell, inline:     │ commands inside the VM, as root    │
+│ vm.provision :shell, inline:     │ εντολές μέσα στο VM, ως root       │
 │   "apt-get install -y nginx"     │                                    │
-│ vm.provision :shell,             │ a script from the project          │
+│ vm.provision :shell,             │ script από το project              │
 │   path: "setup.sh"               │                                    │
-│ vm.provision :file, source: "a", │ copy a file into the VM            │
+│ vm.provision :file, source: "a", │ αντιγραφή αρχείου στο VM           │
 │   destination: "/tmp/a"          │                                    │
-│ vm.provision :ansible do |a|     │ Ansible from the laptop:           │
-│   a.playbook = "site.yml"        │ Vagrant makes the inventory        │
+│ vm.provision :ansible do |a|     │ Ansible από το laptop:             │
+│   a.playbook = "site.yml"        │ ο Vagrant φτιάχνει το inventory    │
 │ end                              │                                    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  It runs on the first vagrant up. Then: vagrant provision, or
-  vagrant up --provision. It must run again without breaking anything.
+  Τρέχει στο πρώτο vagrant up. Μετά: vagrant provision, ή
+  vagrant up --provision. Πρέπει να ξανατρέχει χωρίς να χαλάει.
 
-4. Commands
-═══════════
+4. Εντολές
+══════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ vagrant validate                 │ errors in the Vagrantfile          │
-│ vagrant up web                   │ only one VM                        │
-│ vagrant suspend / resume         │ freeze / go on, with the memory    │
-│ vagrant ssh web -c 'uptime'      │ one command                        │
-│ vagrant port web                 │ the forwarded ports                │
-│ vagrant upload f.txt /tmp/ web   │ a file into the VM                 │
-│ vagrant snapshot list            │ the snapshots                      │
-│ vagrant box add generic/debian12 │ download (--provider libvirt)      │
-│ vagrant box update / prune       │ a new version / drop the old ones  │
-│ vagrant global-status --prune    │ clean VMs that no longer exist     │
+│ vagrant validate                 │ λάθη στο Vagrantfile               │
+│ vagrant up web                   │ μόνο ένα VM                        │
+│ vagrant suspend / resume         │ πάγωσε / συνέχισε, με τη μνήμη     │
+│ vagrant ssh web -c 'uptime'      │ μία εντολή                         │
+│ vagrant port web                 │ τα forwarded ports                 │
+│ vagrant upload f.txt /tmp/ web   │ αρχείο στο VM                      │
+│ vagrant snapshot list            │ τα snapshots                       │
+│ vagrant box add generic/debian12 │ κατέβασε box (--provider libvirt)  │
+│ vagrant box update / prune       │ νέα έκδοση / σβήσε τις παλιές      │
+│ vagrant global-status --prune    │ καθάρισε VMs που δεν υπάρχουν πια  │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-5. With libvirt
+5. Με libvirt
+═════════════
+
+  Το VM φαίνεται και στο virt-manager, και με:
+    virsh list --all                  όλα τα VMs του libvirt
+    virsh net-list --all              τα δίκτυα
+  Το synced folder με libvirt χρησιμοποιεί NFS ή rsync:
+    config.vm.synced_folder ".", "/vagrant", type: "rsync"
+    vagrant rsync-auto                ξανά συγχρονισμός σε κάθε αλλαγή
+
+6. Δεν ξεκινάει
 ═══════════════
 
-  The VM shows in virt-manager too, and with:
-    virsh list --all                  all the VMs of libvirt
-    virsh net-list --all              the networks
-  With libvirt the synced folder uses NFS or rsync:
-    config.vm.synced_folder ".", "/vagrant", type: "rsync"
-    vagrant rsync-auto                sync again on every change
-
-6. It does not start
-════════════════════
-
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ I see                            │ Look at                            │
+│ Βλέπω                            │ Κοίτα                              │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ box … doesn't support libvirt    │ another box, or VirtualBox         │
-│ permission denied on libvirt     │ groups: libvirt (after a login)    │
-│ NFS asks for a password / fails  │ type: "rsync" in synced_folder     │
-│ IP conflict                      │ another subnet in private_network  │
-│ the VM does not show             │ vagrant global-status --prune      │
-│ I want details                   │ VAGRANT_LOG=info vagrant up        │
+│ box … doesn't support libvirt    │ άλλο box, ή --provider virtualbox  │
+│ permission denied στο libvirt    │ groups: libvirt (μετά από login)   │
+│ NFS ρωτάει κωδικό / αποτυγχάνει  │ type: "rsync" στο synced_folder    │
+│ IP σε σύγκρουση                  │ άλλο subnet στο private_network    │
+│ το VM δεν εμφανίζεται            │ vagrant global-status --prune      │
+│ θέλω λεπτομέρειες                │ VAGRANT_LOG=info vagrant up        │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-7. More
-═══════
+7. Περισσότερα
+══════════════
 
   developer.hashicorp.com/vagrant/docs
   vagrant-libvirt.github.io/vagrant-libvirt

@@ -1,29 +1,29 @@
-K9S · keys
+K9S · πλήκτρα
 
-  Everything: k9sRules | See also: kubectlref
-  Kubernetes on a terminal screen, without typing kubectl.
-  On every screen, ? shows all of its keys.
+  Όλα: k9sRules | Δες και: kubectlref
+  Το Kubernetes σε οθόνη terminal, χωρίς να γράφεις kubectl.
+  Σε κάθε οθόνη, ? δείχνει όλα τα πλήκτρα της.
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Keys             │ What it does                                       │
+│ Πλήκτρο          │ Τι κάνει                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ :pod  :deploy    │ go to a kind: :svc :ns :ctx :no :events :pvc       │
-│ /                │ filter, Esc clears it                              │
-│ Esc              │ back                                               │
-│ 0                │ all namespaces                                     │
-│ Enter            │ go in: deploy → pods → containers                  │
+│ :pod  :deploy    │ πήγαινε σε είδος: :svc :ns :ctx :no :events :pvc   │
+│ /                │ φίλτρο, Esc το σβήνει                              │
+│ Esc              │ πίσω                                               │
+│ 0                │ όλα τα namespaces                                  │
+│ Enter            │ μπες μέσα: deploy → pods → containers              │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ d  /  y          │ describe / YAML                                    │
-│ l  /  p          │ logs / logs of the previous container              │
-│ s                │ shell in the pod (on a deploy: scale)              │
+│ l  /  p          │ logs / logs του προηγούμενου container             │
+│ s                │ shell στο pod (στο deploy: scale)                  │
 │ Shift+f          │ port-forward                                       │
-│ e                │ edit in $EDITOR                                    │
-│ Ctrl+d / Ctrl+k  │ delete / kill without waiting                      │
+│ e                │ edit στο $EDITOR                                   │
+│ Ctrl+d / Ctrl+k  │ delete / kill χωρίς αναμονή                        │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ Shift+c / m      │ sort by CPU / memory                               │
-│ Ctrl+a           │ all the kinds (resources) and their short names    │
-│ ?                │ the keys of this screen                            │
-│ :q  or  Ctrl+c   │ quit                                               │
+│ Shift+c / m      │ ταξινόμηση κατά CPU / μνήμη                        │
+│ Ctrl+a           │ όλα τα είδη (resources) και οι συντομίες τους      │
+│ ?                │ τα πλήκτρα αυτής της οθόνης                        │
+│ :q  ή  Ctrl+c    │ έξοδος                                             │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  k9s --context kind-dev -n shop    k9s --readonly  (no changes)
+  k9s --context kind-dev -n shop    k9s --readonly  (χωρίς αλλαγές)

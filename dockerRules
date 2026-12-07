@@ -1,65 +1,65 @@
-DOCKER · everything
-Commands: dockerref
+DOCKER · όλα
+Εντολές: dockerref
 
-1. How it works
-═══════════════
+1. Η λογική
+═══════════
 
   Dockerfile ──build──▶ image ──run──▶ container
                           │
                           └──push──▶ registry (Docker Hub, ghcr.io)
 
 ┌─────────────┬─────────────────────────────────────────────────────────┐
-│ Term        │ What it is                                              │
+│ Λέξη        │ Τι είναι                                                │
 ├─────────────┼─────────────────────────────────────────────────────────┤
-│ image       │ files + settings, read-only, in layers                  │
-│ container   │ a running image, with its own process and network       │
-│ tag         │ name:version, e.g. app:1.0; no tag = :latest            │
-│ volume      │ data that stays when the container is deleted           │
-│ network     │ containers on the same network find each other by name  │
-│ registry    │ a store for images                                      │
+│ image       │ αρχεία + ρυθμίσεις, μόνο για ανάγνωση, σε layers        │
+│ container   │ ένα image που τρέχει, με δικό του process και δίκτυο    │
+│ tag         │ όνομα:έκδοση, π.χ. app:1.0, χωρίς tag = :latest         │
+│ volume      │ δεδομένα που μένουν όταν σβηστεί το container           │
+│ network     │ containers στο ίδιο δίκτυο βρίσκονται με το όνομά τους  │
+│ registry    │ αποθήκη για images                                      │
 └─────────────┴─────────────────────────────────────────────────────────┘
 
-2. docker run options
-═════════════════════
+2. docker run, οι επιλογές
+══════════════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Option               │ What it does                                   │
+│ Επιλογή              │ Τι κάνει                                       │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ -d                   │ in the background                              │
-│ -it                  │ interactive with a terminal, for a shell       │
-│ --rm                 │ delete the container when it stops             │
-│ --name web           │ a name, otherwise it gets a random one         │
-│ -p 8080:80           │ port of the host : port of the container       │
-│ -e KEY=val           │ environment variable                           │
-│ --env-file .env      │ variables from a file                          │
-│ -v ./data:/data      │ a folder of the host inside the container      │
-│ -v vol:/data         │ named volume, managed by docker                │
-│ --network net        │ on a network made with docker network create   │
-│ --restart always     │ up again after a crash or a reboot             │
+│ -d                   │ στο παρασκήνιο                                 │
+│ -it                  │ interactive με terminal, για shell             │
+│ --rm                 │ σβήσε το container όταν σταματήσει             │
+│ --name web           │ όνομα, αλλιώς παίρνει τυχαίο                   │
+│ -p 8080:80           │ port του host : port του container             │
+│ -e KEY=val           │ μεταβλητή περιβάλλοντος                        │
+│ --env-file .env      │ μεταβλητές από αρχείο                          │
+│ -v ./data:/data      │ φάκελος του host μέσα στο container            │
+│ -v vol:/data         │ named volume, το διαχειρίζεται το docker       │
+│ --network net        │ σε δίκτυο που έφτιαξα με docker network create │
+│ --restart always     │ ξανά πάνω μετά από crash ή reboot              │
 └──────────────────────┴────────────────────────────────────────────────┘
 
 3. Dockerfile
 ═════════════
 
-  FROM eclipse-temurin:21-jre          # the image I start from
-  WORKDIR /app                         # cd, creates it if missing
-  COPY target/app.jar app.jar          # from the host into the image
-  RUN apt-get update && apt-get install -y curl   # runs at build
-  ENV SPRING_PROFILES_ACTIVE=prod      # environment variable
-  EXPOSE 8080                          # a note, opens no port
-  USER 1000                            # not root
-  CMD ["java", "-jar", "app.jar"]      # runs at docker run
+  FROM eclipse-temurin:21-jre          # το image που ξεκινάω
+  WORKDIR /app                         # cd, το φτιάχνει αν λείπει
+  COPY target/app.jar app.jar          # από τον host στο image
+  RUN apt-get update && apt-get install -y curl   # τρέχει στο build
+  ENV SPRING_PROFILES_ACTIVE=prod      # μεταβλητή περιβάλλοντος
+  EXPOSE 8080                          # σημείωση, δεν ανοίγει port
+  USER 1000                            # όχι root
+  CMD ["java", "-jar", "app.jar"]      # τρέχει στο docker run
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Habit                │ Why                                            │
+│ Συνήθεια             │ Γιατί                                          │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ COPY first what      │ e.g. pom.xml before the code: the cache does   │
-│ rarely changes       │ not rebuild the dependencies on every change   │
-│ .dockerignore        │ keep out .git, target, node_modules, .env      │
-│ multi-stage build    │ build in one FROM, only the result in the      │
-│                      │ final image: smaller and safer                 │
-│ CMD with [ ]         │ the process gets Ctrl+c / stop properly        │
-│ ENTRYPOINT vs CMD    │ ENTRYPOINT fixed, CMD arguments that change    │
+│ COPY πρώτα ό,τι      │ π.χ. pom.xml πριν τον κώδικα: το cache δεν     │
+│ αλλάζει σπάνια       │ ξαναχτίζει τα dependencies σε κάθε αλλαγή      │
+│ .dockerignore        │ έξω .git, target, node_modules, .env           │
+│ multi-stage build    │ build σε ένα FROM, στο τελικό image μόνο το    │
+│                      │ αποτέλεσμα: μικρότερο και ασφαλέστερο          │
+│ CMD με [ ]           │ το process παίρνει σωστά το Ctrl+c / stop      │
+│ ENTRYPOINT vs CMD    │ ENTRYPOINT σταθερό, CMD ορίσματα που αλλάζουν  │
 └──────────────────────┴────────────────────────────────────────────────┘
 
   Multi-stage:
@@ -75,27 +75,27 @@ Commands: dockerref
 ════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it shows                      │
+│ Εντολή                           │ Τι δείχνει                         │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ docker logs --tail 50 web        │ the last 50 lines                  │
-│ docker exec -it web sh           │ a shell inside (bash if it exists) │
-│ docker ps -a                     │ Exited (1) = it crashed, see logs  │
-│ docker inspect web               │ IP, mounts, env, why it stopped    │
-│ docker stats                     │ CPU and memory, live               │
-│ docker port web                  │ which ports are open               │
-│ docker cp web:/app/log.txt .     │ a file from the container          │
-│ docker history app:1.0           │ the layers and their size          │
-│ docker build --no-cache .        │ build from scratch                 │
-│ docker run -it --entrypoint sh x │ get into an image that won't start │
+│ docker logs --tail 50 web        │ τις 50 τελευταίες γραμμές          │
+│ docker exec -it web sh           │ shell μέσα (bash αν υπάρχει)       │
+│ docker ps -a                     │ το Exited (1) = έσκασε, δες logs   │
+│ docker inspect web               │ IP, mounts, env, γιατί σταμάτησε   │
+│ docker stats                     │ CPU και μνήμη ζωντανά              │
+│ docker port web                  │ ποια ports είναι ανοιχτά           │
+│ docker cp web:/app/log.txt .     │ αρχείο από το container            │
+│ docker history app:1.0           │ τα layers και το μέγεθός τους      │
+│ docker build --no-cache .        │ build από την αρχή                 │
+│ docker run -it --entrypoint sh x │ μπες σε image που δεν ξεκινάει     │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-5. Images and registry
+5. Images και registry
 ══════════════════════
 
-  docker tag app:1.0 alice/app:1.0     the same image, a name for the registry
-  docker login                         once
-  docker push alice/app:1.0            upload
-  docker pull nginx:1.27               download
+  docker tag app:1.0 user/app:1.0      ίδιο image, όνομα για το registry
+  docker login                         μία φορά
+  docker push user/app:1.0             ανέβασε
+  docker pull nginx:1.27               κατέβασε
 
 6. Compose
 ══════════
@@ -106,7 +106,7 @@ Commands: dockerref
         build: .
         ports: ["8080:8080"]
         environment:
-          DB_URL: jdbc:postgresql://db:5432/app   # db = the service's name
+          DB_URL: jdbc:postgresql://db:5432/app   # db = το όνομα του service
         depends_on: [db]
       db:
         image: postgres:17
@@ -117,30 +117,30 @@ Commands: dockerref
       dbdata:
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ docker compose up -d             │ start everything in the background │
-│ docker compose up -d --build     │ rebuild the images first           │
-│ docker compose ps                │ what is running                    │
-│ docker compose logs -f web       │ the logs of one service            │
-│ docker compose exec web sh       │ a shell in a service               │
-│ docker compose restart web       │ restart one service                │
-│ docker compose down              │ stop and delete the containers     │
-│ docker compose down -v           │ and the volumes: the data is lost! │
-│ docker compose config            │ the final yaml, to check it        │
+│ docker compose up -d             │ ανέβασε όλα στο παρασκήνιο         │
+│ docker compose up -d --build     │ ξαναχτίσε τα images πρώτα          │
+│ docker compose ps                │ τι τρέχει                          │
+│ docker compose logs -f web       │ logs ενός service                  │
+│ docker compose exec web sh       │ shell σε service                   │
+│ docker compose restart web       │ restart ενός service               │
+│ docker compose down              │ σταμάτα και σβήσε containers       │
+│ docker compose down -v           │ και τα volumes: χάνονται τα data!  │
+│ docker compose config            │ το τελικό yaml, για έλεγχο         │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-7. Cleaning up
+7. Καθάρισμα
+════════════
+
+  docker system df                 πόσο χώρο πιάνουν
+  docker container prune           σταματημένα containers
+  docker image prune -a            images που δεν χρησιμοποιούνται
+  docker volume prune              volumes χωρίς container: χάνονται data!
+  docker system prune -a           όλα τα παραπάνω εκτός volumes
+
+8. Περισσότερα
 ══════════════
 
-  docker system df                 how much space they take
-  docker container prune           stopped containers
-  docker image prune -a            images not in use
-  docker volume prune              volumes without a container: data lost!
-  docker system prune -a           all of the above except volumes
-
-8. More
-═══════
-
   docs.docker.com | Dockerfile: docs.docker.com/reference/dockerfile
-  Good practices: docs.docker.com/build/building/best-practices
+  Καλές πρακτικές: docs.docker.com/build/building/best-practices

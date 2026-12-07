@@ -1,28 +1,28 @@
-OPENTOFU · commands
+OPENTOFU · εντολές
 
-  Everything: opentofuRules
-  I write in .tf the infrastructure I want, tofu builds it and
-  remembers what it built in the state.
+  Όλα: opentofuRules
+  Γράφω σε .tf τι υποδομή θέλω, το tofu τη φτιάχνει και θυμάται
+  τι έφτιαξε στο state.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ tofu init                        │ download providers and modules     │
-│ tofu fmt -recursive              │ the right format in every .tf      │
-│ tofu validate                    │ syntax errors                      │
-│ tofu plan                        │ what will change, changing nothing │
-│ tofu plan -out=tf.plan           │ keep the plan                      │
-│ tofu apply tf.plan               │ do exactly this plan               │
-│ tofu apply                       │ plan, then ask yes                 │
-│ tofu destroy                     │ delete what it built               │
+│ tofu init                        │ κατέβασε providers και modules     │
+│ tofu fmt -recursive              │ σωστή μορφή σε όλα τα .tf          │
+│ tofu validate                    │ λάθη στη σύνταξη                   │
+│ tofu plan                        │ τι θα αλλάξει, χωρίς να το κάνει   │
+│ tofu plan -out=tf.plan           │ κράτα το plan                      │
+│ tofu apply tf.plan               │ κάνε ακριβώς αυτό το plan          │
+│ tofu apply                       │ plan και ερώτηση yes               │
+│ tofu destroy                     │ σβήσε ό,τι έφτιαξε                 │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ tofu output                      │ the outputs, e.g. IP, URL          │
-│ tofu state list                  │ what is in the state               │
-│ tofu state show x.y              │ every field of a resource          │
-│ tofu console                     │ try expressions                    │
+│ tofu output                      │ τα outputs, π.χ. IP, URL           │
+│ tofu state list                  │ τι υπάρχει στο state               │
+│ tofu state show x.y              │ όλα τα πεδία ενός resource         │
+│ tofu console                     │ δοκίμασε εκφράσεις                 │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   -var 'env=dev' | -var-file=prod.tfvars | -target=x.y | -exclude=x.y
-  -replace=x.y | encrypted state: encryption { } (opentofuRules)
+  -replace=x.y | state κρυπτογραφημένο: encryption { } (opentofuRules)
 
-  Plan:  + creates  ~ changes  - deletes  -/+ deletes and recreates
+  Plan:  + φτιάχνει  ~ αλλάζει  - σβήνει  -/+ σβήνει και ξαναφτιάχνει

@@ -1,139 +1,139 @@
-YAML · everything
-Knowledge: yamlconv
+YAML · όλα
+Γνώση: yamlconv
 
-1. The three parts
-══════════════════
+1. Τα τρία κομμάτια
+═══════════════════
 
 ┌──────────────┬───────────────────────────┬────────────────────────────┐
-│ What         │ Block form                │ On one line (flow)         │
+│ Τι           │ Μορφή block               │ Μορφή σε μία γραμμή (flow) │
 ├──────────────┼───────────────────────────┼────────────────────────────┤
 │ map          │ name: shop                │ {name: shop, replicas: 2}  │
 │              │ replicas: 2               │                            │
-│ list         │ - a                       │ [a, b]                     │
+│ λίστα        │ - a                       │ [a, b]                     │
 │              │ - b                       │                            │
-│ value        │ shop  "shop"  'shop'  2   │                            │
+│ τιμή         │ shop  "shop"  'shop'  2   │                            │
 │              │ true  null  ~             │                            │
 └──────────────┴───────────────────────────┴────────────────────────────┘
 
-  Indentation decides what belongs where. How many spaces does not
-  matter (usually 2), as long as one level has the same. No tabs.
+  Η εσοχή ορίζει τι ανήκει πού. Πόσα κενά δεν έχει σημασία (συνήθως
+  2), αρκεί να είναι ίδια στο ίδιο επίπεδο. Tabs απαγορεύονται.
 
-  A list of maps: the - starts a new item, the item's keys line up
-  after the "- ":
+  Λίστα από maps: το - ξεκινάει νέο στοιχείο, τα κλειδιά του στοιχείου
+  ευθυγραμμίζονται μετά το "- ":
     containers:
-      - name: web            ┐ one item
+      - name: web            ┐ ένα στοιχείο
         image: nginx         ┘
-      - name: sidecar        ┐ a second one
+      - name: sidecar        ┐ δεύτερο
         image: busybox       ┘
 
 2. Strings
 ══════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ I write          │ What comes out                                     │
+│ Γράφω            │ Τι βγαίνει                                         │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ a: hello world   │ a string, without quotes                           │
-│ a: "tab\there"   │ double: take \n \t \" \\                           │
-│ a: 'it''s'       │ single: all as it is, ' is written ''              │
-│ a: |             │ literal: keeps the line breaks, for scripts,       │
-│   line 1         │ certificates, config files                         │
+│ a: hello world   │ string, χωρίς εισαγωγικά                           │
+│ a: "tab\there"   │ διπλά: δέχονται \n \t \" \\                        │
+│ a: 'it''s'       │ μονά: όλα όπως είναι, το ' γράφεται ''             │
+│ a: |             │ literal: κρατάει τις αλλαγές γραμμής, για scripts, │
+│   line 1         │ certificates, config αρχεία                        │
 │   line 2         │                                                    │
-│ a: >             │ folded: the lines join with a space, for long      │
-│   long text      │ text                                               │
+│ a: >             │ folded: οι γραμμές ενώνονται με κενό, για μεγάλο   │
+│   long text      │ κείμενο                                            │
 │   continues      │                                                    │
-│ a: |-            │ without the \n at the end (>- the same)            │
+│ a: |-            │ χωρίς το \n στο τέλος (>- το ίδιο)                 │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-3. Types it guesses
-═══════════════════
-
-┌───────────────────────┬───────────────────────────────────────────────┐
-│ I write               │ Becomes                                       │
-├───────────────────────┼───────────────────────────────────────────────┤
-│ 42  /  4.2  /  1e3    │ numbers                                       │
-│ 1.10                  │ 1.1: the version is lost! "1.10"              │
-│ 0755  /  0o755        │ octal in YAML 1.1 / 1.2: 0755 = 493           │
-│ true false            │ boolean                                       │
-│ yes no on off         │ boolean in YAML 1.1 (PyYAML, Ansible)         │
-│ null  ~  (empty)      │ null                                          │
-│ 2026-12-07            │ a date in some parsers                        │
-│ "anything"            │ always a string                               │
-└───────────────────────┴───────────────────────────────────────────────┘
-
-  When you are not sure: quotes. They cost nothing.
-  Kubernetes: env values MUST be strings: value: "8080".
-
-4. Special characters
+3. Τύποι που μαντεύει
 ═════════════════════
 
-  They need quotes when the value:
-    starts with  { } [ ] , & * # ? | - < > = ! % @ `  or  "  '
-    contains     ": " or " #"
-    is           yes, no, on, off, true, false, null, ~ as text
-  E.g.  cron: "*/5 * * * *"    url: "http://x#top"    on: "push"
+┌───────────────────────┬───────────────────────────────────────────────┐
+│ Γράφω                 │ Γίνεται                                       │
+├───────────────────────┼───────────────────────────────────────────────┤
+│ 42  /  4.2  /  1e3    │ αριθμοί                                       │
+│ 1.10                  │ 1.1: η έκδοση χάνεται! "1.10"                 │
+│ 0755  /  0o755        │ οκταδικός σε YAML 1.1 / 1.2: 0755 = 493       │
+│ true false            │ boolean                                       │
+│ yes no on off         │ boolean σε YAML 1.1 (PyYAML, Ansible)         │
+│ null  ~  (κενό)       │ null                                          │
+│ 2026-12-07            │ ημερομηνία σε κάποιους parsers                │
+│ "οτιδήποτε"           │ πάντα string                                  │
+└───────────────────────┴───────────────────────────────────────────────┘
 
-5. Anchors and aliases
+  Όταν δεν είσαι σίγουρος: εισαγωγικά. Κοστίζουν τίποτα.
+  Kubernetes: env values ΠΡΕΠΕΙ να είναι string: value: "8080".
+
+4. Ειδικοί χαρακτήρες
+═════════════════════
+
+  Θέλουν εισαγωγικά όταν η τιμή:
+    ξεκινάει με  { } [ ] , & * # ? | - < > = ! % @ `  ή  "  '
+    περιέχει     ": " ή " #"
+    είναι        yes, no, on, off, true, false, null, ~ ως κείμενο
+  Π.χ.  cron: "*/5 * * * *"    url: "http://x#top"    on: "push"
+
+5. Anchors και aliases
 ══════════════════════
 
-  defaults: &defaults          # & = a name for this piece
+  defaults: &defaults          # & = όνομα σε αυτό το κομμάτι
     restart: always
     logging: {driver: json-file}
 
   services:
     web:
-      <<: *defaults            # * = put it here, << = merge the map
+      <<: *defaults            # * = βάλε εδώ, << = ένωσε το map
       image: nginx
     worker:
       <<: *defaults
       image: worker
 
-  Docker compose: keys x-… are ignored, handy for anchors:
+  Docker compose: κλειδιά x-… αγνοούνται, βολικά για anchors:
     x-common: &common { restart: always }
-  Kubernetes takes anchors, but kubectl get -o yaml loses them.
+  Το Kubernetes δέχεται anchors, αλλά τα kubectl get -o yaml τα χάνουν.
 
-6. Many documents
-═════════════════
-
-  --- separates documents in the same file: a Deployment and a Service
-  together. ... ends a document (rarely needed).
-
-7. Tools
-════════
-
-┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
-├──────────────────────────────────┼────────────────────────────────────┤
-│ yamllint f.yaml                  │ syntax and style (apt install)     │
-│ yq '.spec.replicas' f.yaml       │ read a field, with jq syntax       │
-│ yq -yi '.spec.replicas = 3' f    │ change a field in the file         │
-│ yq . f.yaml                      │ YAML → JSON                        │
-│ kubectl apply --dry-run=client \ │ check a manifest                   │
-│   -f f.yaml                      │                                    │
-│ docker compose config            │ the final compose, anchors done    │
-│ ansible-playbook --syntax-check  │ check a playbook                   │
-└──────────────────────────────────┴────────────────────────────────────┘
-
-  yq:  apt install yq (the Python one; mikefarah's Go one has another
-  syntax).  In the editor: yaml-language-server (VS Code: YAML).
-
-8. Common mistakes
+6. Πολλά documents
 ══════════════════
 
+  Το --- χωρίζει documents στο ίδιο αρχείο: Deployment και Service
+  μαζί. Το ... τελειώνει ένα document (σπάνια χρειάζεται).
+
+7. Εργαλεία
+═══════════
+
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Message                          │ Usually                            │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ found character that cannot      │ a tab instead of spaces            │
-│ start any token                  │                                    │
-│ mapping values are not allowed   │ ': ' in an unquoted value          │
-│ did not find expected key        │ wrong indent, or - in wrong column │
-│ cannot unmarshal string into int │ quotes on a number (ports)         │
-│ cannot unmarshal number into     │ a number for a string (env value)  │
-│ string                           │                                    │
-│ duplicate key                    │ the same key twice                 │
+│ yamllint f.yaml                  │ σύνταξη και ύφος (apt install)     │
+│ yq '.spec.replicas' f.yaml       │ διάβασε πεδίο, με σύνταξη jq       │
+│ yq -yi '.spec.replicas = 3' f    │ άλλαξε πεδίο στο αρχείο            │
+│ yq . f.yaml                      │ YAML → JSON                        │
+│ kubectl apply --dry-run=client \ │ έλεγχος ενός manifest              │
+│   -f f.yaml                      │                                    │
+│ docker compose config            │ το τελικό compose, με τα anchors   │
+│ ansible-playbook --syntax-check  │ έλεγχος playbook                   │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-9. More
-═══════
+  yq:  apt install yq (η εκδοχή σε Python· η Go του mikefarah έχει
+  άλλη σύνταξη).  Στον editor: yaml-language-server (VS Code: YAML).
 
-  yaml.org/spec/1.2.2 | yaml-multiline.info (for | and >)
-  noyaml.com: all the traps together
+8. Συχνά λάθη
+═════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Μήνυμα                           │ Συνήθως                            │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ found character that cannot      │ tab αντί για κενά                  │
+│ start any token                  │                                    │
+│ mapping values are not allowed   │ ': ' μέσα σε τιμή χωρίς εισαγωγικά │
+│ did not find expected key        │ λάθος εσοχή, ή - στη λάθος στήλη   │
+│ cannot unmarshal string into int │ εισαγωγικά σε αριθμό (ports)       │
+│ cannot unmarshal number into     │ αριθμός σε string (env value)      │
+│ string                           │                                    │
+│ duplicate key                    │ το ίδιο κλειδί δύο φορές           │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+9. Περισσότερα
+══════════════
+
+  yaml.org/spec/1.2.2 | yaml-multiline.info (για | και >)
+  noyaml.com: όλες οι παγίδες μαζί

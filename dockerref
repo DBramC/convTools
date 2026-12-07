@@ -1,26 +1,26 @@
-DOCKER · commands
+DOCKER · εντολές
 
-  Everything: dockerRules
-  image = the mold (build)    container = one that runs (run)
+  Όλα: dockerRules
+  image = το καλούπι (build)   container = ένα που τρέχει (run)
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ docker build -t app:1.0 .        │ build an image from ./Dockerfile   │
-│ docker run -d -p 8080:80 \       │ run in the background, port        │
-│   --name web app:1.0             │ host:container, with a name        │
-│ docker run --rm -it ubuntu bash  │ shell in a throwaway container     │
-│ docker ps  /  docker ps -a       │ running / also the stopped ones    │
-│ docker logs -f web               │ the logs, live                     │
-│ docker exec -it web sh           │ shell inside a running container   │
-│ docker stop web  /  rm web       │ stop / delete the container        │
-│ docker images  /  rmi app:1.0    │ the images / delete one            │
-│ docker inspect web               │ every detail, as JSON              │
-│ docker system prune              │ delete what is not in use          │
+│ docker build -t app:1.0 .        │ φτιάξε image από το Dockerfile εδώ │
+│ docker run -d -p 8080:80 \       │ τρέξε στο παρασκήνιο, port         │
+│   --name web app:1.0             │ host:container, με όνομα           │
+│ docker run --rm -it ubuntu bash  │ shell σε προσωρινό container       │
+│ docker ps  /  docker ps -a       │ τι τρέχει / και τα σταματημένα     │
+│ docker logs -f web               │ τα logs, ζωντανά                   │
+│ docker exec -it web sh           │ shell μέσα σε αυτό που τρέχει      │
+│ docker stop web  /  rm web       │ σταμάτα / σβήσε το container       │
+│ docker images  /  rmi app:1.0    │ τα images / σβήσε ένα              │
+│ docker inspect web               │ όλες οι λεπτομέρειες, σε JSON      │
+│ docker system prune              │ σβήσε ό,τι δεν χρησιμοποιείται     │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ docker compose up -d --build     │ start everything in compose.yaml   │
-│ docker compose logs -f web       │ the logs of one service            │
-│ docker compose down              │ stop it all (-v: volumes too)      │
+│ docker compose up -d --build     │ ανέβασε όλο το compose.yaml        │
+│ docker compose logs -f web       │ τα logs ενός service               │
+│ docker compose down              │ κατέβασέ τα (-v: και τα volumes)   │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  -e KEY=val   environment variable        -v ./data:/data   folder
+  -e KEY=val   μεταβλητή περιβάλλοντος     -v ./data:/data   φάκελος

@@ -1,84 +1,87 @@
-CONVENTIONAL COMMITS · everything
-Knowledge: commitconv | See also: semverRules
+CONVENTIONAL COMMITS · όλα
+Γνώση: commitconv | Δες και: semverRules
 
-1. The shape
-════════════
+1. Η μορφή
+══════════
 
   <type>[(scope)][!]: <description>
-  (empty line)
+  (κενή γραμμή)
   [body]
-  (empty line)
+  (κενή γραμμή)
   [footer]
 
 ┌──────────────┬────────┬───────────────────────────────────────────────┐
-│ Part         │ Needed │ What it is                                    │
+│ Κομμάτι      │ Υποχρ. │ Τι είναι                                      │
 ├──────────────┼────────┼───────────────────────────────────────────────┤
-│ type         │ yes    │ the kind of change, e.g. feat                 │
-│ (scope)      │ no     │ the part of the project, e.g. (todo)          │
-│ !            │ no     │ marks a breaking change                       │
-│ :            │ yes    │ a colon AND a space                           │
-│ description  │ yes    │ a short summary on the same line              │
-│ body         │ no     │ details, mostly the why                       │
-│ footer       │ no     │ information, e.g. Refs: #123                  │
+│ type         │ ναι    │ το είδος της αλλαγής, π.χ. feat               │
+│ (scope)      │ όχι    │ το κομμάτι του project, π.χ. (todo)           │
+│ !            │ όχι    │ δηλώνει breaking change                       │
+│ :            │ ναι    │ άνω-κάτω τελεία ΚΑΙ κενό                      │
+│ description  │ ναι    │ σύντομη περίληψη στην ίδια γραμμή             │
+│ body         │ όχι    │ λεπτομέρειες, κυρίως το γιατί                 │
+│ footer       │ όχι    │ πληροφορίες, π.χ. Refs: #123                  │
 └──────────────┴────────┴───────────────────────────────────────────────┘
 
-2. The 16 rules of the spec
-═══════════════════════════
+2. Οι 16 κανόνες του προτύπου
+═════════════════════════════
 
-  MUST = required    MAY = optional
+  ΠΡΕΠΕΙ = υποχρεωτικό    ΜΠΟΡΕΙ = προαιρετικό
 
 ┌────┬────────┬─────────────────────────────────────────────────────────┐
-│ #  │ Force  │ Rule                                                    │
+│ #  │ Ισχύς  │ Κανόνας                                                 │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 1  │ MUST   │ Every commit starts with a type, maybe a (scope) and    │
-│    │        │ !, and then ": ".                                       │
+│ 1  │ ΠΡΕΠΕΙ │ Κάθε commit ξεκινάει με type, προαιρετικά (scope) και   │
+│    │        │ !, και μετά ": ".                                       │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 2  │ MUST   │ A new feature = feat.                                   │
+│ 2  │ ΠΡΕΠΕΙ │ Νέα λειτουργία = feat.                                  │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 3  │ MUST   │ A bug fix = fix.                                        │
+│ 3  │ ΠΡΕΠΕΙ │ Διόρθωση bug = fix.                                     │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 4  │ MAY    │ Have a scope. It is a noun in parentheses: fix(parser): │
+│ 4  │ ΜΠΟΡΕΙ │ Να υπάρχει scope. Είναι ουσιαστικό σε παρένθεση:        │
+│    │        │ fix(parser):                                            │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 5  │ MUST   │ The description comes right after the ": ".             │
+│ 5  │ ΠΡΕΠΕΙ │ Το description μπαίνει αμέσως μετά το ": ".             │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 6  │ MAY    │ Have a body. It starts after one empty line.            │
+│ 6  │ ΜΠΟΡΕΙ │ Να υπάρχει body. Ξεκινάει μετά από μία κενή γραμμή.     │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 7  │ MAY    │ The body is free text, any number of paragraphs.        │
+│ 7  │ ΜΠΟΡΕΙ │ Το body είναι ελεύθερο κείμενο, με όσες παραγράφους     │
+│    │        │ θέλω.                                                   │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 8  │ MAY    │ Have footers, one empty line after the body.            │
-│    │        │ Shape: "Token: value" or "Token #value".                │
+│ 8  │ ΜΠΟΡΕΙ │ Να υπάρχουν footers, μία κενή γραμμή μετά το body.      │
+│    │        │ Μορφή: "Token: τιμή" ή "Token #τιμή".                   │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 9  │ MUST   │ A token has - instead of spaces: Reviewed-by. Except:   │
+│ 9  │ ΠΡΕΠΕΙ │ Το token έχει - αντί για κενά: Reviewed-by. Εξαίρεση:   │
 │    │        │ BREAKING CHANGE.                                        │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 10 │ MAY    │ A footer value has spaces and new lines. It ends at the │
-│    │        │ next footer.                                            │
+│ 10 │ ΜΠΟΡΕΙ │ Η τιμή του footer να έχει κενά και νέες γραμμές.        │
+│    │        │ Τελειώνει στο επόμενο footer.                           │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 11 │ MUST   │ A breaking change is marked with ! or with a footer.    │
+│ 11 │ ΠΡΕΠΕΙ │ Το breaking change δηλώνεται με ! ή με footer.          │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 12 │ MUST   │ As a footer it is in capitals: "BREAKING CHANGE:        │
-│    │        │ description".                                           │
+│ 12 │ ΠΡΕΠΕΙ │ Ως footer γράφεται με κεφαλαία: "BREAKING CHANGE:       │
+│    │        │ περιγραφή".                                             │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 13 │ MUST   │ As ! it goes right before the ":". Then the footer may  │
-│    │        │ be left out, and the description explains the change.   │
+│ 13 │ ΠΡΕΠΕΙ │ Ως ! μπαίνει ακριβώς πριν το ":". Τότε το footer        │
+│    │        │ μπορεί να λείπει και το description εξηγεί την          │
+│    │        │ αλλαγή.                                                 │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 14 │ MAY    │ Use other types than feat and fix.                      │
+│ 14 │ ΜΠΟΡΕΙ │ Να χρησιμοποιώ και άλλα types εκτός από feat και fix.   │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 15 │ MUST   │ Tools ignore upper and lower case, except for           │
-│    │        │ BREAKING CHANGE, which is always in capitals.           │
+│ 15 │ ΠΡΕΠΕΙ │ Τα εργαλεία δεν ξεχωρίζουν πεζά και κεφαλαία, εκτός     │
+│    │        │ από το BREAKING CHANGE που είναι πάντα κεφαλαία.        │
 ├────┼────────┼─────────────────────────────────────────────────────────┤
-│ 16 │ MUST   │ BREAKING-CHANGE as a footer means the same as           │
+│ 16 │ ΠΡΕΠΕΙ │ Το BREAKING-CHANGE ως footer σημαίνει το ίδιο με το     │
 │    │        │ BREAKING CHANGE.                                        │
 └────┴────────┴─────────────────────────────────────────────────────────┘
 
-  The spec defines only feat and fix. docs, ci, build, chore,
-  refactor, perf, test, style and revert are the usual list of
-  commitlint.
+  Το πρότυπο ορίζει μόνο τα feat και fix. Τα docs, ci, build, chore,
+  refactor, perf, test, style και revert είναι η συνηθισμένη λίστα
+  του commitlint.
 
 3. Breaking change
 ══════════════════
 
-  A change that breaks something that worked. Allowed with any type.
+  Αλλαγή που χαλάει κάτι που δούλευε. Επιτρέπεται σε κάθε type.
 
   feat(config)!: require TODO_OWNER to start
 
@@ -86,56 +89,56 @@ Knowledge: commitconv | See also: semverRules
 
   BREAKING CHANGE: the application does not start without TODO_OWNER.
 
-4. Versions (SemVer)
+4. Εκδόσεις (SemVer)
 ════════════════════
 
 ┌──────────────────────┬────────────┬───────────────────────────────────┐
-│ Commit               │ Goes up    │ Example                           │
+│ Commit               │ Ανεβαίνει  │ Παράδειγμα                        │
 ├──────────────────────┼────────────┼───────────────────────────────────┤
 │ fix                  │ PATCH      │ 1.4.2 → 1.4.3                     │
 │ feat                 │ MINOR      │ 1.4.2 → 1.5.0                     │
-│ breaking change      │ MAJOR      │ 1.4.2 → 2.0.0                     │
-│ the rest             │ nothing    │ 1.4.2                             │
+│ με breaking change   │ MAJOR      │ 1.4.2 → 2.0.0                     │
+│ τα υπόλοιπα          │ τίποτα     │ 1.4.2                             │
 └──────────────────────┴────────────┴───────────────────────────────────┘
 
-5. Common mistakes in the shape
-═══════════════════════════════
+5. Συχνά λάθη στη μορφή
+═══════════════════════
 
 ┌───────────────────┬───────────────────┬───────────────────────────────┐
-│ Wrong             │ Right             │ Why                           │
+│ Λάθος             │ Σωστό             │ Γιατί                         │
 ├───────────────────┼───────────────────┼───────────────────────────────┤
-│ feat:add page     │ feat: add page    │ needs a space                 │
-│ feat (todo): add  │ feat(todo): add   │ no space before the scope     │
-│ feat!(todo): add  │ feat(todo)!: add  │ the ! after the scope         │
-│ add page          │ feat: add page    │ the type is missing           │
+│ feat:add page     │ feat: add page    │ θέλει κενό                    │
+│ feat (todo): add  │ feat(todo): add   │ όχι κενό πριν το scope        │
+│ feat!(todo): add  │ feat(todo)!: add  │ το ! μετά το scope            │
+│ add page          │ feat: add page    │ λείπει το type                │
 └───────────────────┴───────────────────┴───────────────────────────────┘
 
-6. Good habits (not rules of the spec)
-══════════════════════════════════════
+6. Καλές συνήθειες (όχι κανόνες του προτύπου)
+═════════════════════════════════════════════
 
 ┌─────────────────────┬───────────────────────┬─────────────────────────┐
-│ Right               │ Wrong                 │ Habit                   │
+│ Σωστό               │ Λάθος                 │ Συνήθεια                │
 ├─────────────────────┼───────────────────────┼─────────────────────────┤
-│ feat: add page      │ feat: added page      │ what the commit does    │
-│ fix: handle error   │ fix: Handle error     │ lowercase at the start  │
-│ docs: update readme │ docs: update readme.  │ no full stop            │
-│ fix: reject blank   │ fix: bug              │ specific                │
-│ two commits         │ feat: add x and fix y │ one change at a time    │
+│ feat: add page      │ feat: added page      │ τι κάνει το commit      │
+│ fix: handle error   │ fix: Handle error     │ πεζά στην αρχή          │
+│ docs: update readme │ docs: update readme.  │ χωρίς τελεία            │
+│ fix: reject blank   │ fix: bug              │ συγκεκριμένη            │
+│ δύο commits         │ feat: add x and fix y │ μία αλλαγή τη φορά      │
 └─────────────────────┴───────────────────────┴─────────────────────────┘
 
-  Title up to about 72 characters.
+  Τίτλος έως περίπου 72 χαρακτήρες.
 
-7. Commands
-═══════════
+7. Εντολές
+══════════
 
-  git commit -m "feat: add page"            title only
-  git commit -m "title" -m "body"           title and body
-  git commit --amend                        fix the last one, before push
-  git add -p                                split changes into commits
-  git diff --staged                         what goes into the commit
+  git commit -m "feat: add page"            μόνο τίτλος
+  git commit -m "τίτλος" -m "body"          τίτλος και body
+  git commit --amend                        διόρθωση τελευταίου, πριν το push
+  git add -p                                χωρίζω αλλαγές σε commits
+  git diff --staged                         τι θα μπει στο commit
 
-8. More
-═══════
+8. Περισσότερα
+══════════════
 
   conventionalcommits.org/en/v1.0.0 | semver.org
-  commitlint.js.org: checks the messages in CI
+  commitlint.js.org: έλεγχος των μηνυμάτων στο CI

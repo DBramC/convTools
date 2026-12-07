@@ -1,35 +1,35 @@
-BICEP · everything
-Commands: bicepref
+BICEP · όλα
+Εντολές: bicepref
 
-1. How it works
-═══════════════
+1. Η λογική
+═══════════
 
   main.bicep ──az deployment──▶ ARM JSON ──▶ Azure Resource Manager
        ▲                                            │
-       └──── what-if: the difference with what exists ┘
+       └──── what-if: διαφορά με ό,τι υπάρχει ──────┘
 
 ┌─────────────┬─────────────────────────────────────────────────────────┐
-│ Term        │ What it is                                              │
+│ Λέξη        │ Τι είναι                                                │
 ├─────────────┼─────────────────────────────────────────────────────────┤
-│ param       │ input, from a .bicepparam or the command line           │
-│ var         │ a computed value                                        │
-│ resource    │ something in Azure: type + API version                  │
-│ module      │ another .bicep, called like a function                  │
-│ output      │ output, e.g. an id or a URL                             │
-│ scope       │ where the deploy goes: resource group, subscription,    │
+│ param       │ είσοδος, από .bicepparam ή από τη γραμμή εντολών        │
+│ var         │ υπολογισμένη τιμή                                       │
+│ resource    │ κάτι στο Azure: τύπος + έκδοση του API                  │
+│ module      │ άλλο .bicep που καλείται σαν συνάρτηση                  │
+│ output      │ έξοδος, π.χ. ένα id ή URL                               │
+│ scope       │ πού γίνεται το deploy: resource group, subscription,    │
 │             │ management group, tenant                                │
-│ existing    │ something that exists already: I read it, not create it │
+│ existing    │ κάτι που υπάρχει ήδη: το διαβάζω, δεν το φτιάχνω        │
 └─────────────┴─────────────────────────────────────────────────────────┘
 
-  There is no state file. What I delete from the code STAYS in Azure,
-  unless I use deployment stacks (§7).
+  Δεν υπάρχει state αρχείο. Ό,τι σβήσω από τον κώδικα ΜΕΝΕΙ στο Azure,
+  εκτός αν χρησιμοποιήσω deployment stacks (§7).
 
-2. One file
-═══════════
+2. Ένα αρχείο
+═════════════
 
-  targetScope = 'resourceGroup'               // the default
+  targetScope = 'resourceGroup'               // το default
 
-  @description('Prefix for the names')
+  @description('Πρόθεμα για τα ονόματα')
   @minLength(3)
   @maxLength(11)
   param prefix string
@@ -37,7 +37,7 @@ Commands: bicepref
   @allowed(['dev', 'prod'])
   param env string = 'dev'
 
-  @secure()                                   // not shown in logs
+  @secure()                                   // δεν φαίνεται σε logs
   param dbPassword string
 
   param location string = resourceGroup().location
@@ -54,38 +54,38 @@ Commands: bicepref
 
   output storageId string = st.id
 
-  Reference:  st.id   st.name   st.properties.primaryEndpoints.blob
+  Αναφορά:  st.id   st.name   st.properties.primaryEndpoints.blob
 
-3. Parameters: the .bicepparam
-══════════════════════════════
+3. Parameters: το .bicepparam
+═════════════════════════════
 
   using 'main.bicep'
   param prefix = 'shop'
   param env = 'prod'
   param dbPassword = readEnvironmentVariable('DB_PASSWORD')
 
-  One .bicepparam per environment: dev.bicepparam, prod.bicepparam
-  From the command line:  -p dev.bicepparam  or  -p env=prod
+  Ένα .bicepparam ανά περιβάλλον: dev.bicepparam, prod.bicepparam
+  Από τη γραμμή:  -p dev.bicepparam  ή  -p env=prod
 
-4. Conditions, loops, dependencies
-══════════════════════════════════
+4. Συνθήκες, loops, εξαρτήσεις
+══════════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ I write                          │ What it does                       │
+│ Γράφω                            │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ resource x '…' = if (env ==      │ exists only if it is true          │
+│ resource x '…' = if (env ==      │ υπάρχει μόνο αν ισχύει             │
 │   'prod') { … }                  │                                    │
-│ resource x '…' = [for n in       │ one for every item                 │
+│ resource x '…' = [for n in       │ ένα για κάθε στοιχείο              │
 │   names: { name: n … }]          │                                    │
-│ [for (n, i) in names: …]         │ with the index i                   │
-│ x[0].id                          │ the first one of the loop          │
-│ parent: st                       │ child resource, e.g. a container   │
-│                                  │ inside a storage account           │
-│ dependsOn: [ x ]                 │ an order not visible otherwise     │
-│ a.?b  /  a ?? 'def'              │ safe field / default when null     │
+│ [for (n, i) in names: …]         │ με τον αριθμό i                    │
+│ x[0].id                          │ το πρώτο από το loop               │
+│ parent: st                       │ child resource, π.χ. container     │
+│                                  │ μέσα σε storage account            │
+│ dependsOn: [ x ]                 │ σειρά που δεν φαίνεται αλλιώς      │
+│ a.?b  /  a ?? 'def'              │ ασφαλές πεδίο / default αν null    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  Dependencies come by themselves when I use st.id somewhere.
+  Οι εξαρτήσεις βγαίνουν μόνες τους όταν χρησιμοποιώ το st.id κάπου.
 
   resource kv 'Microsoft.KeyVault/vaults@2023-07-01' existing = {
     name: 'kv-shop'
@@ -99,53 +99,53 @@ Commands: bicepref
   }
   … = net.outputs.vnetId
 
-  From the registry:
+  Από το registry:
     module st 'br/public:avm/res/storage/storage-account:0.9.0' = { … }
-  In another scope:    scope: resourceGroup('rg-shared')
-  A Key Vault secret as a param:  dbPassword: kv.getSecret('db-pass')
+  Σε άλλο scope:    scope: resourceGroup('rg-shared')
+  Secret από Key Vault ως param:  dbPassword: kv.getSecret('db-pass')
 
-6. Deploy commands
-══════════════════
+6. Εντολές deploy
+═════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ az deployment group create       │ to a resource group (-g)           │
-│ az deployment sub create \       │ to a subscription, e.g. to create  │
-│   -l westeurope                  │ the resource groups                │
-│ … what-if                        │ what will change                   │
-│ … create --confirm-with-what-if  │ what-if, then a question           │
-│ … create --mode Complete         │ deletes what is in the group but   │
-│                                  │ not in the file: careful!          │
-│ az deployment group list -g rg \ │ the earlier deploys                │
+│ az deployment group create       │ σε resource group (-g)             │
+│ az deployment sub create \       │ σε subscription, π.χ. για να       │
+│   -l westeurope                  │ φτιάξει τα resource groups         │
+│ … what-if                        │ τι θα αλλάξει                      │
+│ … create --confirm-with-what-if  │ what-if και μετά ερώτηση           │
+│ … create --mode Complete         │ σβήνει ό,τι στο group δεν είναι    │
+│                                  │ στο αρχείο: προσοχή!               │
+│ az deployment group list -g rg \ │ τα προηγούμενα deploys             │
 │   -o table                       │                                    │
-│ az deployment group show -g rg \ │ outputs and errors of a deploy     │
+│ az deployment group show -g rg \ │ outputs και λάθη ενός deploy       │
 │   -n main                        │                                    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   what-if:  + Create   ~ Modify   - Delete   = NoChange   * Ignore
 
-7. Deployment stacks: deleting as with state
-════════════════════════════════════════════
+7. Deployment stacks: σβήσιμο όπως με state
+═══════════════════════════════════════════
 
   az stack group create -n shop -g rg-dev -f main.bicep \
     --action-on-unmanage deleteResources --deny-settings-mode none
   az stack group delete -n shop -g rg-dev --action-on-unmanage deleteAll
 
-  The stack remembers what it made: what leaves the code is deleted.
+  Το stack θυμάται τι έφτιαξε: ό,τι βγει από τον κώδικα σβήνεται.
 
-8. Tools
-════════
+8. Εργαλεία
+═══════════
 
   az bicep install / upgrade / version
   az bicep build -f main.bicep            → main.json (ARM)
   az bicep decompile -f old.json          ARM JSON → Bicep
   az bicep lint -f main.bicep
-  bicepconfig.json                        the linter's settings
-  VS Code: the Bicep extension, completes Azure's types
+  bicepconfig.json                        ρυθμίσεις του linter
+  VS Code: extension Bicep, με συμπλήρωση των τύπων του Azure
 
-9. More
-═══════
+9. Περισσότερα
+══════════════
 
   learn.microsoft.com/azure/azure-resource-manager/bicep
-  Types and api versions: learn.microsoft.com/azure/templates
+  Τύποι και api versions: learn.microsoft.com/azure/templates

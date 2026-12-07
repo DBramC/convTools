@@ -1,27 +1,26 @@
-NETWORKING · commands
+NETWORKING · εντολές
 
-  Everything: netRules | Knowledge: netconv
-  When something does not connect: IPs, ports, routes, who listens where.
-  Per protocol: dnsref, httpref, tlsref.
+  Όλα: netRules | Γνώση: netconv | Δες και: dnsref, httpref, tlsref
+  Όταν κάτι δεν συνδέεται: IP, ports, routes, ποιος ακούει πού.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it shows                      │
+│ Εντολή                           │ Τι δείχνει                         │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ip -br a                         │ my IPs, one line per interface     │
+│ ip -br a                         │ οι IP μου, μία γραμμή ανά κάρτα    │
 │ ip r                             │ routes: default via = gateway      │
-│ ss -tulpn                        │ which ports listen, which process  │
-│ sudo lsof -i :8080               │ who holds port 8080                │
-│ ping -c 3 10.0.1.15              │ can I reach it? (some block ping)  │
-│ traceroute example.com           │ which routers I pass through       │
-│ nc -zv host 5432                 │ is the port open?                  │
-│ curl -v http://host:8080/health  │ the whole HTTP conversation        │
-│ dig +short example.com           │ which IP the name points to        │
-│ nmap -p 22,80,443 host           │ which ports are open               │
-│ nmcli dev show                   │ IP, gateway, DNS of each interface │
+│ ss -tulpn                        │ ποια ports ακούνε, και ποιο process│
+│ sudo lsof -i :8080               │ ποιος κρατάει το port 8080         │
+│ ping -c 3 10.0.1.15              │ φτάνω; (κάποιοι κόβουν το ping)    │
+│ traceroute example.com           │ από ποιους routers περνάω          │
+│ nc -zv host 5432                 │ είναι ανοιχτό το port;             │
+│ curl -v http://host:8080/health  │ όλη η συνομιλία HTTP               │
+│ dig +short example.com           │ σε ποια IP δείχνει το όνομα        │
+│ nmap -p 22,80,443 host           │ ποια ports είναι ανοιχτά           │
+│ nmcli dev show                   │ IP, gateway, DNS της κάθε κάρτας   │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ cat /etc/hosts                   │ names resolved locally             │
-│ cat /etc/resolv.conf             │ which DNS server I ask             │
-│ sudo nft list ruleset            │ the firewall's rules               │
+│ cat /etc/hosts                   │ ονόματα που λύνονται τοπικά        │
+│ cat /etc/resolv.conf             │ ποιον DNS server ρωτάω             │
+│ sudo nft list ruleset            │ οι κανόνες του firewall            │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  A quick server to test:  python3 -m http.server 8000
+  Γρήγορος server για δοκιμή:  python3 -m http.server 8000

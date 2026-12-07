@@ -1,29 +1,29 @@
-KUBERNETES · what to know
+KUBERNETES · ό,τι πρέπει να ξέρεις
 
-  Everything: k8sRules | See also: kubectlref, deployconv
-  You write what you want (YAML), the cluster makes it true and fixes
-  it when it breaks.   Deployment ──▶ ReplicaSet ──▶ Pods
+  Όλα: k8sRules | Δες και: kubectlref, deployconv
+  Γράφεις τι θέλεις (YAML), ο cluster το κάνει να ισχύει και το
+  ξαναφτιάχνει όταν χαλάσει.   Deployment ──▶ ReplicaSet ──▶ Pods
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Object           │ What it is                                         │
+│ Αντικείμενο      │ Τι είναι                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ Pod              │ one or a few containers together, with one IP. It  │
-│                  │ dies and is not revived: a new one comes, new IP   │
-│ Deployment       │ keeps N equal pods, does rolling updates and       │
-│                  │ rollbacks                                          │
-│ Service          │ a fixed name and IP in front of pods, finds the    │
-│                  │ pods by their labels (selector)                    │
-│ Ingress          │ HTTP from outside: host / path ──▶ service         │
-│ ConfigMap        │ settings, as env or files                          │
-│ Secret           │ passwords. Only base64, not encryption!            │
+│ Pod              │ ένα ή λίγα containers μαζί, με μία IP. Πεθαίνει,   │
+│                  │ δεν ξαναζεί: φτιάχνεται νέο, με νέα IP             │
+│ Deployment       │ κρατάει N ίδια pods, κάνει rolling update και      │
+│                  │ rollback                                           │
+│ Service          │ σταθερό όνομα και IP μπροστά από pods, βρίσκει τα  │
+│                  │ pods από τα labels (selector)                      │
+│ Ingress          │ HTTP από έξω: host / path ──▶ service              │
+│ ConfigMap        │ ρυθμίσεις, ως env ή αρχεία                         │
+│ Secret           │ κωδικοί. Μόνο base64, όχι κρυπτογράφηση!           │
 │                  │ (secretsconv)                                      │
-│ Namespace        │ a folder for objects: dev, prod, monitoring        │
-│ PVC              │ a disk that stays when the pod dies                │
-│ StatefulSet      │ pods with fixed name and disk: databases (dbconv)  │
-│ Job, CronJob     │ run until done / on a schedule (cronconv)          │
+│ Namespace        │ φάκελος για αντικείμενα: dev, prod, monitoring     │
+│ PVC              │ δίσκος που μένει όταν το pod πεθάνει               │
+│ StatefulSet      │ pods με σταθερό όνομα και δίσκο: βάσεις (dbconv)   │
+│ Job, CronJob     │ τρέξε μέχρι να τελειώσει / με πρόγραμμα (cronconv) │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  Service types:  ClusterIP inside only | NodePort a port on every node |
-                  LoadBalancer an IP from the cloud provider
-  Inside the cluster:  http://web (same namespace)  http://web.shop
-  Probes:  readiness = take traffic | liveness = alive? else restart
+  Service types:  ClusterIP μόνο μέσα | NodePort port σε κάθε node |
+                  LoadBalancer IP από τον cloud provider
+  Μέσα στον cluster:  http://web (ίδιο namespace)  http://web.shop
+  Probes:  readiness = δέξου κίνηση | liveness = ζεις; αλλιώς restart

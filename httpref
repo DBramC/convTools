@@ -1,26 +1,26 @@
-HTTP · commands
+HTTP · εντολές
 
-  Everything: httpRules | Knowledge: httpconv
-  HTTP from the terminal with curl: try APIs, see headers and timings.
+  Όλα: httpRules | Γνώση: httpconv
+  HTTP από το terminal με curl: δοκίμασε APIs, δες headers και χρόνους.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ curl -v https://x.com            │ all of it: DNS, TLS, headers, body │
-│ curl -I https://x.com            │ only the headers of the response   │
-│ curl -sS -o /dev/null \          │ only the status code               │
+│ curl -v https://x.com            │ όλα: DNS, TLS, headers, body       │
+│ curl -I https://x.com            │ μόνο τα headers της απάντησης      │
+│ curl -sS -o /dev/null \          │ μόνο το status code                │
 │   -w '%{http_code}\n' URL        │                                    │
-│ curl -L URL                      │ follow the redirects               │
-│ curl --json '{"name":"x"}' URL   │ POST with JSON (and its headers)   │
-│ curl -H "Authorization: Bearer \ │ with a token                       │
+│ curl -L URL                      │ ακολούθα τα redirects              │
+│ curl --json '{"name":"x"}' URL   │ POST με JSON (και τα headers του)  │
+│ curl -H "Authorization: Bearer \ │ με token                           │
 │   $TOKEN" URL                    │                                    │
 │ curl -u user:pass URL            │ Basic auth                         │
-│ curl -fsS URL                    │ for scripts: an error on 4xx/5xx   │
-│ curl --retry 5 --retry-delay 2   │ try again, e.g. after a deploy     │
-│ curl --resolve shop.test:443:\   │ send to the IP as if it were the   │
-│   10.0.1.15 https://shop.test    │ domain, without DNS                │
-│ curl -o file URL                 │ download to a file                 │
+│ curl -fsS URL                    │ για scripts: σφάλμα αν 4xx/5xx     │
+│ curl --retry 5 --retry-delay 2   │ ξαναδοκίμασε, π.χ. μετά από deploy │
+│ curl --resolve shop.test:443:\   │ στείλε στην IP σαν να ήταν το      │
+│   10.0.1.15 https://shop.test    │ domain, χωρίς DNS                  │
+│ curl -o file URL                 │ κατέβασε σε αρχείο                 │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  -k  ignores the certificate: only to test, never in a script
-  A quick server:  python3 -m http.server 8000
+  -k  αγνοεί το certificate: μόνο για δοκιμή, ποτέ σε script
+  Γρήγορος server:  python3 -m http.server 8000

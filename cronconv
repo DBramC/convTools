@@ -1,28 +1,28 @@
-CRON · what to know
+CRON · ό,τι πρέπει να ξέρεις
 
-  Everything: cronRules
-  When something runs, in 5 fields. The same syntax in crontab,
-  Kubernetes CronJob, GitHub Actions, Jenkins.
+  Όλα: cronRules
+  Πότε τρέχει κάτι, σε 5 πεδία. Ίδια σύνταξη σε crontab, Kubernetes
+  CronJob, GitHub Actions, Jenkins.
 
-  ┌──────── minute       0-59
-  │ ┌────── hour         0-23
-  │ │ ┌──── day of month 1-31
-  │ │ │ ┌── month        1-12
-  │ │ │ │ ┌ day of week  0-6, 0 = Sunday
-  * * * * *  command
+  ┌──────── λεπτό        0-59
+  │ ┌────── ώρα          0-23
+  │ │ ┌──── μέρα μήνα    1-31
+  │ │ │ ┌── μήνας        1-12
+  │ │ │ │ ┌ μέρα εβδομ.  0-6, 0 = Κυριακή
+  * * * * *  εντολή
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ I write          │ When                                               │
+│ Γράφω            │ Πότε                                               │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ */5 * * * *      │ every 5 minutes                                    │
-│ 0 * * * *        │ every hour, at :00                                 │
-│ 30 2 * * *       │ every day at 02:30                                 │
-│ 0 9 * * 1-5      │ Monday - Friday at 09:00                           │
-│ 0 0 1 * *        │ on the 1st of every month                          │
-│ 0 3 * * 0        │ every Sunday at 03:00                              │
-│ 0 8,20 * * *     │ at 08:00 and at 20:00                              │
+│ */5 * * * *      │ κάθε 5 λεπτά                                       │
+│ 0 * * * *        │ κάθε ώρα, στο :00                                  │
+│ 30 2 * * *       │ κάθε μέρα στις 02:30                               │
+│ 0 9 * * 1-5      │ Δευτέρα - Παρασκευή στις 09:00                     │
+│ 0 0 1 * *        │ την 1η κάθε μήνα                                   │
+│ 0 3 * * 0        │ κάθε Κυριακή στις 03:00                            │
+│ 0 8,20 * * *     │ στις 08:00 και στις 20:00                          │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  *  every   ,  list   -  range   /  step
-  crontab -e  edit   |   crontab -l  mine
-  The time is the server's, usually UTC. Check:  crontab.guru
+  *  κάθε   ,  λίστα   -  εύρος   /  βήμα
+  crontab -e  επεξεργασία   |   crontab -l  τα δικά μου
+  Η ώρα είναι του server, συνήθως UTC. Έλεγχος:  crontab.guru

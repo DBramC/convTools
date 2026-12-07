@@ -1,23 +1,23 @@
-ANSIBLE · everything
-Commands: ansibleref | See also: yamlRules, sshRules
+ANSIBLE · όλα
+Εντολές: ansibleref | Δες και: yamlRules, sshRules
 
-1. How it works
-═══════════════
+1. Η λογική
+═══════════
 
-  laptop (ansible) ──SSH──▶ web1, web2, db1    (they need only ssh and python)
+  laptop (ansible) ──SSH──▶ web1, web2, db1    (θέλουν μόνο ssh και python)
 
 ┌──────────────┬────────────────────────────────────────────────────────┐
-│ Term         │ What it is                                             │
+│ Λέξη         │ Τι είναι                                               │
 ├──────────────┼────────────────────────────────────────────────────────┤
-│ inventory    │ the servers, in groups: [web], [db]                    │
-│ module       │ one job: apt, copy, template, service, user            │
-│ task         │ a module with its parameters                           │
-│ play         │ tasks for a group of servers                           │
-│ playbook     │ a YAML file of plays                                   │
-│ role         │ a folder of tasks, templates, defaults for one topic   │
-│ handler      │ a task that runs only if something changed (restart)   │
-│ facts        │ what it collects from the server: OS, IP, memory       │
-│ idempotent   │ second run = no change (ok, not changed)               │
+│ inventory    │ οι servers, σε groups: [web], [db]                     │
+│ module       │ μία δουλειά: apt, copy, template, service, user        │
+│ task         │ ένα module με τις παραμέτρους του                      │
+│ play         │ tasks για ένα group servers                            │
+│ playbook     │ αρχείο YAML με plays                                   │
+│ role         │ φάκελος με tasks, templates, defaults για ένα θέμα     │
+│ handler      │ task που τρέχει μόνο αν κάτι άλλαξε (π.χ. restart)     │
+│ facts        │ ό,τι μαζεύει από τον server: OS, IP, μνήμη             │
+│ idempotent   │ δεύτερη φορά = καμία αλλαγή (ok, όχι changed)          │
 └──────────────┴────────────────────────────────────────────────────────┘
 
 2. Inventory
@@ -36,9 +36,9 @@ Commands: ansibleref | See also: yamlRules, sshRules
           hosts:
             db1: { ansible_host: 10.0.2.10, ansible_port: 2222 }
 
-  group_vars/web.yml     variables for the whole web group
-  host_vars/web1.yml     only for web1
-  ansible.cfg:  [defaults] inventory = inventory.yml, so no -i needed
+  group_vars/web.yml     μεταβλητές για όλο το group web
+  host_vars/web1.yml     μόνο για τον web1
+  ansible.cfg:  [defaults] inventory = inventory.yml, για να μη γράφω -i
 
 3. Playbook
 ═══════════
@@ -57,9 +57,9 @@ Commands: ansibleref | See also: yamlRules, sshRules
 
       - name: Site config
         ansible.builtin.template:
-          src: site.conf.j2           # Jinja2, with {{ app_port }}
+          src: site.conf.j2           # Jinja2, με {{ app_port }}
           dest: /etc/nginx/sites-enabled/site.conf
-        notify: Reload nginx          # only if the file changed
+        notify: Reload nginx          # μόνο αν άλλαξε το αρχείο
 
     handlers:
       - name: Reload nginx
@@ -67,31 +67,31 @@ Commands: ansibleref | See also: yamlRules, sshRules
           name: nginx
           state: reloaded
 
-4. Modules you need
-═══════════════════
+4. Modules που χρειάζεσαι
+═════════════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Module               │ What it does                                   │
+│ Module               │ Τι κάνει                                       │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ apt / dnf / package  │ packages                                       │
-│ copy / template      │ a file as it is / with variables (Jinja2)      │
-│ file                 │ folder, permissions, symlink, delete           │
-│ lineinfile           │ one line in a file                             │
+│ apt / dnf / package  │ πακέτα                                         │
+│ copy / template      │ αρχείο όπως είναι / με μεταβλητές (Jinja2)     │
+│ file                 │ φάκελος, δικαιώματα, symlink, σβήσιμο          │
+│ lineinfile           │ μία γραμμή σε αρχείο                           │
 │ service / systemd    │ start, stop, enable                            │
-│ user / group         │ users                                          │
-│ authorized_key       │ an SSH key for a user                          │
+│ user / group         │ χρήστες                                        │
+│ authorized_key       │ SSH κλειδί σε χρήστη                           │
 │ git                  │ clone / pull                                   │
-│ get_url / unarchive  │ download / extract                             │
-│ command / shell      │ anything else; not idempotent by themselves    │
-│ debug                │ print a variable: msg: "{{ x }}"               │
+│ get_url / unarchive  │ κατέβασε / αποσυμπίεσε                         │
+│ command / shell      │ οτιδήποτε άλλο· δεν είναι idempotent μόνα τους │
+│ debug                │ τύπωσε μεταβλητή: msg: "{{ x }}"               │
 │ docker_container     │ community.docker: containers                   │
-│ k8s                  │ kubernetes.core: YAML to the cluster           │
+│ k8s                  │ kubernetes.core: YAML στον cluster             │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  Write the full name: ansible.builtin.copy, not just copy.
+  Γράφε το πλήρες όνομα: ansible.builtin.copy, όχι σκέτο copy.
 
-5. Variables, conditions, loops
-═══════════════════════════════
+5. Μεταβλητές, συνθήκες, loops
+══════════════════════════════
 
   - ansible.builtin.apt:
       name: "{{ item }}"
@@ -99,24 +99,24 @@ Commands: ansibleref | See also: yamlRules, sshRules
 
   - ansible.builtin.command: /opt/app/migrate
     when: ansible_facts['os_family'] == "Debian"
-    register: out                     # keep the result
+    register: out                     # κράτα το αποτέλεσμα
     changed_when: "'applied' in out.stdout"
 
-  Precedence (a bit simplified, the last one wins):
+  Σειρά (λίγο απλοποιημένη, το τελευταίο κερδίζει):
     role defaults < inventory / group_vars < host_vars < play vars
-    < role vars < set_fact / register < -e on the command line
+    < role vars < set_fact / register < -e στη γραμμή
 
 6. Roles
 ════════
 
   ansible-galaxy role init nginx
     roles/nginx/
-      tasks/main.yml        the tasks
-      handlers/main.yml     the handlers
-      templates/            the .j2 files
-      files/                files for copy
-      defaults/main.yml     variables that are easy to change
-      vars/main.yml         variables that do not change
+      tasks/main.yml        τα tasks
+      handlers/main.yml     οι handlers
+      templates/            τα .j2
+      files/                αρχεία για copy
+      defaults/main.yml     μεταβλητές που αλλάζουν εύκολα
+      vars/main.yml         μεταβλητές που δεν αλλάζουν
       meta/main.yml         dependencies
 
   - hosts: web
@@ -125,38 +125,38 @@ Commands: ansibleref | See also: yamlRules, sshRules
   ansible-galaxy collection install community.docker
   requirements.yml + ansible-galaxy install -r requirements.yml
 
-7. Secrets with vault
-═════════════════════
+7. Secrets με vault
+═══════════════════
 
   ansible-vault create group_vars/all/vault.yml
-  ansible-vault edit / view / encrypt / decrypt  file
+  ansible-vault edit / view / encrypt / decrypt  αρχείο
   ansible-playbook site.yml --ask-vault-pass
   ansible-playbook site.yml --vault-password-file ~/.vault_pass
-  Habit:  vault_db_password in vault.yml, and db_password:
-  "{{ vault_db_password }}" in a plain file, so you can see what exists.
+  Συνήθεια:  vault_db_password στο vault.yml, και db_password:
+  "{{ vault_db_password }}" σε απλό αρχείο, για να φαίνεται τι υπάρχει.
 
 8. Debug
 ════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ansible-playbook … -v / -vvv     │ more detail                        │
-│ … --check --diff                 │ what would change, no changes      │
-│ … --syntax-check                 │ errors in the YAML                 │
-│ … --list-tasks / --list-hosts    │ what will run, on which hosts      │
-│ … --start-at-task "Site config"  │ start from there                   │
-│ … --step                         │ ask before every task              │
-│ ansible web1 -m setup            │ all the facts of a server          │
-│ ansible-lint                     │ good practices (pipx install)      │
+│ ansible-playbook … -v / -vvv     │ περισσότερες λεπτομέρειες          │
+│ … --check --diff                 │ τι θα άλλαζε, χωρίς αλλαγές        │
+│ … --syntax-check                 │ λάθη στο YAML                      │
+│ … --list-tasks / --list-hosts    │ τι θα τρέξει, σε ποιους            │
+│ … --start-at-task "Site config"  │ ξεκίνα από εκεί                    │
+│ … --step                         │ ερώτηση πριν από κάθε task         │
+│ ansible web1 -m setup            │ όλα τα facts ενός server           │
+│ ansible-lint                     │ καλές πρακτικές (pipx install)     │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  UNREACHABLE = an SSH problem (sshRules §8).  FAILED = the task failed.
-  changed on every run = the task is not idempotent.
+  UNREACHABLE = πρόβλημα SSH (sshRules §8).  FAILED = το task απέτυχε.
+  changed σε κάθε τρέξιμο = το task δεν είναι idempotent.
 
-9. More
-═══════
+9. Περισσότερα
+══════════════
 
   ansible-doc <module> | docs.ansible.com
   Collections: galaxy.ansible.com
-  Book: Ansible for DevOps, Jeff Geerling
+  Βιβλίο: Ansible for DevOps, Jeff Geerling

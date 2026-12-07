@@ -1,30 +1,30 @@
-HELM · commands
+HELM · εντολές
 
-  Everything: helmRules | See also: kubectlref
-  chart = a package of YAML with blanks   release = one install of it
-  values = what fills the blanks.   Helm 4.
+  Όλα: helmRules | Δες και: kubectlref
+  chart = πακέτο από YAML με κενά   release = ένα install του, με όνομα
+  values = τα κενά.   Helm 4.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ helm repo add bitnami <url>      │ add a chart repository             │
-│ helm repo update                 │ get the new versions               │
-│ helm search repo nginx           │ search for a chart                 │
-│ helm show values bitnami/nginx   │ every value you can change         │
+│ helm repo add bitnami <url>      │ πρόσθεσε αποθήκη charts            │
+│ helm repo update                 │ φέρε τις νέες εκδόσεις             │
+│ helm search repo nginx           │ ψάξε chart                         │
+│ helm show values bitnami/nginx   │ όλα τα values που αλλάζουν         │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ helm upgrade --install web \     │ install or upgrade, as needed      │
+│ helm upgrade --install web \     │ install ή upgrade, ό,τι χρειάζεται │
 │   bitnami/nginx -f values.yaml   │                                    │
-│ helm list -A                     │ the releases in all namespaces     │
-│ helm status web                  │ the state and the chart's notes    │
-│ helm get values web              │ the values I gave                  │
-│ helm history web                 │ the revisions of the release       │
-│ helm rollback web 2              │ back to revision 2                 │
-│ helm uninstall web               │ delete the release                 │
+│ helm list -A                     │ τα releases σε όλα τα namespaces   │
+│ helm status web                  │ κατάσταση και οδηγίες του chart    │
+│ helm get values web              │ τα values που έδωσα                │
+│ helm history web                 │ οι εκδόσεις του release            │
+│ helm rollback web 2              │ πίσω στην έκδοση 2                 │
+│ helm uninstall web               │ σβήσε το release                   │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ helm create mychart              │ a new chart with ready templates   │
-│ helm template web ./mychart      │ see the YAML it makes              │
-│ helm lint ./mychart              │ check for mistakes                 │
+│ helm create mychart              │ νέο chart με έτοιμα templates      │
+│ helm template web ./mychart      │ δες το YAML που θα βγει            │
+│ helm lint ./mychart              │ έλεγχος για λάθη                   │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   --set image.tag=1.2 | -n dev --create-namespace | --dry-run=server
-  helm works on the cluster and namespace of kubectl.
+  Το helm δουλεύει στο cluster και namespace του kubectl.

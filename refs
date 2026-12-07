@@ -1,44 +1,44 @@
-REFS · catalog                                  ~/.convTools | AGENTS.md
-SYNOPSIS
-  [<topic><kind>]…         print here
-  refs [keys|ref|conv]     the catalog, or only one kind
-  refs <topic><kind>…      print in a new terminal, with less  (:n :p, q)
-  kind: keys keys | ref commands | conv knowledge | and Rules: all, always
+REFS · κατάλογος                               ~/.convTools | AGENTS.md
+ΣΥΝΟΨΗ
+  [<θέμα><είδος>]…         τύπωσε εδώ
+  refs [keys|ref|conv]     ο κατάλογος, ή μόνο ένα είδος
+  refs <θέμα><είδος>…      τύπωσε σε νέο terminal, με less  (:n :p, q)
+  είδος: keys πλήκτρα | ref εντολές | conv γνώση | και Rules όλα, παντού
 
-  Topic     │ Kind             │ For
+  Θέμα      │ Είδος            │ Για
   ──────────┼──────────────────┼─────────────────────────────────────────
   term      │ keys             │ terminal: zsh, bash
-  vim       │ keys             │ the language of vim
-  k9s       │ keys             │ Kubernetes on a screen
-  linux     │       ref        │ permissions, processes, systemd, disks
-  bash      │       ref        │ pipes, variables, scripts
-  ssh       │       ref        │ keys, config, tunnels, rsync
+  vim       │ keys             │ η γλώσσα του vim
+  k9s       │ keys             │ το Kubernetes σε οθόνη
+  linux     │       ref        │ δικαιώματα, processes, systemd, δίσκοι
+  bash      │       ref        │ pipes, μεταβλητές, scripts
+  ssh       │       ref        │ κλειδιά, config, tunnels, rsync
   git       │       ref        │ undo, rebase, conflicts
   gh        │       ref        │ GitHub CLI: PRs, Actions, secrets
   docker    │       ref        │ Dockerfile, compose, debug
   kubectl   │       ref        │ Kubernetes, YAML, debug pods
-  kind      │       ref        │ Kubernetes in docker
-  helm      │       ref        │ values, my own charts
+  kind      │       ref        │ Kubernetes σε docker
+  helm      │       ref        │ values, δικά μου charts
   ansible   │       ref        │ inventory, playbooks, roles, vault
-  vagrant   │       ref        │ VMs with a Vagrantfile and libvirt
+  vagrant   │       ref        │ VMs με Vagrantfile και libvirt
   terraform │       ref        │ state, modules
   opentofu  │       ref        │ tofu, state encryption
   bicep     │       ref        │ Azure Bicep, az deployment
-  net       │       ref  conv  │ networking for DevOps: start here
+  net       │       ref  conv  │ δίκτυα για DevOps: ξεκίνα από εδώ
   dns       │       ref  conv  │ records, dig
   http      │       ref  conv  │ status codes, headers, curl
   tls       │       ref  conv  │ certificates, openssl
   commit    │            conv  │ conventional commits
-  semver    │            conv  │ versions: MAJOR.MINOR.PATCH, tags
+  semver    │            conv  │ εκδόσεις: MAJOR.MINOR.PATCH, tags
   gitflow   │            conv  │ branches, PR, review, merge
-  yaml      │            conv  │ syntax and traps
+  yaml      │            conv  │ σύνταξη και παγίδες
   jenkins   │            conv  │ Jenkinsfile: stages, when, credentials
   deploy    │            conv  │ rolling, blue/green, canary, rollback
-  k8s       │            conv  │ the concepts: pod, service, probes
-  secrets   │            conv  │ passwords: where they go, where never
+  k8s       │            conv  │ οι έννοιες: pod, service, probes
+  secrets   │            conv  │ κωδικοί: πού μπαίνουν και πού ποτέ
   observ    │            conv  │ logs, metrics, traces, alerts
-  db        │            conv  │ databases: SQL, psql, backups
+  db        │            conv  │ βάσεις: SQL, psql, backups
   cron      │            conv  │ cron, systemd timers
-  regex     │            conv  │ patterns in grep, sed, bash
+  regex     │            conv  │ μοτίβα σε grep, sed, bash
   ──────────┴──────────────────┴─────────────────────────────────────────
-  → knowledge (conv) on these and other topics:  refs conv
+  → γνώση (conv) για αυτά και άλλα θέματα:  refs conv

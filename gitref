@@ -1,30 +1,30 @@
-GIT · commands
+GIT · εντολές
 
-  Everything: gitRules | See also: commitconv, gitflowconv
-  The history of the changes: commit, branch, merge, and how to go back.
+  Όλα: gitRules | Δες και: commitconv, gitflowconv
+  Το ιστορικό των αλλαγών: commit, branch, merge, και πώς γυρνάς πίσω.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ git status -sb                   │ what changed, which branch I am on │
-│ git diff  /  git diff --staged   │ changes not staged / staged        │
-│ git add -p                       │ choose pieces for the commit       │
+│ git status -sb                   │ τι άλλαξε, σε ποιο branch είμαι    │
+│ git diff  /  git diff --staged   │ αλλαγές εκτός / μέσα στο commit    │
+│ git add -p                       │ διάλεξε κομμάτια για το commit     │
 │ git commit -m "feat: add x"      │ commit                             │
-│ git commit --amend               │ fix the last one, before push      │
-│ git pull --rebase  /  git push   │ get / send                         │
-│ git log --oneline --graph -15    │ history with the branches          │
+│ git commit --amend               │ διόρθωσε το τελευταίο, πριν push   │
+│ git pull --rebase  /  git push   │ πάρε / στείλε                      │
+│ git log --oneline --graph -15    │ ιστορικό με τα branches            │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ git switch -c feat/x             │ a new branch, and go to it         │
-│ git switch main                  │ go to a branch                     │
-│ git merge feat/x                 │ bring the branch here              │
-│ git branch -d feat/x             │ delete a merged branch             │
+│ git switch -c feat/x             │ νέο branch και πήγαινε σε αυτό     │
+│ git switch main                  │ πήγαινε σε branch                  │
+│ git merge feat/x                 │ φέρε το branch εδώ                 │
+│ git branch -d feat/x             │ σβήσε branch που έγινε merge       │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ git restore f                    │ throw away the changes of f        │
-│ git restore --staged f           │ take f out of the commit           │
-│ git reset --soft HEAD~1          │ un-commit, the changes stay        │
-│ git revert abc123                │ a new commit that undoes it, push  │
-│ git stash  /  git stash pop      │ put aside / bring back             │
+│ git restore f                    │ πέτα τις αλλαγές του f             │
+│ git restore --staged f           │ βγάλε το f από το commit           │
+│ git reset --soft HEAD~1          │ ξε-commit, οι αλλαγές μένουν       │
+│ git revert abc123                │ νέο commit που αναιρεί, μετά push  │
+│ git stash  /  git stash pop      │ κράτα στην άκρη / φέρ' τα πίσω     │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  Lost something?  git reflog  shows where HEAD was, and you go back
-  with  git reset --hard HEAD@{2}
+  Χάθηκε κάτι;  git reflog  δείχνει πού ήταν το HEAD, και επιστρέφεις
+  με  git reset --hard HEAD@{2}

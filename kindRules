@@ -1,26 +1,26 @@
-KIND · everything
-Commands: kindref | See also: kubectlRules
+KIND · όλα
+Εντολές: kindref | Δες και: kubectlRules
 
-1. How it works
-═══════════════
+1. Η λογική
+═══════════
 
   docker ──▶ container "dev-control-plane"  (API server, etcd)
-         ──▶ container "dev-worker"         (your pods)
+         ──▶ container "dev-worker"         (τα pods σου)
          ──▶ container "dev-worker2"
 
-  Every node is a container, and the pods run inside it with
-  containerd. That is why your docker images are not seen inside:
-  you load them with kind load.
+  Κάθε node είναι container, και μέσα του τρέχουν τα pods με
+  containerd. Γι' αυτό τα images του docker σου δεν φαίνονται μέσα:
+  τα φορτώνεις με kind load.
 
 ┌───────────────────┬───────────────────────────────────────────────────┐
-│ Term              │ What it is                                        │
+│ Λέξη              │ Τι είναι                                          │
 ├───────────────────┼───────────────────────────────────────────────────┤
-│ cluster           │ a set of containers-as-nodes, with a name         │
-│ context           │ kind-<name> in ~/.kube/config                     │
-│ node image        │ kindest/node:vX.Y.Z: which Kubernetes version     │
-│ extraPortMappings │ a port of the laptop → a port of the node, to     │
-│                   │ reach a NodePort or the ingress                   │
-│ extraMounts       │ a folder of the laptop inside the node            │
+│ cluster           │ ένα σύνολο από containers-nodes, με όνομα         │
+│ context           │ kind-<όνομα> στο ~/.kube/config                   │
+│ node image        │ kindest/node:vX.Y.Z: ποια έκδοση Kubernetes       │
+│ extraPortMappings │ port του laptop → port του node, για να φτάνεις   │
+│                   │ NodePort ή ingress                                │
+│ extraMounts       │ φάκελος του laptop μέσα στο node                  │
 └───────────────────┴───────────────────────────────────────────────────┘
 
 2. Config
@@ -32,78 +32,78 @@ Commands: kindref | See also: kubectlRules
     nodes:
       - role: control-plane
         labels:
-          ingress-ready: "true"           # the ingress runs here
+          ingress-ready: "true"           # εδώ θα τρέξει το ingress
         extraPortMappings:
-          - containerPort: 80             # the node's :80
-            hostPort: 80                  # on my localhost:80
+          - containerPort: 80             # το :80 του node
+            hostPort: 80                  # στο localhost:80 μου
           - containerPort: 443
             hostPort: 443
-          - containerPort: 30080          # a NodePort
+          - containerPort: 30080          # ένα NodePort
             hostPort: 30080
       - role: worker
       - role: worker
 
   kind create cluster -n dev --config kind-config.yaml
-  Another Kubernetes version:  --image kindest/node:v1.33.1
-  (the versions: in kind's releases on GitHub)
+  Άλλη έκδοση Kubernetes:  --image kindest/node:v1.33.1
+  (οι εκδόσεις: στα releases του kind στο GitHub)
 
-3. My own images
-════════════════
+3. Δικά μου images
+══════════════════
 
   docker build -t shop:1.0 .
   kind load docker-image shop:1.0 -n dev
-  In the YAML:  image: shop:1.0  and  imagePullPolicy: IfNotPresent
+  Στο YAML:  image: shop:1.0  και  imagePullPolicy: IfNotPresent
 
-  Every new build: a new tag (1.1), or kind load again + rollout restart.
-  Check:  docker exec dev-control-plane crictl images | grep shop
+  Κάθε νέο build: νέο tag (1.1) ή ξανά kind load + rollout restart.
+  Έλεγχος:  docker exec dev-control-plane crictl images | grep shop
 
-4. How I reach the application
-══════════════════════════════
+4. Πώς φτάνω την εφαρμογή
+═════════════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Way                  │ What it needs                                  │
+│ Τρόπος               │ Τι χρειάζεται                                  │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ port-forward         │ nothing: kubectl port-forward svc/web 8080:80  │
-│ NodePort             │ a Service of type NodePort with nodePort:      │
-│                      │ 30080, and the same in extraPortMappings       │
-│ Ingress              │ an ingress controller + ports 80/443 in config │
-│ LoadBalancer         │ cloud-provider-kind, or MetalLB                │
+│ port-forward         │ τίποτα: kubectl port-forward svc/web 8080:80   │
+│ NodePort             │ Service type NodePort με nodePort: 30080, και  │
+│                      │ το ίδιο στα extraPortMappings                  │
+│ Ingress              │ ingress controller + ports 80/443 στο config   │
+│ LoadBalancer         │ cloud-provider-kind, ή MetalLB                 │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  Ingress NGINX for kind:
+  Ingress NGINX για kind:
     kubectl apply -f \
       https://kind.sigs.k8s.io/examples/ingress/deploy-ingress-nginx.yaml
     kubectl wait -n ingress-nginx --for=condition=ready pod \
       -l app.kubernetes.io/component=controller --timeout=90s
-  Then an Ingress with host shop.localhost → http://shop.localhost
+  Μετά, Ingress με host shop.localhost → http://shop.localhost
 
-5. Many clusters
-════════════════
+5. Πολλά clusters
+═════════════════
 
-  kind create cluster -n dev      and      kind create cluster -n prod
+  kind create cluster -n dev      και      kind create cluster -n prod
   kubectl config get-contexts               kind-dev, kind-prod
-  kubectl --context kind-prod get pods      without switching context
-  helm and k9s follow the current context.
+  kubectl --context kind-prod get pods      χωρίς να αλλάξω context
+  helm και k9s ακολουθούν το τρέχον context.
 
 6. Debug
 ════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ I see                            │ Look at                            │
+│ Βλέπω                            │ Κοίτα                              │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ErrImagePull for my own image    │ kind load, and IfNotPresent        │
-│ create cluster fails             │ --retain and kind export logs      │
-│ too many open files              │ inotify limits: see Known Issues   │
-│ I cannot reach the NodePort      │ extraPortMappings in the config,   │
-│                                  │ which apply only at create         │
-│ the cluster is gone after reboot │ docker ps -a: start the containers │
+│ ErrImagePull για δικό μου image  │ kind load, και IfNotPresent        │
+│ create cluster αποτυγχάνει       │ --retain και kind export logs      │
+│ too many open files              │ inotify limits: δες Known Issues   │
+│ δεν φτάνω το NodePort            │ extraPortMappings στο config, που  │
+│                                  │ μπαίνουν μόνο στο create           │
+│ το cluster χάθηκε μετά το reboot │ docker ps -a: ξεκίνα τα containers │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  docker exec -it dev-control-plane bash     inside a node
-  docker exec dev-worker crictl ps           the node's containers
+  docker exec -it dev-control-plane bash     μέσα σε ένα node
+  docker exec dev-worker crictl ps           τα containers του node
 
-7. More
-═══════
+7. Περισσότερα
+══════════════
 
   kind.sigs.k8s.io/docs/user/quick-start
   kind.sigs.k8s.io/docs/user/ingress | …/known-issues

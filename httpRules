@@ -1,12 +1,12 @@
-HTTP · everything
-Commands: httpref | Knowledge: httpconv | See also: tlsRules
+HTTP · όλα
+Εντολές: httpref | Γνώση: httpconv | Δες και: tlsRules
 
-1. A request
-════════════
+1. Ένα request
+══════════════
 
   curl -v http://shop.test/api/items?page=2
-    > GET /api/items?page=2 HTTP/1.1       method, path, query, version
-    > Host: shop.test                      which site (one server, many)
+    > GET /api/items?page=2 HTTP/1.1       method, path, query, έκδοση
+    > Host: shop.test                      ποιο site (ένας server, πολλά)
     > Accept: application/json
     >
     < HTTP/1.1 200 OK                      status
@@ -17,129 +17,130 @@ Commands: httpref | Knowledge: httpconv | See also: tlsRules
 
   URL:  https://user@shop.test:8443/api/items?page=2#top
         scheme   userinfo host  port path      query  fragment
-  The fragment (#) never reaches the server.
+  Το fragment (#) δεν φτάνει ποτέ στον server.
 
 2. Methods
 ══════════
 
 ┌──────────┬────────┬────────────┬──────────────────────────────────────┐
-│ Method   │ Body   │ Idempotent │ What it does                         │
+│ Method   │ Body   │ Idempotent │ Τι κάνει                             │
 ├──────────┼────────┼────────────┼──────────────────────────────────────┤
-│ GET      │ no     │ yes        │ read                                 │
-│ HEAD     │ no     │ yes        │ like GET, only headers               │
-│ POST     │ yes    │ no         │ create / an action                   │
-│ PUT      │ yes    │ yes        │ replace it all                       │
-│ PATCH    │ yes    │ no         │ change part of it                    │
-│ DELETE   │ no     │ yes        │ delete                               │
-│ OPTIONS  │ no     │ yes        │ what is allowed (CORS preflight)     │
+│ GET      │ όχι    │ ναι        │ διάβασε                              │
+│ HEAD     │ όχι    │ ναι        │ σαν GET, μόνο headers                │
+│ POST     │ ναι    │ όχι        │ φτιάξε / ενέργεια                    │
+│ PUT      │ ναι    │ ναι        │ αντικατέστησε όλο                    │
+│ PATCH    │ ναι    │ όχι        │ άλλαξε μέρος                         │
+│ DELETE   │ όχι    │ ναι        │ σβήσε                                │
+│ OPTIONS  │ όχι    │ ναι        │ τι επιτρέπεται (CORS preflight)      │
 └──────────┴────────┴────────────┴──────────────────────────────────────┘
 
-  Idempotent: twice = the same result as once. A proxy or a retry may
-  send these again by itself.
+  Idempotent: δύο φορές = το ίδιο αποτέλεσμα με μία. Αυτά μπορεί να τα
+  ξαναστείλει μόνος του ένας proxy ή ένα retry.
 
 3. Status codes
 ═══════════════
 
 ┌──────┬────────────────────────────────────────────────────────────────┐
-│ Code │ What it means                                                  │
+│ Code │ Τι σημαίνει                                                    │
 ├──────┼────────────────────────────────────────────────────────────────┤
-│ 1xx  │ information: 101 switch to WebSocket                           │
+│ 1xx  │ πληροφορία: 101 αλλαγή σε WebSocket                            │
 │ 200  │ OK                                                             │
-│ 201  │ created, usually with Location                                 │
-│ 204  │ OK, without a body                                             │
-│ 301  │ moved for good | 308 the same, keeping the method              │
-│ 302  │ moved for now | 307 the same, keeping the method               │
-│ 304  │ not modified (with ETag / If-None-Match)                       │
-│ 400  │ bad request                                                    │
-│ 401  │ no identity or a wrong one (authentication)                    │
-│ 403  │ you have no permission (authorization)                         │
-│ 404  │ not found                                                      │
-│ 405  │ this method is not allowed here                                │
-│ 409  │ conflict, e.g. it exists already                               │
-│ 413  │ body too large: a limit of the proxy or the ingress            │
-│ 422  │ valid JSON, wrong values                                       │
-│ 429  │ rate limit: see the Retry-After header                         │
-│ 500  │ an error of the application                                    │
-│ 502  │ bad gateway: the backend closed the connection or is not HTTP  │
-│ 503  │ service unavailable: no backend ready                          │
-│ 504  │ gateway timeout: the backend was too slow                      │
+│ 201  │ φτιάχτηκε, συνήθως με Location                                 │
+│ 204  │ OK, χωρίς body                                                 │
+│ 301  │ μόνιμα αλλού | 308 το ίδιο, με την ίδια method                 │
+│ 302  │ προσωρινά αλλού | 307 το ίδιο, με την ίδια method              │
+│ 304  │ δεν άλλαξε (με ETag / If-None-Match)                           │
+│ 400  │ λάθος request                                                  │
+│ 401  │ χωρίς ή με λάθος ταυτότητα (authentication)                    │
+│ 403  │ δεν έχεις δικαίωμα (authorization)                             │
+│ 404  │ δεν υπάρχει                                                    │
+│ 405  │ αυτή η method δεν επιτρέπεται εδώ                              │
+│ 409  │ σύγκρουση, π.χ. υπάρχει ήδη                                    │
+│ 413  │ πολύ μεγάλο body: όριο του proxy ή του ingress                 │
+│ 422  │ σωστό JSON, λάθος τιμές                                        │
+│ 429  │ rate limit: δες το header Retry-After                          │
+│ 500  │ σφάλμα της εφαρμογής                                           │
+│ 502  │ bad gateway: το backend έκλεισε τη σύνδεση ή δεν είναι HTTP    │
+│ 503  │ service unavailable: κανένα backend έτοιμο                     │
+│ 504  │ gateway timeout: το backend άργησε                             │
 └──────┴────────────────────────────────────────────────────────────────┘
 
-4. Headers you meet
-═══════════════════
+4. Headers που συναντάς
+═══════════════════════
 
 ┌───────────────────────┬───────────────────────────────────────────────┐
-│ Header                │ What it does                                  │
+│ Header                │ Τι κάνει                                      │
 ├───────────────────────┼───────────────────────────────────────────────┤
-│ Host                  │ which site: how an ingress tells sites apart  │
-│ Content-Type          │ what the body is: application/json, text/html │
-│ Authorization         │ Bearer <token>, or Basic <base64 user:pass>   │
-│ Cookie / Set-Cookie   │ the browser's session                         │
-│ Cache-Control         │ how long it is kept: max-age=60, no-store     │
-│ Location              │ where the redirect or the new object is       │
-│ X-Forwarded-For       │ the user's IP, behind a proxy                 │
-│ X-Forwarded-Proto     │ http or https, as it reached the proxy        │
-│ Access-Control-Allow- │ CORS: which other sites may call the API      │
-│   Origin              │ from a browser                                │
-│ Strict-Transport-     │ HSTS: the browser always goes with https      │
+│ Host                  │ ποιο site: έτσι ένα ingress ξεχωρίζει domains │
+│ Content-Type          │ τι είναι το body: application/json, text/html │
+│ Authorization         │ Bearer <token>, ή Basic <base64 user:pass>    │
+│ Cookie / Set-Cookie   │ session του browser                           │
+│ Cache-Control         │ για πόσο κρατιέται: max-age=60, no-store      │
+│ Location              │ πού είναι το redirect ή το νέο αντικείμενο    │
+│ X-Forwarded-For       │ η IP του χρήστη, πίσω από proxy               │
+│ X-Forwarded-Proto     │ http ή https, όπως ήρθε στον proxy            │
+│ Access-Control-Allow- │ CORS: ποια άλλα sites μπορούν να καλέσουν     │
+│   Origin              │ το API από browser                            │
+│ Strict-Transport-     │ HSTS: ο browser πάει πάντα με https           │
 │   Security            │                                               │
 └───────────────────────┴───────────────────────────────────────────────┘
 
-5. Versions
+5. Εκδόσεις
 ═══════════
 
-  HTTP/1.1   text, one request at a time per connection
-  HTTP/2     binary, many requests at once on one connection, over TLS
-  HTTP/3     over QUIC (UDP), faster on bad networks
+  HTTP/1.1   κείμενο, ένα request τη φορά ανά σύνδεση
+  HTTP/2     δυαδικό, πολλά requests μαζί σε μία σύνδεση, πάνω σε TLS
+  HTTP/3     πάνω σε QUIC (UDP), πιο γρήγορο σε κακά δίκτυα
 
 6. Proxies, ingress, health checks
 ══════════════════════════════════
 
-  user ──▶ load balancer / ingress ──▶ service ──▶ pod
-           (TLS usually ends here)          (plain HTTP here, usually)
+  χρήστης ──▶ load balancer / ingress ──▶ service ──▶ pod
+              (εδώ τελειώνει συνήθως      (εδώ HTTP, συνήθως
+               το TLS)                     χωρίς TLS)
 
-  The proxy changes the connection: the application sees the proxy's IP
-  and http. The real ones are in X-Forwarded-For and X-Forwarded-Proto.
+  Ο proxy αλλάζει τη σύνδεση: η εφαρμογή βλέπει την IP του proxy και
+  http. Τα πραγματικά είναι στα X-Forwarded-For και X-Forwarded-Proto.
 
   Health checks:
-    /healthz, /livez    am I alive?  if not, restart     (livenessProbe)
-    /readyz             can I take traffic?               (readinessProbe)
-  Readiness does not check other services' databases: if the database
-  goes down, everything goes down.
+    /healthz, /livez    ζω;  αν όχι, restart          (livenessProbe)
+    /readyz             μπορώ να δεχτώ κίνηση;         (readinessProbe)
+  Το readiness δεν ελέγχει βάσεις άλλων: αν πέσει η βάση, πέφτουν όλα.
 
 7. Authentication
 ═════════════════
 
 ┌──────────────┬────────────────────────────────────────────────────────┐
-│ Way          │ What it is                                             │
+│ Τρόπος       │ Τι είναι                                               │
 ├──────────────┼────────────────────────────────────────────────────────┤
-│ Basic        │ user:pass in base64: only over HTTPS                   │
-│ API key      │ a fixed key in a header, e.g. X-API-Key                │
-│ Bearer / JWT │ a token that expires; a JWT carries the data, base64   │
-│ OAuth / OIDC │ login through another (Google, GitHub, Keycloak)       │
-│ mTLS         │ the client has a certificate too (tlsRules)            │
+│ Basic        │ user:pass σε base64: μόνο πάνω σε HTTPS                │
+│ API key      │ σταθερό κλειδί σε header, π.χ. X-API-Key               │
+│ Bearer / JWT │ token με λήξη· το JWT έχει μέσα τα στοιχεία, σε base64 │
+│ OAuth / OIDC │ login μέσω άλλου (Google, GitHub, Keycloak)            │
+│ mTLS         │ και ο client έχει certificate (tlsRules)               │
 └──────────────┴────────────────────────────────────────────────────────┘
 
-  Anyone can read a JWT (base64, not encryption): never secrets in it.
+  Το JWT διαβάζεται από όλους (base64, όχι κρυπτογράφηση): ποτέ
+  μυστικά μέσα του.
 
 8. Debug
 ════════
 
 ┌────────────────────────┬──────────────────────────────────────────────┐
-│ I see                  │ Look at                                      │
+│ Βλέπω                  │ Κοίτα                                        │
 ├────────────────────────┼──────────────────────────────────────────────┤
-│ 404 only from outside  │ the ingress's host and path, the Host header │
-│ 502 / 503 at ingress   │ the service's endpoints, the pods' readiness │
-│ 504                    │ the proxy's timeouts, slow queries           │
-│ redirect loop          │ the proxy sends http, the app https again:   │
+│ 404 μόνο από έξω       │ host και path στο ingress, το Host header    │
+│ 502 / 503 στο ingress  │ τα endpoints του service, readiness των pods │
+│ 504                    │ timeouts του proxy, αργά queries             │
+│ redirect loop          │ ο proxy στέλνει http, η app ξανά https:      │
 │                        │ X-Forwarded-Proto                            │
-│ CORS in the browser    │ Access-Control-Allow-Origin is missing; curl │
-│                        │ does not show it                             │
-│ 413                    │ body size in the ingress / nginx             │
+│ CORS στον browser      │ λείπει Access-Control-Allow-Origin, δεν      │
+│                        │ φαίνεται με curl                             │
+│ 413                    │ μέγεθος body στο ingress / nginx             │
 └────────────────────────┴──────────────────────────────────────────────┘
 
-9. More
-═══════
+9. Περισσότερα
+══════════════
 
   MDN: developer.mozilla.org/docs/Web/HTTP
   Status codes: httpstatuses.io | man curl | everything.curl.dev

@@ -1,94 +1,94 @@
-CRON · everything
-Knowledge: cronconv
+CRON · όλα
+Γνώση: cronconv
 
-1. The fields
-═════════════
+1. Τα πεδία
+═══════════
 
 ┌───────────────┬──────────┬────────────────────────────────────────────┐
-│ Field         │ Values   │ Note                                       │
+│ Πεδίο         │ Τιμές    │ Σημείωση                                   │
 ├───────────────┼──────────┼────────────────────────────────────────────┤
-│ minute        │ 0-59     │                                            │
-│ hour          │ 0-23     │                                            │
-│ day of month  │ 1-31     │                                            │
-│ month         │ 1-12     │ or jan-dec                                 │
-│ day of week   │ 0-7      │ 0 and 7 = Sunday, or sun-sat               │
+│ λεπτό         │ 0-59     │                                            │
+│ ώρα           │ 0-23     │                                            │
+│ μέρα μήνα     │ 1-31     │                                            │
+│ μήνας         │ 1-12     │ ή jan-dec                                  │
+│ μέρα εβδομ.   │ 0-7      │ 0 και 7 = Κυριακή, ή sun-sat               │
 └───────────────┴──────────┴────────────────────────────────────────────┘
 
 ┌──────────┬────────────────────────────────────────────────────────────┐
-│ Symbol   │ What it does                                               │
+│ Σύμβολο  │ Τι κάνει                                                   │
 ├──────────┼────────────────────────────────────────────────────────────┤
-│ *        │ every value                                                │
-│ ,        │ list: 1,15 = on the 1st and on the 15th                    │
-│ -        │ range: 9-17                                                │
-│ /        │ step: */10 = 0, 10, 20…  |  9-17/2 = 9, 11, 13, 15, 17     │
+│ *        │ κάθε τιμή                                                  │
+│ ,        │ λίστα: 1,15 = την 1η και την 15η                           │
+│ -        │ εύρος: 9-17                                                │
+│ /        │ βήμα: */10 = 0, 10, 20…  |  9-17/2 = 9, 11, 13, 15, 17     │
 │ @daily   │ = 0 0 * * *  |  @hourly, @weekly, @monthly, @reboot        │
 └──────────┴────────────────────────────────────────────────────────────┘
 
-  Trap: give BOTH day of month AND day of week, and it runs when
-  either one is true:  0 0 13 * 5 = every 13th AND every Friday.
+  Παγίδα: αν δώσεις ΚΑΙ μέρα μήνα ΚΑΙ μέρα εβδομάδας, τρέχει όταν
+  ισχύει οποιοδήποτε από τα δύο:  0 0 13 * 5 = κάθε 13 ΚΑΙ κάθε Παρασκευή.
 
-2. crontab on Linux
-═══════════════════
+2. crontab στο Linux
+════════════════════
 
-  crontab -e                     my own jobs
-  crontab -l                     see them
-  sudo crontab -e -u app         another user's
-  /etc/cron.d/backup             the system's: it has a user field too
+  crontab -e                     τα δικά μου jobs
+  crontab -l                     δες τα
+  sudo crontab -e -u app         ενός άλλου χρήστη
+  /etc/cron.d/backup             του συστήματος: έχει και πεδίο χρήστη
     30 2 * * *  root  /usr/local/bin/backup.sh
-  /etc/cron.daily/ …             scripts that run once a day
+  /etc/cron.daily/ …             scripts που τρέχουν μία φορά τη μέρα
 
-  Inside the crontab:
+  Μέσα στο crontab:
     SHELL=/bin/bash
     PATH=/usr/local/bin:/usr/bin:/bin
-    MAILTO=""                      do not email the output
+    MAILTO=""                      μην στέλνεις email με την έξοδο
     */5 * * * * /opt/app/check.sh >> /var/log/check.log 2>&1
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Does not run? Usually            │ Fix                                │
+│ Δεν τρέχει; Συνήθως              │ Λύση                               │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ another PATH than the terminal's │ full paths, or PATH= at the top    │
-│ no error shows anywhere          │ >> log 2>&1, or journalctl -u cron │
-│ the % in the command             │ \% : in crontab % = new line       │
-│ it is not executable             │ chmod +x, and #! at the top        │
-│ it runs twice at the same time   │ flock -n /tmp/x.lock cmd           │
-│ wrong time                       │ timedatectl: the server is in UTC  │
+│ άλλο PATH από το terminal        │ πλήρη paths, ή PATH= στην αρχή     │
+│ δεν φαίνεται κανένα λάθος        │ >> log 2>&1, ή journalctl -u cron  │
+│ το % στην εντολή                 │ \% : στο crontab το % = νέα γραμμή │
+│ δεν είναι εκτελέσιμο             │ chmod +x, και #! στην αρχή         │
+│ τρέχει δύο φορές μαζί            │ flock -n /tmp/x.lock cmd           │
+│ λάθος ώρα                        │ timedatectl: ο server είναι σε UTC │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-3. systemd timers (the newer way)
-═════════════════════════════════
+3. systemd timers (η νέα εκδοχή)
+════════════════════════════════
 
   /etc/systemd/system/backup.timer:
     [Timer]
-    OnCalendar=*-*-* 02:30:00      every day 02:30
-    Persistent=true                if it was off, run when it starts
+    OnCalendar=*-*-* 02:30:00      κάθε μέρα 02:30
+    Persistent=true                αν ήταν κλειστό, τρέξε όταν ανοίξει
     [Install]
     WantedBy=timers.target
-  + backup.service with the ExecStart= (linuxRules §5)
+  + backup.service με το ExecStart= (linuxRules §5)
 
   sudo systemctl enable --now backup.timer
-  systemctl list-timers                         when the next one runs
-  systemd-analyze calendar "Mon..Fri 09:00"     check the syntax
-  journalctl -u backup                          logs, without >> log
+  systemctl list-timers                         πότε τρέχει το επόμενο
+  systemd-analyze calendar "Mon..Fri 09:00"     έλεγχος σύνταξης
+  journalctl -u backup                          logs, χωρίς >> log
 
-4. In other tools
-═════════════════
+4. Σε άλλα εργαλεία
+═══════════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Tool             │ How                                                │
+│ Εργαλείο         │ Πώς                                                │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ Kubernetes       │ CronJob: schedule: "0 2 * * *", timeZone:          │
 │                  │ "Europe/Athens", concurrencyPolicy: Forbid         │
-│ GitHub Actions   │ on: schedule: - cron: "0 2 * * *" | always UTC,    │
-│                  │ may run late, at most every 5 minutes              │
-│ Jenkins          │ triggers { cron('H 2 * * *') } | H = a fixed       │
-│                  │ "random" value per job, so they do not all start   │
-│                  │ together. H/15 = every 15 minutes, fixed per job   │
+│ GitHub Actions   │ on: schedule: - cron: "0 2 * * *" | πάντα UTC,     │
+│                  │ μπορεί να καθυστερήσει, ελάχιστο κάθε 5 λεπτά      │
+│ Jenkins          │ triggers { cron('H 2 * * *') } | H = σταθερό       │
+│                  │ "τυχαίο" ανά job, για να μην ξεκινάνε όλα μαζί     │
+│                  │ H/15 = κάθε 15 λεπτά, σε σταθερό λεπτό ανά job     │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  In YAML always in quotes: a * at the start breaks the YAML.
+  Σε YAML πάντα με εισαγωγικά: το * στην αρχή σπάει το YAML.
 
-5. More
-═══════
+5. Περισσότερα
+══════════════
 
   man 5 crontab | man systemd.time
-  crontab.guru: write an expression, it tells you when it runs
+  crontab.guru: γράψε μια έκφραση, σου λέει πότε τρέχει

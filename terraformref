@@ -1,27 +1,27 @@
-TERRAFORM · commands
+TERRAFORM · εντολές
 
-  Everything: terraformRules
-  I write in .tf the infrastructure I want, terraform builds it and
-  remembers what it built in the state.
+  Όλα: terraformRules
+  Γράφω σε .tf τι υποδομή θέλω, το terraform τη φτιάχνει και θυμάται
+  τι έφτιαξε στο state.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ terraform init                   │ download providers and modules     │
-│ terraform fmt -recursive         │ the right format in every .tf      │
-│ terraform validate               │ syntax errors                      │
-│ terraform plan                   │ what will change, changing nothing │
-│ terraform plan -out=tf.plan      │ keep the plan                      │
-│ terraform apply tf.plan          │ do exactly this plan               │
-│ terraform apply                  │ plan, then ask yes                 │
-│ terraform destroy                │ delete what it built               │
+│ terraform init                   │ κατέβασε providers και modules     │
+│ terraform fmt -recursive         │ σωστή μορφή σε όλα τα .tf          │
+│ terraform validate               │ λάθη στη σύνταξη                   │
+│ terraform plan                   │ τι θα αλλάξει, χωρίς να το κάνει   │
+│ terraform plan -out=tf.plan      │ κράτα το plan                      │
+│ terraform apply tf.plan          │ κάνε ακριβώς αυτό το plan          │
+│ terraform apply                  │ plan και ερώτηση yes               │
+│ terraform destroy                │ σβήσε ό,τι έφτιαξε                 │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ terraform output                 │ the outputs, e.g. IP, URL          │
-│ terraform state list             │ what is in the state               │
-│ terraform state show x.y         │ every field of a resource          │
-│ terraform console                │ try expressions                    │
+│ terraform output                 │ τα outputs, π.χ. IP, URL           │
+│ terraform state list             │ τι υπάρχει στο state               │
+│ terraform state show x.y         │ όλα τα πεδία ενός resource         │
+│ terraform console                │ δοκίμασε εκφράσεις                 │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   -var 'env=dev' | -var-file=prod.tfvars | -target=x.y | -replace=x.y
 
-  Plan:  + creates  ~ changes  - deletes  -/+ deletes and recreates
+  Plan:  + φτιάχνει  ~ αλλάζει  - σβήνει  -/+ σβήνει και ξαναφτιάχνει

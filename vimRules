@@ -1,140 +1,145 @@
-VIM · everything
-Keys: vimkeys
+VIM · όλα
+Πλήκτρα: vimkeys
+
+  Ισχύει παντού: Neovim, vim σε server ή container, VS Code με vim extension.
+  Από την αρχή, με ασκήσεις:  nvim +Tutor
 
 1. Modes
 ════════
 
 ┌───────────┬──────────────────┬────────────────────────────────────────┐
-│ Mode      │ You enter with   │ What you do                            │
+│ Mode      │ Μπαίνεις με      │ Τι κάνεις                              │
 ├───────────┼──────────────────┼────────────────────────────────────────┤
-│ Normal    │ Esc              │ move and give commands                 │
-│ Insert    │ i a o / I A O    │ write text                             │
-│ Visual    │ v / V / Ctrl+v   │ select characters / lines / a column   │
+│ Normal    │ Esc              │ κινείσαι και δίνεις εντολές            │
+│ Insert    │ i a o / I A O    │ γράφεις κείμενο                        │
+│ Visual    │ v / V / Ctrl+v   │ επιλέγεις γράμματα / γραμμές / στήλη   │
 │ Command   │ :                │ :w, :q, :%s/.../.../g                  │
 └───────────┴──────────────────┴────────────────────────────────────────┘
 
-  i before the cursor | a after | o a new line below
-  I start of the line | A end   | O a new line above
+  i πριν τον κέρσορα | a μετά | o νέα γραμμή κάτω
+  I αρχή γραμμής    | A τέλος | O νέα γραμμή πάνω
 
-2. The logic: verb + object
-═══════════════════════════
+2. Η λογική: ρήμα + αντικείμενο
+═══════════════════════════════
 
-  [count] verb object
-    dw     delete up to the next word
-    d3w    delete 3 words
-    ci(    change what is inside the ( )
-    yap    copy the whole paragraph
-  A doubled verb = the whole line:  dd  yy  cc  >>
+  [αριθμός] ρήμα αντικείμενο
+    dw     σβήσε μέχρι την επόμενη λέξη
+    d3w    σβήσε 3 λέξεις
+    ci(    άλλαξε ό,τι είναι μέσα στις ( )
+    yap    αντίγραψε όλη την παράγραφο
+  Διπλό ρήμα = όλη η γραμμή:  dd  yy  cc  >>
 
 ┌───────────┬───────────────────────────────────────────────────────────┐
-│ Verb      │ What it does                                              │
+│ Ρήμα      │ Τι κάνει                                                  │
 ├───────────┼───────────────────────────────────────────────────────────┤
-│ d         │ delete (and keep it for p)                                │
-│ c         │ delete and go into insert                                 │
-│ y         │ copy (yank)                                               │
-│ > / <     │ indent in / out                                           │
-│ gU / gu   │ uppercase / lowercase                                     │
-│ =         │ the right indentation                                     │
+│ d         │ σβήσε (και κράτα το για p)                                │
+│ c         │ σβήσε και μπες σε insert                                  │
+│ y         │ αντίγραψε                                                 │
+│ > / <     │ εσοχή μέσα / έξω                                          │
+│ gU / gu   │ κεφαλαία / μικρά                                          │
+│ =         │ σωστή εσοχή                                               │
 └───────────┴───────────────────────────────────────────────────────────┘
 
-3. Moving
+3. Κίνηση
 ═════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Keys             │ Where                                              │
+│ Πλήκτρα          │ Πού                                                │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ h j k l          │ left, down, up, right                              │
-│ w / b / e        │ start of next word / previous / end of word        │
-│ 0 / ^ / $        │ start of line / first character / end              │
-│ gg / G / 42G     │ start of file / end / line 42                      │
-│ f x / t x        │ to the next x on the line / just before it         │
-│ ; / ,            │ next / previous f or t                             │
-│ %                │ to the matching bracket                            │
-│ { / }            │ previous / next paragraph                          │
-│ Ctrl+d / Ctrl+u  │ half a screen down / up                            │
-│ zz               │ bring the line to the middle of the screen         │
+│ h j k l          │ αριστερά, κάτω, πάνω, δεξιά                        │
+│ w / b / e        │ αρχή επόμενης λέξης / προηγούμενης / τέλος λέξης   │
+│ 0 / ^ / $        │ αρχή γραμμής / πρώτο γράμμα / τέλος                │
+│ gg / G / 42G     │ αρχή αρχείου / τέλος / γραμμή 42                   │
+│ f x / t x        │ στο επόμενο x της γραμμής / ακριβώς πριν           │
+│ ; / ,            │ επόμενο / προηγούμενο f ή t                        │
+│ %                │ στην αγκύλη που ταιριάζει                          │
+│ { / }            │ προηγούμενη / επόμενη παράγραφος                   │
+│ Ctrl+d / Ctrl+u  │ μισή οθόνη κάτω / πάνω                             │
+│ zz               │ φέρε τη γραμμή στη μέση της οθόνης                 │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-4. Text objects (after a verb, or in visual)
-════════════════════════════════════════════
+4. Text objects (μετά από ρήμα ή σε visual)
+═══════════════════════════════════════════
 
-  i = inside     a = with the edges (around)
+  i = μέσα (inside)     a = μαζί με τα όρια (around)
 
 ┌──────────────┬────────────────┬───────────────────────────────────────┐
-│ Object       │ What it takes  │ Example                               │
+│ Αντικείμενο  │ Τι πιάνει      │ Παράδειγμα                            │
 ├──────────────┼────────────────┼───────────────────────────────────────┤
-│ iw / aw      │ a word         │ ciw  change the word                  │
-│ i" / a"      │ inside " "     │ ci"  change the string                │
-│ i( / a(      │ inside ( )     │ di(  delete the arguments             │
-│ i{ / a{      │ inside { }     │ yi{  copy the block                   │
-│ it / at      │ inside <tag>   │ cit  change the text                  │
-│ ip / ap      │ a paragraph    │ dap  delete the paragraph             │
+│ iw / aw      │ λέξη           │ ciw  άλλαξε τη λέξη                   │
+│ i" / a"      │ μέσα σε " "    │ ci"  άλλαξε το string                 │
+│ i( / a(      │ μέσα σε ( )    │ di(  σβήσε τα ορίσματα                │
+│ i{ / a{      │ μέσα σε { }    │ yi{  αντίγραψε το block               │
+│ it / at      │ μέσα σε <tag>  │ cit  άλλαξε το κείμενο                │
+│ ip / ap      │ παράγραφος     │ dap  σβήσε την παράγραφο              │
 └──────────────┴────────────────┴───────────────────────────────────────┘
 
-5. Quick changes
-════════════════
+5. Γρήγορες αλλαγές
+═══════════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Keys             │ What it does                                       │
+│ Πλήκτρα          │ Τι κάνει                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ x                │ delete a character                                 │
-│ r x              │ change the character to x                          │
-│ J                │ join the next line to this one                     │
-│ ~                │ upper ↔ lower case                                 │
-│ p / P            │ paste after / before                               │
+│ x                │ σβήσε ένα γράμμα                                   │
+│ r x              │ άλλαξε το γράμμα σε x                              │
+│ J                │ ένωσε την επόμενη γραμμή με αυτή                   │
+│ ~                │ κεφαλαίο ↔ μικρό                                   │
+│ p / P            │ επικόλληση μετά / πριν                             │
 │ u / Ctrl+r       │ undo / redo                                        │
-│ .                │ repeat the last change                             │
-│ Ctrl+a / Ctrl+x  │ number +1 / -1                                     │
+│ .                │ κάνε ξανά την τελευταία αλλαγή                     │
+│ Ctrl+a / Ctrl+x  │ αριθμός +1 / -1                                    │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-6. Search and replace
-═════════════════════
+6. Αναζήτηση και αντικατάσταση
+══════════════════════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Keys             │ What it does                                       │
+│ Πλήκτρα          │ Τι κάνει                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ /word  ?word     │ search down / up                                   │
-│ n / N            │ next / previous                                    │
-│ * / #            │ the word under the cursor, down / up               │
-│ :%s/old/new/g    │ replace in the whole file                          │
-│ :%s/old/new/gc   │ the same, asking for each one                      │
-│ :s/old/new/g     │ only on the line, or in the visual selection       │
-│ :noh             │ clear the search highlight                         │
+│ /λέξη  ?λέξη     │ αναζήτηση προς τα κάτω / πάνω                      │
+│ n / N            │ επόμενο / προηγούμενο                              │
+│ * / #            │ η λέξη κάτω από τον κέρσορα, κάτω / πάνω           │
+│ :%s/old/new/g    │ αντικατάσταση σε όλο το αρχείο                     │
+│ :%s/old/new/gc   │ το ίδιο, με ερώτηση για κάθε μία                   │
+│ :s/old/new/g     │ μόνο στη γραμμή, ή στην επιλογή του visual         │
+│ :noh             │ σβήσε το χρώμα της αναζήτησης                      │
 └──────────────────┴────────────────────────────────────────────────────┘
 
 7. Registers, macros, marks
 ═══════════════════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Keys             │ What it does                                       │
+│ Πλήκτρα          │ Τι κάνει                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ "ayy / "ap       │ copy the line into register a / paste from a       │
-│ :reg             │ see all the registers                              │
-│ "+y / "+p        │ the system clipboard, e.g. to the browser          │
-│ qa ... q         │ record a macro into a                              │
-│ @a / @@ / 10@a   │ run the macro / again / 10 times                   │
-│ ma / 'a          │ set mark a / go to its line                        │
-│ Ctrl+o / Ctrl+i  │ back / forward where you were                      │
+│ "ayy / "ap       │ αντίγραψε τη γραμμή στο register a / επικόλλησε    │
+│                  │ από το a                                           │
+│ :reg             │ δες όλα τα registers                               │
+│ "+y / "+p        │ clipboard του συστήματος, π.χ. προς τον Firefox    │
+│ qa ... q         │ γράψε macro στο a                                  │
+│ @a / @@ / 10@a   │ τρέξε το macro / ξανά / 10 φορές                   │
+│ ma / 'a          │ βάλε σημάδι a / πήγαινε στη γραμμή του             │
+│ Ctrl+o / Ctrl+i  │ πίσω / μπρος εκεί που ήσουν                        │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-8. Files, windows, tabs
-═══════════════════════
+8. Αρχεία, παράθυρα, tabs
+═════════════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Command              │ What it does                                   │
+│ Εντολή               │ Τι κάνει                                       │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ :w / :q / :wq / :q!  │ save / quit / both / quit without saving       │
-│ :e file              │ open a file                                    │
-│ :sp / :vs            │ split the screen across / down                 │
-│ Ctrl+w h/j/k/l       │ to the window in that direction                │
-│ Ctrl+w q / Ctrl+w o  │ close this one / keep only this one            │
-│ :bn / :bp            │ next / previous open file                      │
-│ :tabnew / gt / gT    │ a new tab / next / previous                    │
-│ :help word           │ the help, e.g. :help ciw                       │
+│ :w / :q / :wq / :q!  │ αποθήκευση / έξοδος / και τα δύο / έξοδος      │
+│                      │ χωρίς αποθήκευση                               │
+│ :e αρχείο            │ άνοιξε αρχείο                                  │
+│ :sp / :vs            │ χώρισε την οθόνη οριζόντια / κάθετα            │
+│ Ctrl+w h/j/k/l       │ στο παράθυρο προς τα εκεί                      │
+│ Ctrl+w q / Ctrl+w o  │ κλείσε αυτό / κράτα μόνο αυτό                  │
+│ :bn / :bp            │ επόμενο / προηγούμενο ανοιχτό αρχείο           │
+│ :tabnew / gt / gT    │ νέο tab / επόμενο / προηγούμενο                │
+│ :help λέξη           │ η βοήθεια, π.χ. :help ciw                      │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-9. More
-═══════
+9. Περισσότερα
+══════════════
 
-  :help <topic> | vimtutor | nvim +Tutor
-  Practical Vim, Drew Neil | vim-adventures.com (a game)
+  :help <θέμα> | nvim +Tutor
+  Practical Vim, Drew Neil | vim-adventures.com (παιχνίδι)

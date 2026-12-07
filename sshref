@@ -1,28 +1,28 @@
-SSH · commands
+SSH · εντολές
 
-  Everything: sshRules
-  Connecting to servers with keys, copying files, tunnels.
+  Όλα: sshRules
+  Σύνδεση σε servers με κλειδιά, αντιγραφή αρχείων, tunnels.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ssh-keygen -t ed25519 -C laptop  │ a new key in ~/.ssh/id_ed25519     │
-│ ssh-copy-id user@host            │ put the public key on the server   │
-│ ssh user@host                    │ connect                            │
-│ ssh -p 2222 -i ~/.ssh/k host     │ another port / another key         │
-│ ssh host 'df -h'                 │ run one command and leave          │
-│ scp f.txt host:/tmp/             │ copy to the server                 │
-│ scp host:/var/log/app.log .      │ copy from the server               │
-│ rsync -avz site/ host:/srv/site/ │ sync a folder, only the changes    │
+│ ssh-keygen -t ed25519 -C laptop  │ νέο κλειδί στο ~/.ssh/id_ed25519   │
+│ ssh-copy-id user@host            │ βάλε το δημόσιο κλειδί στον server │
+│ ssh user@host                    │ σύνδεση                            │
+│ ssh -p 2222 -i ~/.ssh/k host     │ άλλο port / άλλο κλειδί            │
+│ ssh host 'df -h'                 │ τρέξε μία εντολή και βγες          │
+│ scp f.txt host:/tmp/             │ αντιγραφή προς τον server          │
+│ scp host:/var/log/app.log .      │ αντιγραφή από τον server           │
+│ rsync -avz site/ host:/srv/site/ │ συγχρονισμός φακέλου, μόνο αλλαγές │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ssh -L 5432:localhost:5432 host  │ the server's database on my own    │
+│ ssh -L 5432:localhost:5432 host  │ η βάση του server στο δικό μου     │
 │                                  │ localhost:5432                     │
-│ ssh -J bastion user@private      │ through a bastion host             │
-│ ssh -v user@host                 │ debug: why I cannot get in         │
-│ ssh-keygen -R host               │ delete the old fingerprint         │
+│ ssh -J bastion user@private      │ μέσα από bastion host              │
+│ ssh -v user@host                 │ debug: γιατί δεν μπαίνω            │
+│ ssh-keygen -R host               │ σβήσε το παλιό fingerprint         │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  ~/.ssh/config:   Host web          and then just:  ssh web
+  ~/.ssh/config:   Host web          και μετά σκέτο:  ssh web
                      HostName 10.0.1.15
                      User deploy
-  Permissions:  ~/.ssh 700 | private key 600 | authorized_keys 600
+  Δικαιώματα:  ~/.ssh 700 | ιδιωτικό κλειδί 600 | authorized_keys 600

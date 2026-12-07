@@ -1,34 +1,34 @@
-HTTP · what to know
+HTTP · ό,τι πρέπει να ξέρεις
 
-  Everything: httpRules | Commands: httpref | See also: netconv, tlsconv
+  Όλα: httpRules | Εντολές: httpref | Δες και: netconv, tlsconv
   Request:  METHOD path + headers + body    Response:  status + headers + body
-  HTTPS = HTTP inside TLS.
+  HTTPS = HTTP μέσα σε TLS.
 
 ┌──────────┬────────────────────────────────────────────────────────────┐
-│ Method   │ What it does                                               │
+│ Method   │ Τι κάνει                                                   │
 ├──────────┼────────────────────────────────────────────────────────────┤
-│ GET      │ read, change nothing                                       │
-│ POST     │ create, or do an action                                    │
-│ PUT      │ replace the whole object                                   │
-│ PATCH    │ change part of it                                          │
-│ DELETE   │ delete                                                     │
+│ GET      │ διάβασε, χωρίς αλλαγές                                     │
+│ POST     │ φτιάξε, ή κάνε μια ενέργεια                                │
+│ PUT      │ αντικατέστησε όλο το αντικείμενο                           │
+│ PATCH    │ άλλαξε μέρος του                                           │
+│ DELETE   │ σβήσε                                                      │
 └──────────┴────────────────────────────────────────────────────────────┘
 
 ┌──────┬────────────────────────────────────────────────────────────────┐
-│ Code │ What it means, and where to look                               │
+│ Code │ Τι σημαίνει, και πού ψάχνεις                                   │
 ├──────┼────────────────────────────────────────────────────────────────┤
-│ 200  │ OK | 201 created | 204 OK without a body                       │
-│ 301  │ moved for good (302 for now): see the Location header          │
-│ 304  │ not modified, take it from the cache                           │
-│ 400  │ bad request: the body or the parameters                        │
-│ 401  │ I do not know who you are: token missing or expired            │
-│ 403  │ I know who you are, but it is not allowed                      │
-│ 404  │ not found: wrong path, or wrong host in the ingress            │
-│ 429  │ too many requests (rate limit)                                 │
-│ 500  │ the application crashed: the application's logs                │
-│ 502  │ the proxy got a bad answer from the backend: is it up?         │
-│ 503  │ no backend available: pods not ready, maintenance              │
-│ 504  │ the proxy waited for the backend and timed out                 │
+│ 200  │ OK | 201 φτιάχτηκε | 204 OK χωρίς body                         │
+│ 301  │ μόνιμα αλλού (302 προσωρινά): δες το header Location           │
+│ 304  │ δεν άλλαξε, πάρε το από την cache                              │
+│ 400  │ λάθος request: το body ή οι παράμετροι                         │
+│ 401  │ δεν ξέρω ποιος είσαι: λείπει ή έληξε το token                  │
+│ 403  │ ξέρω ποιος είσαι, αλλά δεν επιτρέπεται                         │
+│ 404  │ δεν υπάρχει: λάθος path, ή λάθος host στο ingress              │
+│ 429  │ πάρα πολλά requests (rate limit)                               │
+│ 500  │ η εφαρμογή έσκασε: logs της εφαρμογής                          │
+│ 502  │ ο proxy πήρε κακή απάντηση από το backend: είναι πάνω;         │
+│ 503  │ κανένα backend διαθέσιμο: pods not ready, συντήρηση            │
+│ 504  │ ο proxy περίμενε το backend και έληξε ο χρόνος                 │
 └──────┴────────────────────────────────────────────────────────────────┘
 
-  4xx = the asker's fault   5xx = the server's fault
+  4xx = φταίει αυτός που ρωτάει   5xx = φταίει ο server

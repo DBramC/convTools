@@ -1,97 +1,97 @@
-LINUX · everything
-Commands: linuxref | See also: netRules, bashRules
+LINUX · όλα
+Εντολές: linuxref | Δες και: netRules, bashRules
 
-1. Folders you must know
-════════════════════════
+1. Φάκελοι που πρέπει να ξέρεις
+═══════════════════════════════
 
 ┌──────────────┬────────────────────────────────────────────────────────┐
-│ Folder       │ What it has                                            │
+│ Φάκελος      │ Τι έχει                                                │
 ├──────────────┼────────────────────────────────────────────────────────┤
-│ /etc         │ settings of the whole system                           │
-│ /var/log     │ logs, the ones not in journalctl                       │
-│ /var/lib     │ data of services: docker, postgres, jenkins            │
-│ /home/alice  │ my own, ~                                              │
-│ /tmp         │ temporary, deleted on reboot                           │
-│ /usr/bin     │ the system's programs                                  │
-│ /usr/local   │ programs I installed by hand                           │
-│ /opt         │ big programs in their own folder                       │
-│ /proc, /sys  │ the kernel as files: /proc/cpuinfo, /proc/meminfo      │
-│ /dev         │ devices: disks, /dev/null                              │
+│ /etc         │ ρυθμίσεις όλου του συστήματος                          │
+│ /var/log     │ logs, όσα δεν είναι στο journalctl                     │
+│ /var/lib     │ δεδομένα υπηρεσιών: docker, postgres, jenkins          │
+│ /home/user   │ τα δικά μου, ~                                         │
+│ /tmp         │ προσωρινά, σβήνονται στο reboot                        │
+│ /usr/bin     │ προγράμματα του συστήματος                             │
+│ /usr/local   │ προγράμματα που έβαλα με το χέρι                       │
+│ /opt         │ μεγάλα προγράμματα σε δικό τους φάκελο                 │
+│ /proc, /sys  │ το kernel ως αρχεία: /proc/cpuinfo, /proc/meminfo      │
+│ /dev         │ συσκευές: δίσκοι, /dev/null                            │
 └──────────────┴────────────────────────────────────────────────────────┘
 
-2. Permissions
-══════════════
+2. Δικαιώματα
+═════════════
 
   -rwxr-x---  1 alice  devops  4096  app.sh
-   │  │  └── others:  ---  nothing
-   │  └───── group:   r-x  reads, executes
-   └──────── owner:   rwx  everything
+   │  │  └── άλλοι:   ---  τίποτα
+   │  └───── group:   r-x  διαβάζει, εκτελεί
+   └──────── owner:   rwx  όλα
 
 ┌───────┬──────────────────────────┬────────────────────────────────────┐
-│ Bit   │ File                     │ Folder                             │
+│ Bit   │ Αρχείο                   │ Φάκελος                            │
 ├───────┼──────────────────────────┼────────────────────────────────────┤
-│ r = 4 │ read                     │ see the names (ls)                 │
-│ w = 2 │ change                   │ create and delete files inside     │
-│ x = 1 │ execute                  │ enter it (cd)                      │
+│ r = 4 │ διαβάζω                  │ βλέπω τα ονόματα (ls)              │
+│ w = 2 │ αλλάζω                   │ φτιάχνω και σβήνω αρχεία μέσα      │
+│ x = 1 │ εκτελώ                   │ μπαίνω (cd)                        │
 └───────┴──────────────────────────┴────────────────────────────────────┘
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ chmod 640 f                      │ owner rw, group r, others nothing  │
-│ chmod u+x,g-w f                  │ add / remove one                   │
-│ chmod -R g+rX dir                │ recursive; X = x only on folders   │
-│ sudo chown -R app:app /srv/app   │ owner and group                    │
-│ umask                            │ what is taken from new files       │
-│ chmod u+s / g+s / +t             │ setuid / new files get the         │
-│                                  │ folder's group / sticky (/tmp)     │
+│ chmod 640 f                      │ owner rw, group r, άλλοι τίποτα    │
+│ chmod u+x,g-w f                  │ πρόσθεσε / αφαίρεσε ένα            │
+│ chmod -R g+rX dir                │ αναδρομικά· X = x μόνο σε φακέλους │
+│ sudo chown -R app:app /srv/app   │ ιδιοκτήτης και group               │
+│ umask                            │ τι αφαιρείται από τα νέα αρχεία    │
+│ chmod u+s / g+s / +t             │ setuid / νέα αρχεία παίρνουν το    │
+│                                  │ group του φακέλου / sticky (/tmp)  │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-3. Users and sudo
-═════════════════
+3. Χρήστες και sudo
+═══════════════════
 
-  sudo useradd -m -s /bin/bash app      a new user with a home
-  sudo usermod -aG docker $USER         into a group (works after a login)
-  sudo passwd app                       password
-  sudo -u app whoami                    a command as another user
-  sudo visudo                           sudo settings, with a check
-  /etc/passwd  /etc/group  /etc/shadow  the users, the groups, the passwords
+  sudo useradd -m -s /bin/bash app      νέος χρήστης με home
+  sudo usermod -aG docker $USER         σε group (ισχύει μετά από login)
+  sudo passwd app                       κωδικός
+  sudo -u app whoami                    εντολή ως άλλος χρήστης
+  sudo visudo                           ρυθμίσεις sudo, με έλεγχο
+  /etc/passwd  /etc/group  /etc/shadow  οι χρήστες, τα groups, οι κωδικοί
 
 4. Processes
 ════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ps aux --sort=-%mem | head       │ who eats memory                    │
-│ ps -ef --forest                  │ who started whom                   │
-│ pgrep -a java  /  pkill java     │ find / stop by name                │
-│ kill -15 PID                     │ SIGTERM: close properly (default)  │
-│ kill -9 PID                      │ SIGKILL: now, no cleanup           │
-│ nohup cmd &                      │ goes on when the terminal closes   │
-│ nice -n 10 cmd                   │ lower priority                     │
-│ lsof -p PID                      │ the files and sockets it has open  │
-│ tr '\0' '\n' < /proc/PID/environ │ its environment variables          │
+│ ps aux --sort=-%mem | head       │ ποιοι τρώνε μνήμη                  │
+│ ps -ef --forest                  │ ποιος ξεκίνησε ποιον               │
+│ pgrep -a java  /  pkill java     │ βρες / σταμάτα με όνομα            │
+│ kill -15 PID                     │ SIGTERM: κλείσε σωστά (default)    │
+│ kill -9 PID                      │ SIGKILL: τώρα, χωρίς καθάρισμα     │
+│ nohup cmd &                      │ συνεχίζει όταν κλείσει το terminal │
+│ nice -n 10 cmd                   │ χαμηλότερη προτεραιότητα           │
+│ lsof -p PID                      │ τι αρχεία και sockets έχει ανοιχτά │
+│ tr '\0' '\n' < /proc/PID/environ │ οι μεταβλητές περιβάλλοντός του    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  docker stop / kubectl delete send SIGTERM first, and SIGKILL a little
-  later. The application must close properly on SIGTERM.
+  Στο docker stop / kubectl delete πάει πρώτα SIGTERM, και μετά από
+  λίγο SIGKILL. Η εφαρμογή πρέπει να κλείνει σωστά στο SIGTERM.
 
 5. systemd
 ══════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ systemctl status x               │ state + the latest logs            │
-│ sudo systemctl start / stop x    │ now                                │
-│ sudo systemctl enable --now x    │ and on every boot                  │
-│ sudo systemctl disable x         │ not at boot                        │
-│ systemctl list-units --failed    │ what failed                        │
-│ systemctl cat x                  │ the service's file                 │
-│ sudo systemctl edit x            │ my own changes, apart              │
-│ sudo systemctl daemon-reload     │ after a change to a .service       │
-│ systemctl list-timers            │ timers, the new cron (cronRules)   │
+│ systemctl status x               │ κατάσταση + τελευταία logs         │
+│ sudo systemctl start / stop x    │ τώρα                               │
+│ sudo systemctl enable --now x    │ και σε κάθε boot                   │
+│ sudo systemctl disable x         │ όχι στο boot                       │
+│ systemctl list-units --failed    │ ό,τι απέτυχε                       │
+│ systemctl cat x                  │ το αρχείο της υπηρεσίας            │
+│ sudo systemctl edit x            │ δικές μου αλλαγές, χωριστά         │
+│ sudo systemctl daemon-reload     │ μετά από αλλαγή σε .service        │
+│ systemctl list-timers            │ τα timers, ο νέος cron (cronRules) │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   /etc/systemd/system/app.service:
@@ -110,55 +110,55 @@ Commands: linuxref | See also: netRules, bashRules
 6. Logs
 ═══════
 
-  journalctl -u app -f                 live
+  journalctl -u app -f                 ζωντανά
   journalctl -u app --since "1 hour ago"
-  journalctl -b -p warning             warnings and up, since the boot
-  journalctl -k                        the kernel's messages (dmesg)
-  journalctl --disk-usage              how much space they take
-  tail -f /var/log/nginx/error.log     old style logs in files
+  journalctl -b -p warning             warnings και πάνω, από το boot
+  journalctl -k                        μηνύματα του kernel (dmesg)
+  journalctl --disk-usage              πόσο χώρο πιάνουν
+  tail -f /var/log/nginx/error.log     παλιά logs σε αρχεία
 
-7. Disks
-════════
+7. Δίσκοι
+═════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ df -h                            │ free space per disk                │
-│ df -i                            │ inodes: full of many small files   │
-│ du -sh * | sort -h               │ what takes space here              │
-│ du -xh / | sort -h | tail -20    │ the 20 biggest on the whole disk   │
-│ lsblk  /  sudo blkid             │ disks and partitions / UUID        │
-│ mount  /  /etc/fstab             │ what is mounted / what at boot     │
-│ sudo lsof +L1                    │ deleted files a process still      │
-│                                  │ holds: the space was not freed     │
+│ df -h                            │ ελεύθερος χώρος ανά δίσκο          │
+│ df -i                            │ inodes: γεμάτο με πολλά μικρά      │
+│ du -sh * | sort -h               │ τι πιάνει χώρο εδώ                 │
+│ du -xh / | sort -h | tail -20    │ τα 20 μεγαλύτερα σε όλο το δίσκο   │
+│ lsblk  /  sudo blkid             │ δίσκοι και partitions / UUID       │
+│ mount  /  /etc/fstab             │ τι είναι mounted / τι στο boot     │
+│ sudo lsof +L1                    │ σβησμένα αρχεία που κρατάει ακόμα  │
+│                                  │ ένα process: ο χώρος δεν άδειασε   │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  Disk full?  docker system df,  journalctl --vacuum-size=500M,
-  logs in /var/log, old kernels: sudo apt autoremove
+  Γέμισε ο δίσκος;  docker system df,  journalctl --vacuum-size=500M,
+  logs στο /var/log, παλιά kernels: sudo apt autoremove
 
-8. Packages (Debian / Ubuntu)
-═════════════════════════════
+8. Πακέτα (Debian / Ubuntu)
+═══════════════════════════
 
-  sudo apt update                      a new package list
-  sudo apt upgrade                     update what I have
-  apt search x / apt show x            search / information
-  sudo apt install x / remove x        install / remove
-  dpkg -L x                            the files of a package
-  dpkg -S /usr/bin/x                   which package it belongs to
+  sudo apt update                      νέα λίστα πακέτων
+  sudo apt upgrade                     ενημέρωσε ό,τι έχω
+  apt search x / apt show x            ψάξε / πληροφορίες
+  sudo apt install x / remove x        εγκατάσταση / αφαίρεση
+  dpkg -L x                            τα αρχεία ενός πακέτου
+  dpkg -S /usr/bin/x                   σε ποιο πακέτο ανήκει
   Arch: pacman -Syu, pacman -S x, pacman -Qo /usr/bin/x
 
-9. Environment
-══════════════
+9. Περιβάλλον
+═════════════
 
-  env  /  printenv PATH                all / one variable
-  export X=1                           for this shell and its children
-  ~/.zshrc, ~/.bashrc                  for every new terminal
-  /etc/environment                     for all users
-  which x  /  type x                   which x runs
+  env  /  printenv PATH                όλες / μία μεταβλητή
+  export X=1                           για αυτό το shell και τα παιδιά του
+  ~/.zshrc, ~/.bashrc                  για κάθε νέο terminal
+  /etc/environment                     για όλους τους χρήστες
+  which x  /  type x                   ποιο x τρέχει
 
-10. More
-════════
+10. Περισσότερα
+═══════════════
 
-  man <command> | tldr <command> (apt install tldr)
-  Arch Wiki: wiki.archlinux.org, useful for every distribution
-  Book: The Linux Command Line, W. Shotts (free: linuxcommand.org)
+  man <εντολή> | tldr <εντολή> (apt install tldr)
+  Arch Wiki: wiki.archlinux.org, χρήσιμο για κάθε διανομή
+  Βιβλίο: The Linux Command Line, W. Shotts (δωρεάν: linuxcommand.org)

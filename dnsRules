@@ -1,109 +1,108 @@
-DNS · everything
-Commands: dnsref | Knowledge: dnsconv | See also: netRules
+DNS · όλα
+Εντολές: dnsref | Γνώση: dnsconv | Δες και: netRules
 
-1. How a name is resolved
-═════════════════════════
+1. Πώς λύνεται ένα όνομα
+════════════════════════
 
-  program ──▶ /etc/hosts ──▶ resolver (router, 1.1.1.1, ISP)
-                                 │  not in its cache?
-                                 ├──▶ root:   who has .com?
-                                 ├──▶ .com:   who has example.com?
+  πρόγραμμα ──▶ /etc/hosts ──▶ resolver (router, 1.1.1.1, ISP)
+                                 │  δεν το έχει στην cache;
+                                 ├──▶ root:   ποιος έχει το .com;
+                                 ├──▶ .com:   ποιος έχει το example.com;
                                  └──▶ authoritative:
                                         shop.example.com = 203.0.113.10
 
 ┌───────────────┬───────────────────────────────────────────────────────┐
-│ Term          │ What it is                                            │
+│ Λέξη          │ Τι είναι                                              │
 ├───────────────┼───────────────────────────────────────────────────────┤
-│ resolver      │ asks on my behalf and keeps a cache                   │
-│ authoritative │ the server that defines the records of a domain       │
-│ zone          │ all the records of a domain, at one DNS provider      │
-│ registrar     │ where I bought the domain; I set the NS there         │
-│ TTL           │ how long an answer stays in the caches                │
-│ apex          │ the bare domain, example.com, without www             │
+│ resolver      │ ρωτάει για λογαριασμό μου και κρατάει cache           │
+│ authoritative │ ο server που ορίζει τα records ενός domain            │
+│ zone          │ όλα τα records ενός domain, σε έναν πάροχο DNS        │
+│ registrar     │ από όπου αγόρασα το domain· εκεί ορίζω τους NS        │
+│ TTL           │ πόση ώρα μένει μια απάντηση στις caches               │
+│ apex          │ το σκέτο domain, example.com, χωρίς www               │
 └───────────────┴───────────────────────────────────────────────────────┘
 
-2. Records in detail
+2. Records αναλυτικά
 ════════════════════
 
 ┌────────┬──────────────────────────────────────────────────────────────┐
-│ Record │ What, and what to watch                                      │
+│ Record │ Τι, και τι να προσέξεις                                      │
 ├────────┼──────────────────────────────────────────────────────────────┤
-│ A      │ name → IPv4. Several A = simple load spreading               │
-│ AAAA   │ name → IPv6                                                  │
-│ CNAME  │ name → another name. Not at the apex, nor with other         │
-│        │ records on the same name. For a cloud load balancer:         │
-│        │ ALIAS / ANAME                                                │
-│ MX     │ email, with priority: 10 mail1, 20 mail2                     │
-│ TXT    │ verification (Google, Let's Encrypt DNS-01), SPF, DKIM       │
-│        │ DMARC                                                        │
-│ NS     │ the authoritative servers of the domain                      │
-│ SOA    │ zone details: serial, how long an NXDOMAIN is kept           │
-│ PTR    │ IP → name. Set by the owner of the IP (ISP, cloud)           │
-│ SRV    │ service → host:port, e.g. _sip._tcp                          │
-│ CAA    │ which authorities may issue a certificate for the domain     │
+│ A      │ όνομα → IPv4. Πολλά A = απλό μοίρασμα κίνησης                │
+│ AAAA   │ όνομα → IPv6                                                 │
+│ CNAME  │ όνομα → άλλο όνομα. Όχι στο apex, ούτε μαζί με άλλα records  │
+│        │ στο ίδιο όνομα. Για load balancer του cloud: ALIAS / ANAME   │
+│ MX     │ email, με προτεραιότητα: 10 mail1, 20 mail2                  │
+│ TXT    │ επαλήθευση (Google, Let's Encrypt DNS-01), SPF, DKIM, DMARC  │
+│ NS     │ οι authoritative servers του domain                          │
+│ SOA    │ στοιχεία της zone: serial, πόσο κρατιέται ένα NXDOMAIN       │
+│ PTR    │ IP → όνομα. Το ορίζει ο κάτοχος της IP (ISP, cloud)          │
+│ SRV    │ υπηρεσία → host:port, π.χ. _sip._tcp                         │
+│ CAA    │ ποιες αρχές επιτρέπεται να βγάλουν certificate για το domain │
 └────────┴──────────────────────────────────────────────────────────────┘
 
-3. Changes and TTL
+3. Αλλαγές και TTL
 ══════════════════
 
-  There is no "propagation": the caches simply keep the old value
-  until the TTL runs out.
-    1. Days before: TTL at 300.
-    2. Change the IP.
-    3. A little later: TTL high again (3600 or 86400).
-  Check without a cache:  dig @<authoritative NS> shop.example.com
+  "Propagation" δεν υπάρχει: απλά οι caches κρατάνε την παλιά τιμή
+  μέχρι να λήξει το TTL.
+    1. Μέρες πριν: TTL στα 300.
+    2. Αλλαγή της IP.
+    3. Μετά από λίγο: TTL πάλι ψηλά (3600 ή 86400).
+  Έλεγχος χωρίς cache:  dig @<authoritative NS> shop.example.com
 
-4. On Linux
-═══════════
+4. Στο Linux
+════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ File / command       │ What it does                                   │
+│ Αρχείο / εντολή      │ Τι κάνει                                       │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ /etc/hosts           │ names resolved locally, before DNS             │
-│ /etc/resolv.conf     │ nameserver = whom I ask, search = what I add   │
-│                      │ to bare names                                  │
-│ /etc/nsswitch.conf   │ hosts: in which order (files, dns, mdns…)      │
-│ getent hosts x       │ as every program resolves it                   │
-│ dig / host           │ ask DNS directly, without /etc/hosts           │
-│ resolvectl           │ with systemd-resolved: status, flush-caches    │
+│ /etc/hosts           │ ονόματα που λύνονται τοπικά, πριν το DNS       │
+│ /etc/resolv.conf     │ nameserver = ποιον ρωτάω, search = τι προσθέτω │
+│                      │ σε σκέτα ονόματα                               │
+│ /etc/nsswitch.conf   │ hosts: με ποια σειρά (files, dns, mdns…)       │
+│ getent hosts x       │ όπως το λύνει κάθε πρόγραμμα                   │
+│ dig / host           │ ρωτάνε τον DNS κατευθείαν, χωρίς /etc/hosts    │
+│ resolvectl           │ με systemd-resolved: status, flush-caches      │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-5. Docker and Kubernetes
+5. Docker και Kubernetes
 ════════════════════════
 
-  Docker:  on a network of your own (not the default bridge), the DNS
-  at 127.0.0.11 resolves the names of the containers and of the
-  compose services.
+  Docker:  σε δικό σου network (όχι το default bridge), ο DNS
+  127.0.0.11 λύνει τα ονόματα των containers και των services του
+  compose.
 
-  Kubernetes:  CoreDNS resolves:
-    web                                  inside the same namespace
-    web.shop                             from another namespace
-    web.shop.svc.cluster.local           the full name (FQDN)
-    10-1-2-3.shop.pod.cluster.local      a pod with IP 10.1.2.3
-  A pod's resolv.conf has search domains and ndots:5: names with fewer
-  than 5 dots are tried with the search domains first. Write external
-  names you ask for often with a dot at the end: api.example.com.
+  Kubernetes:  το CoreDNS λύνει:
+    web                                  μέσα στο ίδιο namespace
+    web.shop                             από άλλο namespace
+    web.shop.svc.cluster.local           πλήρες όνομα (FQDN)
+    10-1-2-3.shop.pod.cluster.local      ένα pod με IP 10.1.2.3
+  Το resolv.conf του pod έχει search domains και ndots:5: ονόματα με
+  λιγότερες από 5 τελείες δοκιμάζονται πρώτα με τα search domains.
+  Για εξωτερικά ονόματα που ρωτάς πολύ, γράψε τα με τελεία στο τέλος:
+  api.example.com.
 
-6. Errors
-═════════
+6. Λάθη
+═══════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ I see                │ Usually                                        │
+│ Βλέπω                │ Συνήθως                                        │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ NXDOMAIN             │ wrong name, or the record is not made yet      │
-│ SERVFAIL             │ the server failed: DNSSEC, NS that do not      │
-│                      │ answer                                         │
-│ timeout              │ the DNS server is unreachable: firewall, 53    │
-│ old IP               │ cache: wait for the TTL, or ask the NS         │
-│ works with dig,      │ /etc/hosts or the search domain changes the    │
-│ not in the program   │ answer: getent hosts                           │
-│ yes on the host,     │ the pod uses CoreDNS: try from a pod           │
-│ not in the pod       │                                                │
+│ NXDOMAIN             │ λάθος όνομα, ή το record δεν φτιάχτηκε ακόμα   │
+│ SERVFAIL             │ ο server δεν μπόρεσε: DNSSEC, NS που δεν       │
+│                      │ απαντάνε                                       │
+│ timeout              │ δεν φτάνω τον DNS server: firewall στο port 53 │
+│ παλιά IP             │ cache: περίμενε το TTL, ή ρώτα τον NS          │
+│ δουλεύει με dig,     │ το /etc/hosts ή το search domain αλλάζει την   │
+│ όχι στο πρόγραμμα    │ απάντηση: getent hosts                         │
+│ ναι στον host, όχι   │ το pod χρησιμοποιεί CoreDNS: δοκίμασε από pod  │
+│ στο pod              │                                                │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-7. More
-═══════
+7. Περισσότερα
+══════════════
 
   man dig | man resolv.conf
   Kubernetes: kubernetes.io/docs/concepts/services-networking/dns-pod-service
-  Free reading: "How DNS works" (howdns.works), jvns.ca on DNS
+  Ελεύθερο βιβλίο: "How DNS works" (howdns.works), jvns.ca για DNS

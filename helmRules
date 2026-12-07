@@ -1,121 +1,120 @@
-HELM · everything
-Commands: helmref | See also: kubectlRules
+HELM · όλα
+Εντολές: helmref | Δες και: kubectlRules
 
-1. How it works
-═══════════════
+1. Η λογική
+═══════════
 
-  For Helm 4: where a flag was renamed, the old name is in parentheses.
+  Για Helm 4: όπου ένα flag άλλαξε όνομα, το παλιό είναι σε παρένθεση.
 
   chart (templates + values.yaml)
-        + my own values ──▶ YAML ──▶ cluster = release
+        + τα δικά μου values ──▶ YAML ──▶ cluster = release
 
 ┌─────────────┬─────────────────────────────────────────────────────────┐
-│ Term        │ What it is                                              │
+│ Λέξη        │ Τι είναι                                                │
 ├─────────────┼─────────────────────────────────────────────────────────┤
-│ chart       │ a folder or .tgz with Kubernetes templates and defaults │
-│ values      │ the settings that fill the blanks of the templates      │
-│ release     │ one install of the chart, with a name, in a namespace   │
-│ revision    │ every upgrade or rollback = a new revision              │
-│ repo        │ a chart store at a URL, or an OCI registry (oci://…)    │
-│ hook        │ a Job run before / after the install, e.g. a migration  │
+│ chart       │ φάκελος ή .tgz με templates Kubernetes και defaults     │
+│ values      │ οι ρυθμίσεις που μπαίνουν στα κενά των templates        │
+│ release     │ ένα install του chart, με όνομα, σε ένα namespace       │
+│ revision    │ κάθε upgrade ή rollback = νέα έκδοση του release        │
+│ repo        │ αποθήκη charts σε URL, ή OCI registry (oci://…)         │
+│ hook        │ Job που τρέχει πριν / μετά το install, π.χ. migration   │
 └─────────────┴─────────────────────────────────────────────────────────┘
 
-  helm works on the cluster and namespace of kubectl (~/.kube/config).
+  Το helm δουλεύει στο cluster και namespace του kubectl (~/.kube/config).
 
-2. Values: which one wins
-═════════════════════════
+2. Values: ποιο κερδίζει
+════════════════════════
 
-  the chart's values.yaml  <  -f a.yaml  <  -f b.yaml  <  --set
-  (the last one wins)
+  values.yaml του chart  <  -f a.yaml  <  -f b.yaml  <  --set
+  (το τελευταίο κερδίζει)
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Way                              │ Example                            │
+│ Τρόπος                           │ Παράδειγμα                         │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ a file                           │ -f values-prod.yaml                │
-│ one field                        │ --set image.tag=1.2                │
-│ a list                           │ --set 'ports[0]=80'                │
-│ always a string                  │ --set-string tag=0123              │
-│ from a file                      │ --set-file cfg=./app.conf          │
-│ keep the old ones on upgrade     │ --reset-then-reuse-values          │
+│ αρχείο                           │ -f values-prod.yaml                │
+│ ένα πεδίο                        │ --set image.tag=1.2                │
+│ λίστα                            │ --set 'ports[0]=80'                │
+│ πάντα string                     │ --set-string tag=0123              │
+│ από αρχείο                       │ --set-file cfg=./app.conf          │
+│ κράτα τα προηγούμενα στο upgrade │ --reset-then-reuse-values          │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  I keep the values in a file in git, not in a --set that is forgotten.
+  Τα values κρατάω σε αρχείο στο git, όχι σε --set που ξεχνιέται.
 
 3. Install, upgrade, rollback
 ═════════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Option                           │ What it does                       │
+│ Επιλογή                          │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ upgrade --install                │ install if missing, else upgrade   │
-│ -n dev --create-namespace        │ to a namespace, made if missing    │
-│ --version 18.2.0                 │ a given version of the chart       │
-│ --wait --timeout 5m              │ wait until the pods are Ready      │
-│ --rollback-on-failure            │ if it fails, roll back by itself   │
-│                                  │ (in v3 it was --atomic)            │
-│ --dry-run=server                 │ a test, changing nothing           │
-│ helm rollback web                │ to the previous revision           │
-│ helm uninstall web \             │ delete, keep the history           │
-│   --keep-history                 │                                    │
+│ upgrade --install                │ install αν λείπει, αλλιώς upgrade  │
+│ -n dev --create-namespace        │ σε namespace, φτιάξ' το αν λείπει  │
+│ --version 18.2.0                 │ συγκεκριμένη έκδοση του chart      │
+│ --wait --timeout 5m              │ περίμενε να είναι Ready τα pods    │
+│ --rollback-on-failure            │ αν αποτύχει, γύρνα πίσω μόνο του   │
+│                                  │ (στη v3 λεγόταν --atomic)          │
+│ --dry-run=server                 │ δοκιμή χωρίς αλλαγές               │
+│ helm rollback web                │ στην προηγούμενη έκδοση            │
+│ helm uninstall web --keep-history│ σβήσε, κράτα την ιστορία           │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-4. Seeing what happened
-═══════════════════════
+4. Βλέπω τι έγινε
+═════════════════
 
-  helm list -A -a                  everything, the failed ones too
-  helm status web                  state + the chart's NOTES
-  helm get values web --all        all the values, defaults too
-  helm get manifest web            the YAML that went to the cluster
-  helm history web                 revisions, with why they failed
-  helm show chart bitnami/nginx    the chart's version, description
-  helm pull bitnami/nginx --untar  download the chart to read it
+  helm list -A -a                  όλα, και όσα απέτυχαν
+  helm status web                  κατάσταση + τα NOTES του chart
+  helm get values web --all        όλα τα values, και τα defaults
+  helm get manifest web            το YAML που μπήκε στον cluster
+  helm history web                 revisions, με το γιατί απέτυχαν
+  helm show chart bitnami/nginx    έκδοση, περιγραφή του chart
+  helm pull bitnami/nginx --untar  κατέβασε το chart να το διαβάσεις
 
-5. My own chart
-═══════════════
+5. Δικό μου chart
+═════════════════
 
   helm create mychart
     mychart/
-      Chart.yaml          name, version (the chart's), appVersion (the app's)
-      values.yaml         the defaults
-      templates/          the YAML with blanks {{ }}
-        _helpers.tpl      shared pieces: names, labels
-        NOTES.txt         printed after the install
-      charts/             the dependencies
+      Chart.yaml          όνομα, version (του chart), appVersion (της app)
+      values.yaml         τα defaults
+      templates/          τα YAML με κενά {{ }}
+        _helpers.tpl      κοινά κομμάτια: ονόματα, labels
+        NOTES.txt         τυπώνεται μετά το install
+      charts/             τα dependencies
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Template                         │ What it puts                       │
+│ Template                         │ Τι βάζει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ {{ .Values.image.tag }}          │ a value                            │
-│ {{ .Release.Name }}              │ the name of the release            │
-│ {{ .Chart.AppVersion }}          │ from Chart.yaml                    │
-│ {{ .Values.x | default "a" }}    │ x, or "a" if it is missing         │
-│ {{ .Values.x | quote }}          │ inside " "                         │
-│ {{- if .Values.tls.enabled }}    │ a piece only if true, up to the    │
-│   …  {{- end }}                  │ end | - trims the spaces next to it│
-│ {{- range .Values.ports }}       │ once for every item                │
-│ {{- toYaml .Values.res |         │ a whole YAML block, indented 12    │
+│ {{ .Values.image.tag }}          │ ένα value                          │
+│ {{ .Release.Name }}              │ το όνομα του release               │
+│ {{ .Chart.AppVersion }}          │ από το Chart.yaml                  │
+│ {{ .Values.x | default "a" }}    │ το x, ή "a" αν λείπει              │
+│ {{ .Values.x | quote }}          │ μέσα σε " "                        │
+│ {{- if .Values.ingress.enabled }}│ κομμάτι μόνο αν ισχύει, ως το      │
+│   …  {{- end }}                  │ end | το - σβήνει τα κενά δίπλα    │
+│ {{- range .Values.ports }}       │ μία φορά για κάθε στοιχείο         │
+│ {{- toYaml .Values.res |         │ ολόκληρο block YAML με εσοχή 12    │
 │       nindent 12 }}              │                                    │
-│ {{ include "mychart.labels" . }} │ a piece from _helpers.tpl          │
+│ {{ include "mychart.labels" . }} │ κομμάτι από το _helpers.tpl        │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  helm lint ./mychart                    mistakes
-  helm template web ./mychart -f v.yaml  the YAML it makes
-  helm template … -s templates/svc.yaml  only one template
+  helm lint ./mychart                    λάθη
+  helm template web ./mychart -f v.yaml  το YAML που βγαίνει
+  helm template … -s templates/svc.yaml  μόνο ένα template
   helm package ./mychart                 → mychart-0.1.0.tgz
-  helm dependency update ./mychart       download the dependencies
+  helm dependency update ./mychart       κατέβασε τα dependencies
 
-6. Repos and OCI
+6. Repos και OCI
 ════════════════
 
   helm repo add / list / update / remove
-  helm search repo postgres --versions      every version
-  helm search hub postgres                  on Artifact Hub
+  helm search repo postgres --versions      όλες οι εκδόσεις
+  helm search hub postgres                  στο Artifact Hub
   helm install db oci://registry-1.docker.io/bitnamicharts/postgresql
   helm registry login ghcr.io
-  helm push mychart-0.1.0.tgz oci://ghcr.io/alice
+  helm push mychart-0.1.0.tgz oci://ghcr.io/user
 
-7. More
-═══════
+7. Περισσότερα
+══════════════
 
   helm.sh/docs | Templates: helm.sh/docs/chart_template_guide
   Charts: artifacthub.io

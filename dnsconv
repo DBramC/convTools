@@ -1,26 +1,26 @@
-DNS · what to know
+DNS · ό,τι πρέπει να ξέρεις
 
-  Everything: dnsRules | Commands: dnsref | See also: netconv
-  DNS turns names into IPs. "It's always DNS": when something cannot
-  find something else, start here.
+  Όλα: dnsRules | Εντολές: dnsref | Δες και: netconv
+  Το DNS μεταφράζει ονόματα σε IP. "It's always DNS": όταν κάτι δεν
+  βρίσκει κάτι άλλο, ξεκίνα από εδώ.
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Record           │ What it does                                       │
+│ Record           │ Τι κάνει                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ A                │ name → IPv4  shop.example.com → 203.0.113.10       │
-│ AAAA             │ name → IPv6                                        │
-│ CNAME            │ name → another name  www → shop.example.com        │
-│ MX               │ who receives the email of the domain               │
-│ TXT              │ free text: domain verification, SPF for email      │
-│ NS               │ which servers are in charge of the domain          │
-│ PTR              │ IP → name (reverse)                                │
+│ A                │ όνομα → IPv4 shop.example.com → 203.0.113.10       │
+│ AAAA             │ όνομα → IPv6                                       │
+│ CNAME            │ όνομα → άλλο όνομα www → shop.example.com          │
+│ MX               │ ποιος δέχεται τα email του domain                  │
+│ TXT              │ ελεύθερο κείμενο: επαλήθευση domain, SPF για email │
+│ NS               │ ποιοι servers είναι υπεύθυνοι για το domain        │
+│ PTR              │ IP → όνομα (reverse)                               │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  TTL      how many seconds others keep the answer in their cache.
-           Lower it before a change (e.g. 300), or the change takes
-           long to show.
-  Order    /etc/hosts first, then the DNS server of /etc/resolv.conf
+  TTL      πόσα δευτερόλεπτα κρατάνε οι άλλοι την απάντηση στην cache.
+           Πριν από αλλαγή, κατέβασέ το (π.χ. 300), αλλιώς η αλλαγή
+           αργεί να φανεί.
+  Σειρά    /etc/hosts πρώτα, μετά ο DNS server του /etc/resolv.conf
   Kubernetes   <service>.<namespace>.svc.cluster.local
-  Docker       the container's name, on a network of your own
+  Docker       το όνομα του container, σε δικό σου network
 
-  NXDOMAIN = the name does not exist    SERVFAIL = the server failed
+  NXDOMAIN = το όνομα δεν υπάρχει    SERVFAIL = ο server δεν μπόρεσε

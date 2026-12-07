@@ -1,26 +1,26 @@
-ANSIBLE · commands
+ANSIBLE · εντολές
 
-  Everything: ansibleRules | See also: yamlconv, sshref
-  Configures many servers over SSH, with no agent. I write what I want
-  in YAML (a playbook), and it runs again without breaking anything.
+  Όλα: ansibleRules | Δες και: yamlconv, sshref
+  Ρυθμίζει πολλούς servers μέσω SSH, χωρίς agent. Γράφω τι θέλω σε
+  YAML (playbook), και ξανατρέχει χωρίς να χαλάει.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ansible all -i inv.ini -m ping   │ can I reach them all?              │
-│ ansible web -a 'uptime'          │ one command on a group             │
-│ ansible web -b -m apt \          │ ad-hoc module, with sudo (-b)      │
+│ ansible all -i inv.ini -m ping   │ φτάνω σε όλους;                    │
+│ ansible web -a 'uptime'          │ μία εντολή σε ένα group            │
+│ ansible web -b -m apt \          │ ad-hoc module, με sudo (-b)        │
 │   -a 'name=nginx state=present'  │                                    │
-│ ansible-playbook site.yml        │ run the playbook                   │
-│ ansible-playbook site.yml \      │ dry run: what would change + diff  │
+│ ansible-playbook site.yml        │ τρέξε το playbook                  │
+│ ansible-playbook site.yml \      │ dry run: τι θα άλλαζε, με diff     │
 │   --check --diff                 │                                    │
-│ … --limit web1                   │ only on this one                   │
-│ … --tags nginx                   │ only the tasks with this tag       │
-│ … -e version=1.2                 │ a variable from the command line   │
-│ … -K                             │ ask for the sudo password          │
-│ ansible-inventory --graph        │ the servers and the groups         │
-│ ansible-doc apt                  │ the docs of a module               │
-│ ansible-vault edit secrets.yml   │ encrypted secrets                  │
+│ … --limit web1                   │ μόνο σε αυτόν                      │
+│ … --tags nginx                   │ μόνο τα tasks με αυτό το tag       │
+│ … -e version=1.2                 │ μεταβλητή από τη γραμμή            │
+│ … -K                             │ ζήτα τον κωδικό του sudo           │
+│ ansible-inventory --graph        │ οι servers και τα groups           │
+│ ansible-doc apt                  │ τεκμηρίωση ενός module             │
+│ ansible-vault edit secrets.yml   │ κρυπτογραφημένα secrets            │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   inv.ini:   [web]                    site.yml:   - hosts: web

@@ -1,32 +1,32 @@
-BASH · commands
+BASH · εντολές
 
-  Everything: bashRules | See also: termkeys, regexconv
-  Pipes, variables, if, loops. True in bash and zsh.
+  Όλα: bashRules | Δες και: termkeys, regexconv
+  Pipes, μεταβλητές, if, loops. Ισχύει σε bash και zsh.
 
 ┌────────────────────────┬──────────────────────────────────────────────┐
-│ I write                │ What it does                                 │
+│ Γράφω                  │ Τι κάνει                                     │
 ├────────────────────────┼──────────────────────────────────────────────┤
-│ a | b                  │ the output of a becomes the input of b       │
-│ > f  /  >> f           │ write to a file / append to its end          │
-│ 2> f  /  &> f          │ only the errors / output and errors together │
-│ > /dev/null 2>&1       │ throw it all away                            │
-│ a && b  /  a || b      │ b only if a worked / only if a failed        │
-│ a ; b                  │ b whatever happened                          │
-│ x=5   echo "$x"        │ variable: no spaces around the =             │
-│ $(cmd)                 │ put the output of cmd here                   │
-│ "…$x…"  /  '…$x…'      │ double quotes expand $x, single do not       │
-│ $?                     │ exit code of the last command, 0 = OK        │
-│ export X=1             │ a variable that programs see too             │
-│ ~  .  ..  -            │ home / here / parent / previous (cd -)       │
-│ *  ?  {a,b}  {1..5}    │ anything / one char / a b / 1 2 3 4 5        │
+│ a | b                  │ η έξοδος του a γίνεται είσοδος του b         │
+│ > f  /  >> f           │ γράψε σε αρχείο / πρόσθεσε στο τέλος         │
+│ 2> f  /  &> f          │ μόνο τα λάθη / έξοδος και λάθη μαζί          │
+│ > /dev/null 2>&1       │ πέτα τα όλα                                  │
+│ a && b  /  a || b      │ b μόνο αν πέτυχε / μόνο αν απέτυχε το a      │
+│ a ; b                  │ b ό,τι κι αν έγινε                           │
+│ x=5   echo "$x"        │ μεταβλητή: χωρίς κενά γύρω από το =          │
+│ $(cmd)                 │ βάλε εδώ την έξοδο του cmd                   │
+│ "…$x…"  /  '…$x…'      │ με διπλά αλλάζει το $x, με μονά όχι          │
+│ $?                     │ κωδικός της τελευταίας εντολής, 0 = OK       │
+│ export X=1             │ μεταβλητή που βλέπουν και τα προγράμματα     │
+│ ~  .  ..  -            │ home / εδώ / γονικός / προηγούμενος (cd -)   │
+│ *  ?  {a,b}  {1..5}    │ ό,τι να 'ναι / ένα γράμμα / a b / 1 2 3 4 5  │
 └────────────────────────┴──────────────────────────────────────────────┘
 
-  Searching
-    grep -rn "text" .              text in every file, with line number
-    find . -name "*.yaml"          files by name
-    cmd | less  /  cmd | tail -f   page by page / live
-    which x  /  type x  /  man x   where it is / what it is / help
+  Ψάξιμο
+    grep -rn "κείμενο" .           κείμενο σε όλα τα αρχεία, με γραμμή
+    find . -name "*.yaml"          αρχεία με όνομα
+    cmd | less  /  cmd | tail -f   ανά σελίδα / ζωντανά
+    which x  /  type x  /  man x   πού είναι / τι είναι / βοήθεια
 
-  One-liners
+  Μίας γραμμής
     for f in *.log; do echo "$f"; done
     while read -r l; do echo "$l"; done < file

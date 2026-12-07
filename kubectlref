@@ -1,33 +1,33 @@
-KUBECTL · commands
+KUBECTL · εντολές
 
-  Everything: kubectlRules | See also: k8sconv
-  Shape:  kubectl <verb> <kind> [name] [-n namespace] [-o yaml|wide]
+  Όλα: kubectlRules | Δες και: k8sconv
+  Σχήμα:  kubectl <ρήμα> <είδος> [όνομα] [-n namespace] [-o yaml|wide]
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ kubectl get pods  /  get all     │ the pods / all in the namespace    │
-│ kubectl get pods -A -o wide      │ in all namespaces, with node, IP   │
-│ kubectl describe pod web-x       │ details + Events at the end        │
-│ kubectl logs -f web-x            │ logs live (-p: the previous one)   │
-│ kubectl exec -it web-x -- sh     │ a shell inside the pod             │
-│ kubectl apply -f app.yaml        │ create or update from a file       │
-│ kubectl delete -f app.yaml       │ delete what the file defines       │
+│ kubectl get pods  /  get all     │ τα pods / όλα στο namespace        │
+│ kubectl get pods -A -o wide      │ σε όλα τα namespaces, με node, IP  │
+│ kubectl describe pod web-x       │ λεπτομέρειες + Events στο τέλος    │
+│ kubectl logs -f web-x            │ logs ζωντανά (-p: του προηγούμενου)│
+│ kubectl exec -it web-x -- sh     │ shell μέσα στο pod                 │
+│ kubectl apply -f app.yaml        │ φτιάξε ή ενημέρωσε από αρχείο      │
+│ kubectl delete -f app.yaml       │ σβήσε ό,τι ορίζει το αρχείο        │
 │ kubectl port-forward \           │ localhost:8080 → service           │
 │   svc/web 8080:80                │                                    │
-│ kubectl scale deploy/web \       │ how many pods                      │
+│ kubectl scale deploy/web \       │ πόσα pods                          │
 │   --replicas=3                   │                                    │
-│ kubectl rollout restart \        │ new pods with the new settings     │
+│ kubectl rollout restart \        │ ξανά τα pods με τη νέα ρύθμιση     │
 │   deploy/web                     │                                    │
-│ kubectl rollout undo deploy/web  │ back to the previous version       │
-│ kubectl get events -w            │ what happens in the cluster, live  │
+│ kubectl rollout undo deploy/web  │ πίσω στην προηγούμενη έκδοση       │
+│ kubectl get events -w            │ τι γίνεται στο cluster, ζωντανά    │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ kubectl config get-contexts      │ which clusters I can reach         │
-│ kubectl config use-context dev   │ switch cluster (context)           │
-│ kubectl config set-context \     │ the namespace used without -n      │
+│ kubectl config get-contexts      │ σε ποια clusters έχω πρόσβαση      │
+│ kubectl config use-context dev   │ άλλαξε cluster (context)           │
+│ kubectl config set-context \     │ namespace που ισχύει χωρίς -n      │
 │   --current --namespace=dev      │                                    │
-│ kubectl explain deploy.spec      │ what fields the YAML has           │
+│ kubectl explain deploy.spec      │ τι πεδία έχει το YAML              │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  Short names: po svc deploy rs ns cm secret ing pv pvc no sa
-  A pod in CrashLoopBackOff:  describe (Events) → logs -p → exec
+  Συντομίες: po svc deploy rs ns cm secret ing pv pvc no sa
+  Pod σε CrashLoopBackOff:  describe (Events) → logs -p → exec

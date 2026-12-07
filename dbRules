@@ -1,32 +1,32 @@
-DATABASES · everything
-Knowledge: dbconv
+ΒΑΣΕΙΣ · όλα
+Γνώση: dbconv
 
-1. How it works
-═══════════════
+1. Η λογική
+═══════════
 
-  app ──▶ connection pool ──▶ database ──▶ disk (volume / PVC)
-                                 └──▶ backup elsewhere, on another machine
+  app ──▶ connection pool ──▶ βάση ──▶ δίσκος (volume / PVC)
+                                 └──▶ backup αλλού, σε άλλο μηχάνημα
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Term             │ What it is                                         │
+│ Λέξη             │ Τι είναι                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ schema           │ the tables and their columns                       │
-│ primary key      │ the unique id of every row                         │
-│ foreign key      │ points to a row of another table                   │
-│ index            │ fast search on a column, slower writes             │
-│ transaction      │ all or nothing: BEGIN … COMMIT / ROLLBACK          │
-│ migration        │ a file with a schema change, in git, in order      │
-│ connection pool  │ open connections that are reused                   │
-│ replica          │ a copy for reading or for failover                 │
+│ schema           │ οι πίνακες και οι στήλες τους                      │
+│ primary key      │ μοναδικό id κάθε γραμμής                           │
+│ foreign key      │ δείχνει σε γραμμή άλλου πίνακα                     │
+│ index            │ γρήγορη αναζήτηση σε στήλη, πιο αργό γράψιμο       │
+│ transaction      │ όλα ή τίποτα: BEGIN … COMMIT / ROLLBACK            │
+│ migration        │ αρχείο με αλλαγή στο schema, στο git, με σειρά     │
+│ connection pool  │ ανοιχτές συνδέσεις που ξαναχρησιμοποιούνται        │
+│ replica          │ αντίγραφο για διάβασμα ή για failover              │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-2. The SQL you need
-═══════════════════
+2. SQL που χρειάζεσαι
+═════════════════════
 
   SELECT id, email FROM users WHERE active = true ORDER BY id LIMIT 10;
   SELECT status, count(*) FROM orders GROUP BY status;
   SELECT o.id, u.email FROM orders o JOIN users u ON u.id = o.user_id;
-  INSERT INTO users (email) VALUES ('alice@example.com');
+  INSERT INTO users (email) VALUES ('a@b.gr');
   UPDATE users SET active = false WHERE id = 7;
   DELETE FROM sessions WHERE created < now() - interval '30 days';
 
@@ -34,60 +34,60 @@ Knowledge: dbconv
   CREATE INDEX ON orders (user_id);
   ALTER TABLE users ADD COLUMN name text;
 
-  Before UPDATE / DELETE: run the same WHERE with SELECT, or
-  BEGIN; … check … COMMIT;   (or ROLLBACK; if it went wrong)
+  Πριν από UPDATE / DELETE: τρέξε το ίδιο WHERE με SELECT, ή
+  BEGIN; … έλεγξε … COMMIT;   (ή ROLLBACK; αν βγήκε λάθος)
 
-3. psql and mysql
+3. psql και mysql
 ═════════════════
 
   psql -h localhost -U app -d shop       mysql -h 127.0.0.1 -u app -p shop
   psql "postgresql://app:pass@db:5432/shop"
 
 ┌──────────────────┬──────────────────┬─────────────────────────────────┐
-│ psql             │ mysql            │ What                            │
+│ psql             │ mysql            │ Τι                              │
 ├──────────────────┼──────────────────┼─────────────────────────────────┤
-│ \l               │ SHOW DATABASES;  │ databases                       │
-│ \c shop          │ USE shop;        │ switch database                 │
-│ \dt              │ SHOW TABLES;     │ tables                          │
-│ \d users         │ DESCRIBE users;  │ the columns of a table          │
-│ \du              │ SELECT user FROM │ users                           │
+│ \l               │ SHOW DATABASES;  │ βάσεις                          │
+│ \c shop          │ USE shop;        │ άλλαξε βάση                     │
+│ \dt              │ SHOW TABLES;     │ πίνακες                         │
+│ \d users         │ DESCRIBE users;  │ στήλες ενός πίνακα              │
+│ \du              │ SELECT user FROM │ χρήστες                         │
 │                  │   mysql.user;    │                                 │
-│ \x               │ \G at the end    │ rows shown vertically           │
-│ \q               │ exit             │ quit                            │
+│ \x               │ \G στο τέλος     │ γραμμές κάθετα                  │
+│ \q               │ exit             │ έξοδος                          │
 └──────────────────┴──────────────────┴─────────────────────────────────┘
 
-  In a container:  docker exec -it db psql -U postgres
-                   kubectl exec -it db-0 -- psql -U postgres
+  Σε container:  docker exec -it db psql -U postgres
+                 kubectl exec -it db-0 -- psql -U postgres
 
-4. Users and permissions
-════════════════════════
+4. Χρήστες και δικαιώματα
+═════════════════════════
 
   CREATE USER app WITH PASSWORD '…';
   GRANT CONNECT ON DATABASE shop TO app;
   GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app;
 
-  The application does NOT connect as postgres / root. Its own user,
-  only the permissions it needs. The password from a Secret (secretsconv).
+  Η εφαρμογή ΔΕΝ συνδέεται ως postgres / root. Δικός της χρήστης,
+  μόνο τα δικαιώματα που χρειάζεται. Ο κωδικός από Secret (secretsconv).
 
-5. Backup and restore
+5. Backup και restore
 ═════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ pg_dump -Fc shop > shop.dump     │ backup of one database, compressed │
+│ pg_dump -Fc shop > shop.dump     │ backup μίας βάσης, συμπιεσμένο     │
 │ pg_restore -d shop shop.dump     │ restore                            │
-│ pg_dumpall > all.sql             │ all the databases and the users    │
-│ mysqldump shop > shop.sql        │ MySQL backup                       │
-│ mysql shop < shop.sql            │ MySQL restore                      │
+│ pg_dumpall > all.sql             │ όλες οι βάσεις και οι χρήστες      │
+│ mysqldump shop > shop.sql        │ backup MySQL                       │
+│ mysql shop < shop.sql            │ restore MySQL                      │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  3-2-1:  3 copies, on 2 different media, 1 off site.
-  Automatic (cron, CronJob), with a check that they happened, and a
-  restore that is tested regularly. A disk snapshot while the database
-  writes may not hold up. For point-in-time: WAL archiving (pgBackRest).
+  3-2-1:  3 αντίγραφα, σε 2 διαφορετικά μέσα, 1 εκτός του χώρου.
+  Αυτόματα (cron, CronJob), με έλεγχο ότι έγιναν, και restore που
+  δοκιμάζεται τακτικά. Snapshot δίσκου όσο γράφει η βάση: μπορεί
+  να μη στέκει. Για point-in-time: WAL archiving (pgBackRest).
 
-6. In containers and Kubernetes
+6. Σε containers και Kubernetes
 ═══════════════════════════════
 
   compose:
@@ -99,28 +99,28 @@ Knowledge: dbconv
     app:
       depends_on: { db: { condition: service_healthy } }
 
-  Kubernetes:  a StatefulSet with volumeClaimTemplates, or an operator
-  (CloudNativePG, Zalando) that does replicas and backups.
-  In prod often: a managed database in the cloud, and only the
-  application in the cluster.
+  Kubernetes:  StatefulSet με volumeClaimTemplates, ή operator
+  (CloudNativePG, Zalando) που κάνει replicas και backups.
+  Στο prod συχνά: managed βάση στο cloud, και η εφαρμογή μόνο στον
+  cluster.
 
-7. When something goes wrong
-════════════════════════════
+7. Όταν κάτι δεν πάει καλά
+══════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ I see                            │ Look at                            │
+│ Βλέπω                            │ Κοίτα                              │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ connection refused               │ is it running? right host/port?    │
-│                                  │ listen_addresses; firewall         │
-│ password authentication failed   │ user, password, pg_hba.conf        │
-│ too many connections             │ a smaller pool, max_connections    │
-│ slow queries                     │ EXPLAIN ANALYZE, a missing index   │
-│ the disk is full                 │ df -h, volume size, old logs       │
-│ data gone after a restart        │ there was no volume / PVC          │
+│ connection refused               │ τρέχει; σωστό host/port; listen_   │
+│                                  │ addresses; firewall (netconv)      │
+│ password authentication failed   │ χρήστης, κωδικός, pg_hba.conf      │
+│ too many connections             │ pool μικρότερο, max_connections    │
+│ αργά queries                     │ EXPLAIN ANALYZE, λείπει index      │
+│ γέμισε ο δίσκος                  │ df -h, μέγεθος volume, παλιά logs  │
+│ τα data χάθηκαν μετά από restart │ δεν υπήρχε volume / PVC            │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-8. More
-═══════
+8. Περισσότερα
+══════════════
 
   postgresql.org/docs | dev.mysql.com/doc | use-the-index-luke.com
   Designing Data-Intensive Applications (Kleppmann)

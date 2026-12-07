@@ -1,8 +1,8 @@
-OBSERVABILITY · everything
-Knowledge: observconv
+OBSERVABILITY · όλα
+Γνώση: observconv
 
-1. How it works
-═══════════════
+1. Η λογική
+═══════════
 
   app ──▶ /metrics ◀── Prometheus ──▶ Grafana (dashboards)
    │                       └────────▶ Alertmanager ──▶ email, Slack
@@ -10,94 +10,94 @@ Knowledge: observconv
    └──▶ traces (OpenTelemetry) ──▶ Tempo / Jaeger
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Term             │ What it is                                         │
+│ Λέξη             │ Τι είναι                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ monitoring       │ I know that something broke                        │
-│ observability    │ I understand WHY, from what the system emits       │
-│ scrape           │ Prometheus asks the application, every 15-60s      │
-│ exporter         │ emits metrics for something without its own:       │
-│                  │ node_exporter (machine), postgres_exporter         │
-│ label            │ a dimension of a metric: {status="500", path="/"}  │
-│ cardinality      │ how many label combinations. user_id as a label =  │
-│                  │ millions of series, Prometheus falls over          │
-│ OpenTelemetry    │ the standard for traces, metrics, logs             │
+│ monitoring       │ ξέρω ότι κάτι χάλασε                               │
+│ observability    │ καταλαβαίνω ΓΙΑΤΙ, από ό,τι βγάζει το σύστημα      │
+│ scrape           │ ο Prometheus ρωτάει την εφαρμογή, κάθε 15-60s      │
+│ exporter         │ βγάζει metrics για κάτι που δεν έχει δικά του:     │
+│                  │ node_exporter (μηχάνημα), postgres_exporter        │
+│ label            │ διάσταση ενός metric: {status="500", path="/"}     │
+│ cardinality      │ πόσοι συνδυασμοί labels. user_id ως label =        │
+│                  │ εκατομμύρια σειρές, πέφτει ο Prometheus            │
+│ OpenTelemetry    │ το standard για traces, metrics, logs              │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-2. Kinds of metrics
-═══════════════════
+2. Είδη metrics
+═══════════════
 
 ┌────────────┬──────────────────────────────────────────────────────────┐
-│ Kind       │ How                                                      │
+│ Είδος      │ Πώς                                                      │
 ├────────────┼──────────────────────────────────────────────────────────┤
-│ counter    │ only goes up: http_requests_total. Look at it with       │
-│            │ rate(); the bare number says nothing                     │
-│ gauge      │ goes up and down: memory, queue, connections             │
-│ histogram  │ a distribution in buckets: latency. p95 comes from here  │
-│ summary    │ like a histogram, but does not add up over many pods     │
+│ counter    │ μόνο ανεβαίνει: http_requests_total. Το κοιτάς με        │
+│            │ rate(), ο σκέτος αριθμός δεν λέει τίποτα                 │
+│ gauge      │ ανεβαίνει και κατεβαίνει: μνήμη, ουρά, connections       │
+│ histogram  │ κατανομή σε buckets: latency. Από εδώ το p95             │
+│ summary    │ σαν histogram, αλλά δεν αθροίζεται σε πολλά pods         │
 └────────────┴──────────────────────────────────────────────────────────┘
 
 3. PromQL
 ═════════
 
-  http_requests_total{job="web"}                 the series, now
-  rate(http_requests_total[5m])                  requests/s, 5-minute average
-  sum by (status) (rate(http_requests_total[5m]))       per status
+  http_requests_total{job="web"}                 οι σειρές, τώρα
+  rate(http_requests_total[5m])                  requests/s, μέσο 5 λεπτών
+  sum by (status) (rate(http_requests_total[5m]))       ανά status
   sum(rate(http_requests_total{status=~"5.."}[5m]))
-    / sum(rate(http_requests_total[5m]))         the error rate
+    / sum(rate(http_requests_total[5m]))         ποσοστό errors
   histogram_quantile(0.95,
     sum by (le) (rate(http_request_duration_seconds_bucket[5m])))  p95
-  up == 0                                        which target is down
-  increase(app_restarts_total[1h])               how many in one hour
+  up == 0                                        ποιο target έπεσε
+  increase(app_restarts_total[1h])               πόσα σε μία ώρα
 
-  In Kubernetes (kube-state-metrics, cAdvisor):
+  Στο Kubernetes (kube-state-metrics, cAdvisor):
   sum by (pod) (rate(container_cpu_usage_seconds_total[5m]))
   kube_pod_container_status_restarts_total > 3
 
 4. Logs
 ═══════
 
-  To stdout/stderr, not to files inside the container.
-  One event, one line, as JSON:
+  Στο stdout/stderr, όχι σε αρχεία μέσα στο container.
+  Ένα event, μία γραμμή, σε JSON:
     {"ts":"…","level":"error","msg":"payment failed","order":42,
      "trace_id":"4bf9…"}
 
 ┌──────────┬────────────────────────────────────────────────────────────┐
-│ Level    │ For                                                        │
+│ Level    │ Για                                                        │
 ├──────────┼────────────────────────────────────────────────────────────┤
-│ ERROR    │ something failed and needs attention                       │
-│ WARN     │ odd but it goes on: retry, fallback                        │
-│ INFO     │ important events: started, order completed                 │
-│ DEBUG    │ details, off in prod                                       │
+│ ERROR    │ κάτι απέτυχε και θέλει προσοχή                             │
+│ WARN     │ περίεργο αλλά συνεχίζει: retry, fallback                   │
+│ INFO     │ σημαντικά γεγονότα: ξεκίνησε, παραγγελία ολοκληρώθηκε      │
+│ DEBUG    │ λεπτομέρειες, κλειστό στο prod                             │
 └──────────┴────────────────────────────────────────────────────────────┘
 
-  Never in the logs: passwords, tokens, cards, personal data.
-  The trace_id joins the logs and the trace of the same request.
+  Ποτέ στα logs: κωδικούς, tokens, κάρτες, προσωπικά δεδομένα.
+  Το trace_id ενώνει logs και trace του ίδιου request.
 
-5. Methods: what to measure
-═══════════════════════════
+5. Μέθοδοι: τι να μετρήσω
+═════════════════════════
 
-  RED, for services:   Rate, Errors, Duration
-  USE, for resources:  Utilization, Saturation, Errors
+  RED, για services:   Rate, Errors, Duration
+  USE, για πόρους:     Utilization, Saturation, Errors
   Golden signals:      latency, traffic, errors, saturation
 
-  p50 = half the people   p99 = 1 in 100: the one who complains
-  The average hides the slow ones.
+  p50 = ο μισός κόσμος   p99 = ο 1 στους 100: αυτός που παραπονιέται
+  Ο μέσος όρος κρύβει τους αργούς.
 
-6. SLOs and alerts
-══════════════════
+6. SLO και alerts
+═════════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Term             │ What it is                                         │
+│ Λέξη             │ Τι είναι                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ SLI              │ the measure: % of requests without 5xx and < 300ms │
-│ SLO              │ the goal: 99.9% over 30 days                       │
-│ SLA              │ a promise to a customer, with consequences         │
-│ error budget     │ 0.1% = ~43 minutes a month. Used up? fewer         │
-│                  │ releases, more stability                           │
+│ SLI              │ η μέτρηση: % requests χωρίς 5xx και < 300ms        │
+│ SLO              │ ο στόχος: 99.9% σε 30 μέρες                        │
+│ SLA              │ υπόσχεση σε πελάτη, με συνέπειες                   │
+│ error budget     │ 0.1% = ~43 λεπτά τον μήνα. Τελειώνει; λιγότερα     │
+│                  │ releases, περισσότερη σταθερότητα                  │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  A good alert: the user feels it, someone must act NOW, and it links
-  to a runbook. The rest: a dashboard or a ticket.
+  Καλό alert: ο χρήστης το νιώθει, κάποιος πρέπει να κάνει κάτι ΤΩΡΑ,
+  και έχει link σε runbook. Τα υπόλοιπα: dashboard ή ticket.
 
   groups:
     - name: web
@@ -107,10 +107,10 @@ Knowledge: observconv
                 / sum(rate(http_requests_total[5m])) > 0.05
           for: 10m
           labels: { severity: page }
-          annotations: { summary: "web: >5% errors for 10 minutes" }
+          annotations: { summary: "web: >5% errors για 10 λεπτά" }
 
-7. In the application
-═════════════════════
+7. Στην εφαρμογή
+════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
 │ Stack                │ Metrics                                        │
@@ -123,10 +123,10 @@ Knowledge: observconv
 └──────────────────────┴────────────────────────────────────────────────┘
 
   Kubernetes:  kube-prometheus-stack (Helm) = Prometheus, Grafana,
-  Alertmanager, exporters. A ServiceMonitor says what to scrape.
+  Alertmanager, exporters. ServiceMonitor λέει τι να γίνει scrape.
 
-8. More
-═══════
+8. Περισσότερα
+══════════════
 
   prometheus.io/docs | grafana.com/docs | opentelemetry.io/docs
-  sre.google/books (Site Reliability Engineering, free)
+  sre.google/books (Site Reliability Engineering, δωρεάν)

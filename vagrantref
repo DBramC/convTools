@@ -1,28 +1,28 @@
-VAGRANT · commands
+VAGRANT · εντολές
 
-  Everything: vagrantRules | See also: ansibleref
-  VMs from one file (Vagrantfile): the same environment for everyone,
-  you delete it and build it again.
+  Όλα: vagrantRules | Δες και: ansibleref
+  VMs από ένα αρχείο (Vagrantfile): ίδιο περιβάλλον για όλους, σβήνεις
+  και ξαναφτιάχνεις.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ vagrant init generic/debian12    │ a new Vagrantfile with this box    │
-│ vagrant up                       │ create / start the VMs             │
-│ vagrant ssh  /  vagrant ssh web  │ into the VM / one of many          │
-│ vagrant status                   │ the VMs of this folder             │
-│ vagrant global-status --prune    │ all the VMs, in every folder       │
-│ vagrant halt                     │ shut down (power off)              │
-│ vagrant reload --provision       │ restart with the new Vagrantfile,  │
-│                                  │ and provision again                │
-│ vagrant provision                │ only the provisioning, again       │
-│ vagrant destroy -f               │ delete the VMs completely          │
-│ vagrant snapshot save clean      │ snapshot / go back:                │
+│ vagrant init generic/debian12    │ νέο Vagrantfile με αυτό το box     │
+│ vagrant up                       │ φτιάξε / ξεκίνα τα VMs             │
+│ vagrant ssh  /  vagrant ssh web  │ μπες στο VM / σε ένα από πολλά     │
+│ vagrant status                   │ τα VMs αυτού του φακέλου           │
+│ vagrant global-status --prune    │ όλα τα VMs, σε όλους τους φακέλους │
+│ vagrant halt                     │ σβήσε (power off)                  │
+│ vagrant reload --provision       │ restart με το νέο Vagrantfile, και │
+│                                  │ ξανά provisioning                  │
+│ vagrant provision                │ ξανά μόνο το provisioning          │
+│ vagrant destroy -f               │ σβήσε τα VMs εντελώς               │
+│ vagrant snapshot save clean      │ snapshot / γύρνα πίσω:             │
 │                                  │ vagrant snapshot restore clean     │
-│ vagrant box list                 │ the boxes I have downloaded        │
-│ vagrant ssh-config               │ settings for ssh, scp, ansible     │
+│ vagrant box list                 │ τα boxes που έχω κατεβάσει         │
+│ vagrant ssh-config               │ ρυθμίσεις για ssh, scp, ansible    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  With libvirt (KVM):  vagrant up --provider=libvirt, or
-  export VAGRANT_DEFAULT_PROVIDER=libvirt. It needs a box that supports
-  libvirt, e.g. generic/debian12.
+  Εδώ τρέχει με libvirt (KVM):  vagrant up --provider=libvirt, ή
+  export VAGRANT_DEFAULT_PROVIDER=libvirt. Θέλει box που υποστηρίζει
+  libvirt, π.χ. generic/debian12.

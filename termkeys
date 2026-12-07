@@ -1,30 +1,30 @@
-TERMINAL · keys
+TERMINAL · πλήκτρα
 
-  Everything: termRules | See also: bashref
-  The keys of the command line (emacs mode). The same in zsh, bash,
-  ssh to a server, a container.
+  Όλα: termRules | Δες και: bashref
+  Τα πλήκτρα της γραμμής εντολών (emacs mode). Ίδια σε zsh, bash,
+  ssh σε server, container.
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Keys             │ What it does                                       │
+│ Πλήκτρα          │ Τι κάνει                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ Ctrl+a / Ctrl+e  │ start / end of the line                            │
-│ Alt+b / Alt+f    │ one word back / forward (and Ctrl+← / Ctrl+→)      │
-│ Ctrl+w / Alt+d   │ delete a word back / forward                       │
-│ Ctrl+u / Ctrl+k  │ delete to the start / to the end                   │
-│ Ctrl+y           │ paste what was deleted last                        │
+│ Ctrl+a / Ctrl+e  │ αρχή / τέλος γραμμής                               │
+│ Alt+b / Alt+f    │ μία λέξη πίσω / μπρος (και Ctrl+← / Ctrl+→)        │
+│ Ctrl+w / Alt+d   │ σβήσε λέξη πίσω / μπρος                            │
+│ Ctrl+u / Ctrl+k  │ σβήσε ως την αρχή / ως το τέλος                    │
+│ Ctrl+y           │ επικόλλησε ό,τι σβήστηκε τελευταίο                 │
 │ Ctrl+_           │ undo                                               │
-│ Ctrl+r           │ search the history, Ctrl+r again = older           │
-│ Alt+.            │ insert the last argument of the previous command   │
-│ Ctrl+x Ctrl+e    │ the long command in $EDITOR (bash, Oh My Zsh)      │
-│ Tab Tab          │ completion: commands, files, flags                 │
+│ Ctrl+r           │ ψάξε στο history, ξανά Ctrl+r = παλαιότερο         │
+│ Alt+.            │ βάλε το τελευταίο όρισμα της προηγούμενης          │
+│ Ctrl+x Ctrl+e    │ τη μεγάλη εντολή στον $EDITOR (bash, Oh My Zsh)    │
+│ Tab Tab          │ συμπλήρωση: εντολές, αρχεία, flags                 │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ Ctrl+c           │ stop the running command                           │
-│ Ctrl+z / fg      │ freeze the command / go on with it                 │
-│ Ctrl+l           │ clear the screen                                   │
-│ Ctrl+d           │ exit (on an empty line)                            │
+│ Ctrl+c           │ σταμάτα την εντολή που τρέχει                      │
+│ Ctrl+z / fg      │ πάγωσε την εντολή / συνέχισέ την                   │
+│ Ctrl+l           │ καθάρισε την οθόνη                                 │
+│ Ctrl+d           │ έξοδος (σε άδεια γραμμή)                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ Ctrl+Shift+c / v │ copy / paste (in most terminals)                   │
+│ Ctrl+Shift+c / v │ αντιγραφή / επικόλληση (στα περισσότερα terminals) │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  !!  the last command again       sudo !!  the same with sudo
-  !$  the last argument            cd -     back to the previous folder
+  !!  ξανά η τελευταία εντολή      sudo !!  η ίδια με sudo
+  !$  το τελευταίο όρισμα          cd -     πίσω στον προηγούμενο φάκελο

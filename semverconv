@@ -1,25 +1,25 @@
-SEMVER · what to know
+SEMVER · ό,τι πρέπει να ξέρεις
 
-  Everything: semverRules | See also: commitconv
-  The version number tells what changed.
+  Όλα: semverRules | Δες και: commitconv
+  Ο αριθμός της έκδοσης λέει τι άλλαξε.
 
              1 . 4 . 2
          MAJOR MINOR PATCH
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Goes up          │ When                                               │
+│ Ανεβαίνει        │ Όταν                                               │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ PATCH 1.4.3      │ a fix, nothing new, nothing breaks                 │
-│ MINOR 1.5.0      │ something new, what existed works the same         │
-│ MAJOR 2.0.0      │ something breaks: its users must change code       │
+│ PATCH 1.4.3      │ διόρθωση, τίποτα νέο, τίποτα δεν σπάει             │
+│ MINOR 1.5.0      │ κάτι νέο, ό,τι υπήρχε δουλεύει ίδια                │
+│ MAJOR 2.0.0      │ κάτι σπάει: όποιος το χρησιμοποιεί αλλάζει κώδικα  │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  One goes up, the ones right of it go to zero: 1.4.2 ──▶ 1.5.0
-  0.x.y: still unstable, anything may break
-  1.5.0-rc.1: before 1.5.0 (pre-release)
+  Ανεβαίνει ένα, τα δεξιά του μηδενίζονται: 1.4.2 ──▶ 1.5.0
+  0.x.y: ακόμα ασταθές, όλα μπορεί να σπάσουν
+  1.5.0-rc.1: πριν την 1.5.0 (pre-release)
 
-  From the commits (commitconv):
-    fix: ──▶ PATCH    feat: ──▶ MINOR    feat!: or BREAKING CHANGE ──▶ MAJOR
+  Από τα commits (commitconv):
+    fix: ──▶ PATCH    feat: ──▶ MINOR    feat!: ή BREAKING CHANGE ──▶ MAJOR
 
   git tag -a v1.5.0 -m "v1.5.0"   git push origin v1.5.0
-  Image:  web:1.5.0  and  web:1.5,  web:1  that point to the latest
+  Image:  web:1.5.0  και  web:1.5,  web:1  που δείχνουν στο τελευταίο

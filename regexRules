@@ -1,119 +1,119 @@
-REGEX · everything
-Knowledge: regexconv | See also: bashRules
+REGEX · όλα
+Γνώση: regexconv | Δες και: bashRules
 
-1. Basics
+1. Βασικά
 ═════════
 
 ┌──────────────┬────────────────────────────────────────────────────────┐
-│ Symbol       │ Matches                                                │
+│ Σύμβολο      │ Ταιριάζει                                              │
 ├──────────────┼────────────────────────────────────────────────────────┤
-│ abc          │ the text abc, anywhere in the line                     │
-│ .            │ any one character                                      │
-│ ^abc  abc$   │ at the start / at the end of the line                  │
-│ ^$           │ an empty line                                          │
-│ [abc]        │ one of a, b, c                                         │
-│ [a-z0-9_]    │ one from these ranges                                  │
-│ [^ ]         │ anything but a space                                   │
-│ a|b          │ a or b                                                 │
-│ \.           │ a dot; \ makes any special character plain             │
+│ abc          │ το κείμενο abc, οπουδήποτε στη γραμμή                  │
+│ .            │ ένας οποιοσδήποτε χαρακτήρας                           │
+│ ^abc  abc$   │ στην αρχή / στο τέλος της γραμμής                      │
+│ ^$           │ άδεια γραμμή                                           │
+│ [abc]        │ ένας από a, b, c                                       │
+│ [a-z0-9_]    │ ένας από αυτά τα εύρη                                  │
+│ [^ ]         │ οτιδήποτε εκτός από κενό                               │
+│ a|b          │ a ή b                                                  │
+│ \.           │ τελεία· το \ κάνει κάθε ειδικό χαρακτήρα απλό          │
 └──────────────┴────────────────────────────────────────────────────────┘
 
-  Special characters:  . ^ $ * + ? ( ) [ ] { } | \
+  Ειδικοί χαρακτήρες:  . ^ $ * + ? ( ) [ ] { } | \
 
-2. How many times
-═════════════════
+2. Πόσες φορές
+══════════════
 
 ┌──────────────┬────────────────────────────────────────────────────────┐
-│ Symbol       │ How many times the previous thing                      │
+│ Σύμβολο      │ Πόσες φορές το προηγούμενο                             │
 ├──────────────┼────────────────────────────────────────────────────────┤
-│ *            │ 0 or more                                              │
-│ +            │ 1 or more                                              │
-│ ?            │ 0 or 1: colou?r = color, colour                        │
-│ {3}          │ exactly 3                                              │
-│ {2,}         │ 2 or more                                              │
-│ {2,5}        │ from 2 to 5                                            │
-│ *?  +?       │ as few as possible (lazy, PCRE only)                   │
+│ *            │ 0 ή περισσότερες                                       │
+│ +            │ 1 ή περισσότερες                                       │
+│ ?            │ 0 ή 1: colou?r = color, colour                         │
+│ {3}          │ ακριβώς 3                                              │
+│ {2,}         │ 2 ή περισσότερες                                       │
+│ {2,5}        │ από 2 ως 5                                             │
+│ *?  +?       │ όσο λιγότερα γίνεται (lazy, μόνο PCRE)                 │
 └──────────────┴────────────────────────────────────────────────────────┘
 
-  Greedy:  <.*>  on <a><b> takes the whole <a><b>.
-  Lazy:    <.*?> takes only <a>.  Without PCRE:  <[^>]*>
+  Greedy:  <.*>  στο <a><b> πιάνει όλο το <a><b>.
+  Lazy:    <.*?> πιάνει μόνο το <a>.  Χωρίς PCRE:  <[^>]*>
 
-3. Classes
+3. Κλάσεις
 ══════════
 
 ┌──────────────┬──────────────┬─────────────────────────────────────────┐
-│ PCRE         │ POSIX        │ What                                    │
+│ PCRE         │ POSIX        │ Τι                                      │
 ├──────────────┼──────────────┼─────────────────────────────────────────┤
-│ \d           │ [[:digit:]]  │ a digit                                 │
-│ \w           │ [[:alnum:]_] │ a letter, a digit, _                    │
-│ \s           │ [[:space:]]  │ space, tab, new line                    │
-│ \D \W \S     │ [^[:digit:]] │ the opposite                            │
-│ \b           │ \b (GNU)     │ word boundary: \bcat\b not in category  │
-│              │ [[:upper:]]  │ a capital letter                        │
+│ \d           │ [[:digit:]]  │ ψηφίο                                   │
+│ \w           │ [[:alnum:]_] │ γράμμα, ψηφίο, _                        │
+│ \s           │ [[:space:]]  │ κενό, tab, νέα γραμμή                   │
+│ \D \W \S     │ [^[:digit:]] │ το αντίθετο                             │
+│ \b           │ \b (GNU)     │ όριο λέξης: \bcat\b όχι στο category    │
+│              │ [[:upper:]]  │ κεφαλαίο                                │
 └──────────────┴──────────────┴─────────────────────────────────────────┘
 
-4. Groups
+4. Ομάδες
 ═════════
 
-  (abc)+            a group, repeated as a whole
-  (a|b)c            ac or bc
-  \1                what the 1st group took (in sed: in the replacement)
-  (?:abc)           a group that is not kept (PCRE)
-  (?<ver>\d+)       a named group (PCRE, Python)
-  (?=x)  (?!x)      followed / not followed by x, not taking it (PCRE)
+  (abc)+            ομάδα, επαναλαμβάνεται ολόκληρη
+  (a|b)c            ac ή bc
+  \1                ό,τι έπιασε η 1η ομάδα (στο sed: στην αντικατάσταση)
+  (?:abc)           ομάδα που δεν κρατιέται (PCRE)
+  (?<ver>\d+)       ομάδα με όνομα (PCRE, Python)
+  (?=x)  (?!x)      ακολουθεί x / δεν ακολουθεί x, χωρίς να το πιάσει (PCRE)
 
-  sed -E 's/(\w+)@(\w+)/\2 at \1/'        swaps two pieces
-  sed -E 's/^([^=]+)=.*/\1=***/' .env     hide the values
+  sed -E 's/(\w+)@(\w+)/\2 at \1/'        αλλάζει θέση σε δύο κομμάτια
+  sed -E 's/^([^=]+)=.*/\1=***/' .env     κρύψε τις τιμές
 
-5. Every tool, another flavor
-═════════════════════════════
+5. Κάθε εργαλείο, άλλη γεύση
+════════════════════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Tool             │ What it takes                                      │
+│ Εργαλείο         │ Τι δέχεται                                         │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ grep  /  sed     │ BRE: + ? | ( ) { } need a \ in front. Avoid it     │
-│ grep -E / sed -E │ ERE: + ? | ( ) { } as they are. No \d: [0-9]       │
+│ grep  /  sed     │ BRE: τα + ? | ( ) { } θέλουν \ μπροστά. Απόφυγέ το │
+│ grep -E / sed -E │ ERE: + ? | ( ) { } κανονικά. Χωρίς \d: [0-9]       │
 │ grep -P          │ PCRE: \d \w \s, lazy, lookahead                    │
 │ awk              │ ERE:  awk '/ERROR/ {print $1}'                     │
-│ bash [[ =~ ]]    │ ERE, no quotes around the pattern. Groups in       │
+│ bash [[ =~ ]]    │ ERE, χωρίς εισαγωγικά στο μοτίβο. Ομάδες στο       │
 │                  │ ${BASH_REMATCH[1]}                                 │
-│ Python, JS, Go,  │ almost PCRE                                        │
+│ Python, JS, Go,  │ σχεδόν PCRE                                        │
 │ Java             │                                                    │
-│ vim  /pattern    │ its own: \v at the start = almost ERE              │
-│ globs  *.log     │ NOT regex: * = anything, ? = one character         │
+│ nvim  /pattern   │ δική του: \v στην αρχή = σχεδόν ERE                │
+│ globs  *.log     │ ΔΕΝ είναι regex: * = ό,τι να 'ναι, ? = ένας        │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-6. The grep you use
-═══════════════════
+6. grep που χρησιμοποιείς
+═════════════════════════
 
-  grep -E 'a|b'      ERE                  grep -i    any case
-  grep -v            what does NOT match  grep -o    only the matched piece
-  grep -c            how many lines       grep -n    with the line number
-  grep -w            a whole word         grep -F    plain text, not regex
-  grep -r --include='*.yaml' image: .     in a folder, only in .yaml
-  grep -A 3 -B 1 ERROR                    3 lines after, 1 before
+  grep -E 'a|b'      ERE                  grep -i    χωρίς κεφαλαία
+  grep -v            όσα ΔΕΝ ταιριάζουν    grep -o    μόνο το κομμάτι
+  grep -c            πόσες γραμμές         grep -n    με αριθμό γραμμής
+  grep -w            ολόκληρη λέξη         grep -F    απλό κείμενο, όχι regex
+  grep -r --include='*.yaml' image: .     σε φάκελο, μόνο σε .yaml
+  grep -A 3 -B 1 ERROR                    3 γραμμές μετά, 1 πριν
 
-7. Ready patterns
-═════════════════
+7. Έτοιμα μοτίβα
+════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ For                  │ ERE                                            │
+│ Για                  │ ERE                                            │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ IPv4 (roughly)       │ ([0-9]{1,3}\.){3}[0-9]{1,3}                    │
+│ IPv4 (περίπου)       │ ([0-9]{1,3}\.){3}[0-9]{1,3}                    │
 │ semver               │ ^v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$   │
-│ email (roughly)      │ [^@ ]+@[^@ ]+\.[a-z]{2,}                       │
-│ ISO date             │ [0-9]{4}-[0-9]{2}-[0-9]{2}                     │
-│ HTTP 5xx in a log    │ [[:space:]]5[0-9]{2}[[:space:]]                │
-│ trailing spaces      │ [[:space:]]+$                                  │
+│ email (περίπου)      │ [^@ ]+@[^@ ]+\.[a-z]{2,}                       │
+│ ημερομηνία ISO       │ [0-9]{4}-[0-9]{2}-[0-9]{2}                     │
+│ HTTP 5xx σε log      │ [[:space:]]5[0-9]{2}[[:space:]]                │
+│ κενά στο τέλος       │ [[:space:]]+$                                  │
 │ conventional commit  │ ^(feat|fix|docs|ci|build|chore|refactor|perf|  │
 │                      │ test|style|revert)(\([a-z0-9-]+\))?!?: .+      │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  "Roughly" matters: a one-line regex for email or IP without mistakes
-  does not exist. To check real data, use a library.
+  Το "περίπου" μετράει: regex για email ή IP χωρίς λάθη δεν υπάρχει
+  σε μία γραμμή. Για έλεγχο αληθινών δεδομένων, βιβλιοθήκη.
 
-8. More
-═══════
+8. Περισσότερα
+══════════════
 
-  regex101.com (tries it, with an explanation) | man 7 regex | man grep
+  regex101.com (δοκιμή με εξήγηση) | man 7 regex | man grep
   regular-expressions.info

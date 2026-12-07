@@ -1,16 +1,16 @@
-JENKINS · what to know
+JENKINS · ό,τι πρέπει να ξέρεις
 
-  Everything: jenkinsRules | See also: cronconv, secretsconv
-  Jenkins runs the repo's Jenkinsfile on every change: build, test,
-  image, deploy.
+  Όλα: jenkinsRules | Δες και: cronconv, secretsconv
+  Ο Jenkins τρέχει το Jenkinsfile του repo σε κάθε αλλαγή: build,
+  test, image, deploy.
 
   pipeline {
-      agent any                               // where it runs
+      agent any                               // πού τρέχει
       environment {
-          IMAGE = 'ghcr.io/alice/app'
+          IMAGE = 'ghcr.io/user/app'
           GHCR  = credentials('ghcr-token')   // → GHCR_USR, GHCR_PSW
       }
-      triggers { pollSCM('H/5 * * * *') }     // checks git every 5'
+      triggers { pollSCM('H/5 * * * *') }     // κοιτάει το git ανά 5'
       stages {
           stage('Build') {
               steps { sh './mvnw -B clean package' }
@@ -20,21 +20,21 @@ JENKINS · what to know
           }
       }
       post {
-          failure { echo 'Broken' }           // always, success, failure
+          failure { echo 'Έσπασε' }           // always, success, failure
       }
   }
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Term             │ What it is                                         │
+│ Λέξη             │ Τι είναι                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ job / pipeline   │ one job, with its Jenkinsfile                      │
-│ multibranch      │ one pipeline per branch and PR, automatically      │
-│ build            │ one run: #42, with logs and a result               │
-│ agent / node     │ the machine or container where the steps run       │
-│ workspace        │ the folder with the checkout, in every build       │
-│ credentials      │ passwords and tokens, never in the Jenkinsfile     │
-│ artifact         │ a file kept after the build (.jar)                 │
+│ job / pipeline   │ μία δουλειά, με το Jenkinsfile της                 │
+│ multibranch      │ ένα pipeline ανά branch και PR, αυτόματα           │
+│ build            │ ένα τρέξιμο: #42, με logs και αποτέλεσμα           │
+│ agent / node     │ το μηχάνημα ή container όπου τρέχουν τα steps      │
+│ workspace        │ ο φάκελος με το checkout, σε κάθε build            │
+│ credentials      │ κωδικοί και tokens, ποτέ μέσα στο Jenkinsfile      │
+│ artifact         │ αρχείο που κρατιέται μετά το build (.jar)          │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  'single' = the shell expands $X (safe for secrets)
-  "double" = Groovy expands ${X} before the shell
+  'μονά' = το $X το λύνει το shell (ασφαλές για secrets)
+  "διπλά" = το ${X} το λύνει ο Groovy πριν το shell

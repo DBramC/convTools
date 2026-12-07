@@ -1,43 +1,43 @@
-KUBERNETES · everything
-Knowledge: k8sconv | See also: kubectlRules
+KUBERNETES · όλα
+Γνώση: k8sconv | Δες και: kubectlRules
 
-1. How it works
-═══════════════
+1. Η λογική
+═══════════
 
-  kubectl apply ──▶ API server ──▶ etcd (the desired state)
+  kubectl apply ──▶ API server ──▶ etcd (η επιθυμητή κατάσταση)
                         │
-         controllers: make reality the same as etcd
-         scheduler:   choose a node for every new pod
+         controllers: κάνε την πραγματικότητα ίδια με το etcd
+         scheduler:   διάλεξε node για κάθε νέο pod
                         │
                         ▼
-         node: kubelet starts the containers (containerd)
+         node: kubelet ξεκινάει τα containers (containerd)
 
 ┌────────────────────┬──────────────────────────────────────────────────┐
-│ Part               │ What it does                                     │
+│ Κομμάτι            │ Τι κάνει                                         │
 ├────────────────────┼──────────────────────────────────────────────────┤
 │ control plane      │ API server, etcd, scheduler, controller manager  │
-│ node               │ runs the pods: kubelet, kube-proxy, runtime      │
-│ kubelet            │ starts the containers, runs the probes           │
-│ kube-proxy         │ makes Services work (iptables / ipvs)            │
-│ CoreDNS            │ names for Services: web.shop.svc.cluster.local   │
-│ CNI                │ the pods' network: Calico, Flannel, Cilium       │
+│ node               │ τρέχει τα pods: kubelet, kube-proxy, runtime     │
+│ kubelet            │ ξεκινάει τα containers, τρέχει τα probes         │
+│ kube-proxy         │ κάνει τα Services να δουλεύουν (iptables / ipvs) │
+│ CoreDNS            │ ονόματα για Services: web.shop.svc.cluster.local │
+│ CNI                │ το δίκτυο των pods: Calico, Flannel, Cilium      │
 └────────────────────┴──────────────────────────────────────────────────┘
 
-2. A full example
-═════════════════
+2. Ένα πλήρες παράδειγμα
+════════════════════════
 
   apiVersion: apps/v1
   kind: Deployment
   metadata: { name: web, namespace: shop }
   spec:
     replicas: 3
-    selector: { matchLabels: { app: web } }     # which pods are mine
+    selector: { matchLabels: { app: web } }     # ποια pods είναι δικά μου
     template:
-      metadata: { labels: { app: web } }        # the same as the selector!
+      metadata: { labels: { app: web } }        # ίδιο με το selector!
       spec:
         containers:
           - name: web
-            image: ghcr.io/alice/web:1.4.2      # never :latest in prod
+            image: ghcr.io/me/web:1.4.2         # ποτέ :latest σε prod
             ports: [{ containerPort: 8080 }]
             envFrom: [{ configMapRef: { name: web-config } }]
             resources:
@@ -53,96 +53,95 @@ Knowledge: k8sconv | See also: kubectlRules
     selector: { app: web }
     ports: [{ port: 80, targetPort: 8080 }]
 
-  Labels: the Service and the Deployment find the pods only by these.
-  A wrong label = a Service without endpoints.
+  Labels: το Service και το Deployment βρίσκουν τα pods μόνο από αυτά.
+  Λάθος label = Service χωρίς endpoints.
 
 3. Probes
 ═════════
 
 ┌────────────────┬──────────────────────────────────────────────────────┐
-│ Probe          │ If it fails                                          │
+│ Probe          │ Αν αποτύχει                                          │
 ├────────────────┼──────────────────────────────────────────────────────┤
-│ readiness      │ the pod leaves the Service, gets no traffic          │
-│ liveness       │ the container restarts. Do not check the database    │
-│                │ here: if it goes down, they all restart together     │
-│ startup        │ for a slow start (Java): until it passes, the        │
-│                │ other two wait                                       │
+│ readiness      │ το pod βγαίνει από το Service, δεν παίρνει κίνηση    │
+│ liveness       │ restart του container. Μην ελέγχεις τη βάση εδώ:     │
+│                │ αν πέσει η βάση, θα κάνουν restart όλα μαζί          │
+│ startup        │ για αργή εκκίνηση (Java): μέχρι να περάσει, οι       │
+│                │ άλλες δύο περιμένουν                                 │
 └────────────────┴──────────────────────────────────────────────────────┘
 
-  Kinds: httpGet (2xx-3xx = ok), tcpSocket, exec (exit 0 = ok)
-  Settings: initialDelaySeconds, periodSeconds, failureThreshold
+  Είδη: httpGet (2xx-3xx = ok), tcpSocket, exec (exit 0 = ok)
+  Ρυθμίσεις: initialDelaySeconds, periodSeconds, failureThreshold
 
 4. Resources
 ════════════
 
 ┌────────────────┬──────────────────────────────────────────────────────┐
-│ Field          │ What it does                                         │
+│ Πεδίο          │ Τι κάνει                                             │
 ├────────────────┼──────────────────────────────────────────────────────┤
-│ requests       │ what the scheduler reserves for the pod on the node  │
-│ limits cpu     │ above it: throttling, the pod slows down             │
-│ limits memory  │ above it: OOMKilled, restart                         │
+│ requests       │ τόσα κρατάει ο scheduler για το pod στο node         │
+│ limits cpu     │ πάνω από αυτό: throttling, το pod αργεί              │
+│ limits memory  │ πάνω από αυτό: OOMKilled, restart                    │
 └────────────────┴──────────────────────────────────────────────────────┘
 
-  cpu: 1 = one core, 100m = 0.1   memory: Mi, Gi (not M, G)
-  Without requests the scheduler does not know where the pod fits.
-  HPA: more pods when the CPU goes up. Needs requests and
+  cpu: 1 = ένας πυρήνας, 100m = 0.1   memory: Mi, Gi (όχι M, G)
+  Χωρίς requests ο scheduler δεν ξέρει πού χωράει το pod.
+  HPA: περισσότερα pods όταν ανεβαίνει η CPU. Θέλει requests και
   metrics-server:  kubectl autoscale deploy web --min=2 --max=10 --cpu=70%
 
-5. Settings and storage
-═══════════════════════
+5. Ρυθμίσεις και αποθήκευση
+═══════════════════════════
 
 ┌────────────────────────┬──────────────────────────────────────────────┐
-│ Object                 │ When                                         │
+│ Αντικείμενο            │ Πότε                                         │
 ├────────────────────────┼──────────────────────────────────────────────┤
-│ ConfigMap              │ settings that are not secret                 │
-│ Secret                 │ passwords, tokens, certs (secretsRules)      │
-│ emptyDir               │ a temporary folder, deleted with the pod     │
-│ PersistentVolumeClaim  │ "I want 10Gi": stays after the pod           │
-│ PersistentVolume       │ the disk itself, usually made by the         │
-│                        │ StorageClass automatically                   │
-│ StatefulSet            │ web-0, web-1: a fixed name, its own PVC      │
-│ DaemonSet              │ one pod on every node: logs, monitoring      │
+│ ConfigMap              │ ρυθμίσεις που δεν είναι μυστικές             │
+│ Secret                 │ κωδικοί, tokens, certificates (secretsRules) │
+│ emptyDir               │ προσωρινός φάκελος, σβήνεται με το pod       │
+│ PersistentVolumeClaim  │ "θέλω 10Gi": μένει μετά το pod               │
+│ PersistentVolume       │ ο ίδιος ο δίσκος, τον φτιάχνει συνήθως       │
+│                        │ η StorageClass αυτόματα                      │
+│ StatefulSet            │ web-0, web-1: σταθερό όνομα, δικό του PVC    │
+│ DaemonSet              │ ένα pod σε κάθε node: logs, monitoring       │
 └────────────────────────┴──────────────────────────────────────────────┘
 
-  A change to a ConfigMap does not restart the pods:
+  Αλλαγή σε ConfigMap δεν ξαναξεκινάει τα pods:
   kubectl rollout restart deploy/web
 
-6. Security and network
-═══════════════════════
+6. Ασφάλεια και δίκτυο
+══════════════════════
 
 ┌────────────────────┬──────────────────────────────────────────────────┐
-│ What               │ For                                              │
+│ Τι                 │ Για                                              │
 ├────────────────────┼──────────────────────────────────────────────────┤
-│ ServiceAccount     │ the pod's identity towards the API               │
-│ Role, RoleBinding  │ what is allowed, to whom, in one namespace       │
-│ ClusterRole        │ the same, in the whole cluster                   │
-│ NetworkPolicy      │ which pods talk to which. Without one: all to    │
-│                    │ all. Needs a CNI that supports it                │
+│ ServiceAccount     │ η ταυτότητα του pod απέναντι στο API             │
+│ Role, RoleBinding  │ τι επιτρέπεται, σε ποιον, σε ένα namespace       │
+│ ClusterRole        │ το ίδιο, σε όλο τον cluster                      │
+│ NetworkPolicy      │ ποια pods μιλάνε με ποια. Χωρίς αυτήν: όλα       │
+│                    │ με όλα. Θέλει CNI που την υποστηρίζει            │
 │ securityContext    │ runAsNonRoot: true, readOnlyRootFilesystem       │
 └────────────────────┴──────────────────────────────────────────────────┘
 
   kubectl auth can-i create pods --as=system:serviceaccount:shop:web
 
-7. States you will see
-══════════════════════
+7. Καταστάσεις που θα δεις
+══════════════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Status               │ Usually                                        │
+│ Status               │ Συνήθως                                        │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ Pending              │ fits on no node, or waits for a PVC            │
-│ ContainerCreating    │ pulling the image, or a Secret/ConfigMap is    │
-│                      │ missing                                        │
-│ ImagePullBackOff     │ wrong name or tag, or a private registry       │
-│                      │ without imagePullSecrets                       │
-│ CrashLoopBackOff     │ the application crashes: kubectl logs -p       │
-│ OOMKilled            │ went over the memory limit                     │
-│ Running, 0/1 Ready   │ the readinessProbe fails                       │
+│ Pending              │ δεν χωράει σε κανένα node, ή περιμένει PVC     │
+│ ContainerCreating    │ κατεβάζει image, ή λείπει Secret/ConfigMap     │
+│ ImagePullBackOff     │ λάθος όνομα ή tag, ή private registry          │
+│                      │ χωρίς imagePullSecrets                         │
+│ CrashLoopBackOff     │ η εφαρμογή σκάει: kubectl logs -p              │
+│ OOMKilled            │ πέρασε το limit της μνήμης                     │
+│ Running, 0/1 Ready   │ αποτυγχάνει το readinessProbe                  │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  Debug step by step:  kubectlRules §5
+  Debug βήμα βήμα:  kubectlRules §5
 
-8. More
-═══════
+8. Περισσότερα
+══════════════
 
   kubernetes.io/docs/concepts | kubectl explain deploy.spec
   Kubernetes Up & Running (Burns, Beda, Hightower)

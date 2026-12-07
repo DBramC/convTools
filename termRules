@@ -1,86 +1,86 @@
-TERMINAL · everything
-Keys: termkeys
+TERMINAL · όλα
+Πλήκτρα: termkeys
 
-  Emacs mode: the same keys work in zsh, bash, python, psql, mysql,
-  and in every program with readline.
+  Emacs mode: τα ίδια πλήκτρα δουλεύουν σε zsh, bash, python, psql,
+  mysql, και σε κάθε πρόγραμμα με readline.
 
-1. Moving
+1. Κίνηση
 ═════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Keys                 │ Where                                          │
+│ Πλήκτρα              │ Πού                                            │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ Ctrl+a / Ctrl+e      │ start / end of the line (and Home / End)       │
-│ Ctrl+b / Ctrl+f      │ one character back / forward                   │
-│ Alt+b / Alt+f        │ one word back / forward                        │
-│ Ctrl+← / Ctrl+→      │ the same, with the arrows                      │
-│ Ctrl+x Ctrl+x        │ go where you were, and back                    │
-│ Ctrl+x Ctrl+b        │ to the matching bracket                        │
+│ Ctrl+a / Ctrl+e      │ αρχή / τέλος γραμμής (και Home / End)          │
+│ Ctrl+b / Ctrl+f      │ ένα γράμμα πίσω / μπρος                        │
+│ Alt+b / Alt+f        │ μία λέξη πίσω / μπρος                          │
+│ Ctrl+← / Ctrl+→      │ το ίδιο, με τα βελάκια                         │
+│ Ctrl+x Ctrl+x        │ πήγαινε εκεί που ήσουν και πίσω                │
+│ Ctrl+x Ctrl+b        │ στην αγκύλη που ταιριάζει                      │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-2. Deleting and changing
-════════════════════════
+2. Σβήσιμο και αλλαγές
+══════════════════════
 
-  What Ctrl+w/u/k or Alt+d deletes goes to the kill ring: Ctrl+y puts
-  it back, and right after it Alt+y brings the previous one.
+  Ό,τι σβήνει με Ctrl+w/u/k ή Alt+d πάει στο kill ring: Ctrl+y το
+  ξαναβάζει, και αμέσως μετά Alt+y φέρνει το προηγούμενο.
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Keys                 │ What it does                                   │
+│ Πλήκτρα              │ Τι κάνει                                       │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ Ctrl+h / Ctrl+d      │ delete a character back / forward              │
-│ Ctrl+w / Alt+⌫       │ delete a word back (/ splits words)            │
-│ Alt+d / Ctrl+Delete  │ delete a word forward                          │
-│ Ctrl+u / Ctrl+k      │ delete to the start / to the end               │
-│ Ctrl+x Ctrl+k        │ delete the whole line                          │
-│ Ctrl+y / Alt+y       │ paste / the previous deleted text              │
-│ Ctrl+t               │ swap the two characters                        │
-│ Alt+u / Alt+c        │ word in CAPITALS / Capitalized                 │
+│ Ctrl+h / Ctrl+d      │ σβήσε γράμμα πίσω / μπρος                      │
+│ Ctrl+w / Alt+⌫       │ σβήσε λέξη πίσω (το / χωρίζει λέξεις)          │
+│ Alt+d / Ctrl+Delete  │ σβήσε λέξη μπρος                               │
+│ Ctrl+u / Ctrl+k      │ σβήσε ως την αρχή / ως το τέλος                │
+│ Ctrl+x Ctrl+k        │ σβήσε όλη τη γραμμή                            │
+│ Ctrl+y / Alt+y       │ επικόλληση / το προηγούμενο σβησμένο           │
+│ Ctrl+t               │ αντάλλαξε τα δύο γράμματα                      │
+│ Alt+u / Alt+c        │ λέξη σε ΚΕΦΑΛΑΙΑ / Πρώτο κεφαλαίο              │
 │ Ctrl+_               │ undo                                           │
-│ Ctrl+x Ctrl+e        │ in $EDITOR, save = it runs (bash, Oh My Zsh)   │
-│ Alt+q                │ put the line aside, write another one first,   │
-│                      │ then it comes back by itself                   │
+│ Ctrl+x Ctrl+e        │ στον $EDITOR, σώσε = τρέχει (bash, Oh My Zsh)  │
+│ Alt+q                │ κράτα τη γραμμή στην άκρη, γράψε άλλη πρώτα,   │
+│                      │ μετά γυρίζει μόνη της                          │
 └──────────────────────┴────────────────────────────────────────────────┘
 
 3. History
 ══════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Keys / command       │ What it does                                   │
+│ Πλήκτρα / εντολή     │ Τι κάνει                                       │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ ↑ / ↓                │ previous / next command                        │
-│ Ctrl+r               │ search backwards, Ctrl+r again = older         │
-│ Ctrl+s               │ search forwards                                │
-│ Ctrl+g               │ cancel the search                              │
-│ Alt+.                │ the last argument, Alt+. again = older         │
-│ !!                   │ the last command again (sudo !!)               │
-│ !$  /  !*            │ the last argument / all the arguments          │
-│ !42  /  !git         │ command 42 / the last one that began with git  │
-│ ^old^new             │ the last command with old → new                │
-│ history | grep x     │ find an old command                            │
-│  command (a space)   │ with a space in front it stays out of history  │
+│ ↑ / ↓                │ προηγούμενη / επόμενη εντολή                   │
+│ Ctrl+r               │ ψάξε προς τα πίσω, ξανά Ctrl+r = παλαιότερο    │
+│ Ctrl+s               │ ψάξε προς τα μπρος                             │
+│ Ctrl+g               │ ακύρωσε την αναζήτηση                          │
+│ Alt+.                │ τελευταίο όρισμα, ξανά Alt+. = πιο παλιό       │
+│ !!                   │ ξανά η τελευταία εντολή (sudo !!)              │
+│ !$  /  !*            │ τελευταίο όρισμα / όλα τα ορίσματα             │
+│ !42  /  !git         │ η εντολή 42 / η τελευταία που ξεκίνησε με git  │
+│ ^old^new             │ η τελευταία εντολή με old → new                │
+│ history | grep x     │ βρες μια παλιά εντολή                          │
+│  εντολή (με κενό)    │ με κενό μπροστά δεν μπαίνει στο history        │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  With Space, !! and !$ turn into the real command before the Enter.
+  Με το Space το !! και το !$ γίνονται η κανονική εντολή πριν το Enter.
 
-4. Running commands (jobs)
-══════════════════════════
+4. Εντολές που τρέχουν (jobs)
+═════════════════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Keys / command       │ What it does                                   │
+│ Πλήκτρα / εντολή     │ Τι κάνει                                       │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ Ctrl+c               │ stop (SIGINT)                                  │
-│ Ctrl+\               │ stop by force (SIGQUIT)                        │
-│ Ctrl+z               │ freeze, and back to the prompt                 │
-│ fg / bg              │ go on in front / in the background             │
-│ command &            │ run in the background right away               │
-│ jobs / kill %1       │ what runs / stop job 1                         │
-│ disown               │ so it does not stop when the terminal closes   │
-│ Ctrl+d               │ end of input / exit on an empty line           │
-│ Ctrl+l               │ clear the screen                               │
+│ Ctrl+c               │ σταμάτα (SIGINT)                               │
+│ Ctrl+\               │ σταμάτα με το ζόρι (SIGQUIT)                   │
+│ Ctrl+z               │ πάγωσε και γύρνα στο prompt                    │
+│ fg / bg              │ συνέχισε μπροστά / στο παρασκήνιο              │
+│ εντολή &             │ τρέξε κατευθείαν στο παρασκήνιο                │
+│ jobs / kill %1       │ τι τρέχει / σταμάτα το job 1                   │
+│ disown               │ να μη σταματήσει όταν κλείσει το terminal      │
+│ Ctrl+d               │ τέλος input / έξοδος σε άδεια γραμμή           │
+│ Ctrl+l               │ καθάρισε την οθόνη                             │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-5. More
-═══════
+5. Περισσότερα
+══════════════
 
-  man zshzle (zsh's keys) | man readline (bash's)
-  bindkey (zsh) | bind -P (bash): all the keys that work right now
+  man zshzle (τα πλήκτρα του zsh) | man readline (του bash)
+  bindkey (zsh) | bind -P (bash): όλα τα πλήκτρα που ισχύουν τώρα

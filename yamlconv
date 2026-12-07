@@ -1,34 +1,34 @@
-YAML · what to know
+YAML · ό,τι πρέπει να ξέρεις
 
-  Everything: yamlRules
-  The language of Kubernetes, compose, Ansible, GitHub Actions, Helm.
+  Όλα: yamlRules
+  Η γλώσσα των Kubernetes, compose, Ansible, GitHub Actions, Helm.
 
-  app:                       # map: key: value
-    name: shop               # indent with spaces, NEVER tabs
-    replicas: 2              # a number
-    debug: false             # a boolean
-    ports:                   # a list: every item with -
+  app:                       # map: κλειδί: τιμή
+    name: shop               # εσοχή με κενά, ΠΟΤΕ tabs
+    replicas: 2              # αριθμός
+    debug: false             # boolean
+    ports:                   # λίστα: κάθε στοιχείο με -
       - 80
       - 443
-    env:                     # a list of maps
+    env:                     # λίστα από maps
       - name: DB_HOST
         value: db
-    tags: [web, prod]        # a list on one line
-    labels: {app: shop}      # a map on one line
-    script: |                # text over many lines, as it is
+    tags: [web, prod]        # λίστα σε μία γραμμή
+    labels: {app: shop}      # map σε μία γραμμή
+    script: |                # κείμενο σε πολλές γραμμές, όπως είναι
       echo one
       echo two
-  ---                        # a new document in the same file
+  ---                        # νέο document στο ίδιο αρχείο
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Trap             │ Write                                              │
+│ Παγίδα           │ Γράψε                                              │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ version: 1.10    │ "1.10", or it becomes the number 1.1               │
-│ zip: 01234       │ "01234", or it becomes the octal number 668        │
-│ port: "8080"     │ Kubernetes ports want a number, env a string       │
-│ pass: abc #1     │ "abc #1": ' #' starts a comment                    │
-│ msg: a: b        │ "a: b": ': ' confuses it                           │
-│ country: NO      │ "NO" becomes false in old parsers                  │
+│ version: 1.10    │ "1.10", αλλιώς γίνεται ο αριθμός 1.1               │
+│ zip: 01234       │ "01234", αλλιώς γίνεται οκταδικός αριθμός 668      │
+│ port: "8080"     │ στο Kubernetes ports θέλουν αριθμό, env string     │
+│ pass: abc #1     │ "abc #1": το ' #' ξεκινάει σχόλιο                  │
+│ msg: a: b        │ "a: b": το ': ' μπερδεύει                          │
+│ country: NO      │ "NO" σε παλιούς parsers γίνεται false              │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  Check:  yamllint f.yaml  (apt install yamllint)
+  Έλεγχος:  yamllint f.yaml  (apt install yamllint)

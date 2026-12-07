@@ -1,26 +1,26 @@
-DATABASES · what to know
+ΒΑΣΕΙΣ · ό,τι πρέπει να ξέρεις
 
-  Everything: dbRules | See also: secretsconv
-  What must stay when the container is deleted.
+  Όλα: dbRules | Δες και: secretsconv
+  Ό,τι πρέπει να μείνει όταν σβήσει το container.
 
 ┌────────────────┬───────┬──────────────────────────────────────────────┐
-│ Database       │ Port  │ For                                          │
+│ Βάση           │ Port  │ Για                                          │
 ├────────────────┼───────┼──────────────────────────────────────────────┤
-│ PostgreSQL     │ 5432  │ relational, the usual choice                 │
-│ MySQL, MariaDB │ 3306  │ relational                                   │
-│ Redis          │ 6379  │ key-value in memory: cache, sessions         │
-│ MongoDB        │ 27017 │ JSON documents                               │
-│ SQLite         │       │ one file, no server: tests                   │
+│ PostgreSQL     │ 5432  │ σχεσιακή, η συνηθισμένη επιλογή              │
+│ MySQL, MariaDB │ 3306  │ σχεσιακή                                     │
+│ Redis          │ 6379  │ key-value στη μνήμη: cache, sessions         │
+│ MongoDB        │ 27017 │ έγγραφα JSON                                 │
+│ SQLite         │       │ ένα αρχείο, χωρίς server: tests              │
 └────────────────┴───────┴──────────────────────────────────────────────┘
 
-  postgresql://user:pass@db:5432/shop        or JDBC:
-  jdbc:postgresql://db:5432/shop             (user, pass apart)
+  postgresql://user:pass@db:5432/shop        ή JDBC:
+  jdbc:postgresql://db:5432/shop             (user, pass χωριστά)
 
-  Docker:  without your own volume, a new container = an empty database
+  Docker:  χωρίς δικό σου volume, νέο container = άδεια βάση
     docker run -d --name db -e POSTGRES_PASSWORD=… \
       -v pgdata:/var/lib/postgresql/data -p 5432:5432 postgres:17
-  Kubernetes:  StatefulSet + PVC, or a managed database (RDS, Azure DB)
+  Kubernetes:  StatefulSet + PVC, ή managed βάση (RDS, Azure DB)
 
-  A backup you never tried to restore is not a backup.
-  Schema changes with migrations (Flyway, Liquibase), never by hand.
-  UPDATE and DELETE without WHERE = the whole table!
+  Backup που δεν δοκίμασες να κάνεις restore δεν είναι backup.
+  Αλλαγές στο schema με migrations (Flyway, Liquibase), όχι με το χέρι.
+  UPDATE και DELETE χωρίς WHERE = όλος ο πίνακας!

@@ -1,122 +1,122 @@
-TLS · everything
-Commands: tlsref | Knowledge: tlsconv | See also: httpRules
+TLS · όλα
+Εντολές: tlsref | Γνώση: tlsconv | Δες και: httpRules
 
-1. What it does
-═══════════════
+1. Τι κάνει
+═══════════
 
-  1. Encryption: nobody in between can read.
-  2. Integrity: nobody in between can change.
-  3. Identity: the server proves it is shop.example.com.
+  1. Κρυπτογράφηση: κανείς στη μέση δεν διαβάζει.
+  2. Ακεραιότητα: κανείς στη μέση δεν αλλάζει.
+  3. Ταυτότητα: ο server αποδεικνύει ότι είναι το shop.example.com.
 
-  Two keys:  what the public one locks, only the private one opens.
-  The certificate is the public key, with the names, and the signature
-  of a CA that says "I checked this".
+  Δύο κλειδιά:  ό,τι κλειδώνει το δημόσιο, το ανοίγει μόνο το ιδιωτικό.
+  Το certificate είναι το δημόσιο κλειδί, μαζί με τα ονόματα, και την
+  υπογραφή μιας CA που λέει «το επιβεβαίωσα».
 
-2. The connection (TLS 1.3, simply)
-═══════════════════════════════════
+2. Η σύνδεση (TLS 1.3, απλά)
+════════════════════════════
 
-  client ──ClientHello: versions, SNI = shop.example.com──▶ server
+  client ──ClientHello: εκδόσεις, SNI = shop.example.com──▶ server
   client ◀──ServerHello + certificate + chain─────────────  server
-  client:  checks the signature, the name (SAN), expiry, chain to a root
-  then:    a shared key, and everything encrypted
+  client:  ελέγχει υπογραφή, όνομα (SAN), λήξη, chain ως root που ξέρει
+  μετά:    κοινό κλειδί, και όλα κρυπτογραφημένα
 
-  SNI: the name goes before the encryption, so that one IP can have
-  many sites. That is why openssl needs -servername.
+  SNI: το όνομα πάει πριν την κρυπτογράφηση, ώστε μία IP να έχει
+  πολλά sites. Γι' αυτό το openssl θέλει -servername.
 
 3. Certificate
 ══════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Field            │ What it is                                         │
+│ Πεδίο            │ Τι είναι                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ Subject / CN     │ an old name field; browsers look at the SAN        │
-│ SAN              │ all the names: shop.example.com, *.example.com     │
-│ Issuer           │ which CA signed it                                 │
-│ Not Before/After │ from when until when it is valid                   │
-│ Key Usage        │ what it may do: server, client, sign as a CA       │
+│ Subject / CN     │ παλιό πεδίο ονόματος· οι browsers κοιτάνε το SAN   │
+│ SAN              │ όλα τα ονόματα: shop.example.com, *.example.com    │
+│ Issuer           │ ποια CA το υπέγραψε                                │
+│ Not Before/After │ από πότε ως πότε ισχύει                            │
+│ Key Usage        │ για τι επιτρέπεται: server, client, υπογραφή CA    │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  *.example.com covers shop.example.com, not example.com, nor
-  a.b.example.com.
+  Το *.example.com καλύπτει το shop.example.com, όχι το example.com
+  ούτε το a.b.example.com.
 
-  Chain:  the server sends its own AND the intermediates. The client
-  already has the root (/etc/ssl/certs). Without the intermediate, the
-  browser may work and curl not.
+  Chain:  ο server στέλνει το δικό του ΚΑΙ τα intermediate. Το root
+  το έχει ήδη ο client (/etc/ssl/certs). Χωρίς intermediate, ο
+  browser μπορεί να δουλεύει και το curl όχι.
 
-4. Files
-════════
+4. Αρχεία
+═════════
 
 ┌──────────────┬────────────────────────────────────────────────────────┐
-│ Format       │ What it is                                             │
+│ Μορφή        │ Τι είναι                                               │
 ├──────────────┼────────────────────────────────────────────────────────┤
-│ .pem / .crt  │ text with -----BEGIN CERTIFICATE-----                  │
-│ .key         │ the private key, PEM. chmod 600                        │
-│ fullchain    │ cert + intermediates together: give this to the server │
-│ .csr         │ a request to a CA: public key + names                  │
-│ .der         │ the same in binary form                                │
-│ .pfx / .p12  │ cert + key in one file with a password (Windows, Java) │
-│ .jks         │ Java's keystore                                        │
+│ .pem / .crt  │ κείμενο με -----BEGIN CERTIFICATE-----                 │
+│ .key         │ το ιδιωτικό κλειδί, PEM. chmod 600                     │
+│ fullchain    │ cert + intermediates μαζί: αυτό δίνεις στον server     │
+│ .csr         │ αίτηση προς CA: δημόσιο κλειδί + ονόματα               │
+│ .der         │ το ίδιο σε δυαδική μορφή                               │
+│ .pfx / .p12  │ cert + key σε ένα αρχείο με κωδικό (Windows, Java)     │
+│ .jks         │ keystore της Java                                      │
 └──────────────┴────────────────────────────────────────────────────────┘
 
   openssl x509 -in c.der -inform der -out c.pem          DER → PEM
   openssl pkcs12 -in c.pfx -out all.pem -nodes           PFX → PEM
 
-5. How a certificate is issued
+5. Πώς βγαίνει ένα certificate
 ══════════════════════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Way              │ When                                               │
+│ Τρόπος           │ Πότε                                               │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ Let's Encrypt    │ a public site. ACME: you prove you control the     │
-│ (certbot)        │ domain: HTTP-01 (a file on :80) or DNS-01 (TXT)    │
-│ cert-manager     │ Kubernetes: an Issuer + an annotation on the       │
-│                  │ Ingress, and it renews by itself                   │
-│ cloud            │ AWS ACM, Azure Key Vault: on the load balancer     │
-│ my own CA        │ internal systems, mTLS between services            │
-│ self-signed      │ local tests only                                   │
+│ Let's Encrypt    │ δημόσιο site. ACME: αποδεικνύεις ότι ελέγχεις το   │
+│ (certbot)        │ domain με HTTP-01 (αρχείο στο :80) ή DNS-01 (TXT)  │
+│ cert-manager     │ Kubernetes: Issuer + annotation στο Ingress, και   │
+│                  │ ανανεώνει μόνο του                                 │
+│ cloud            │ AWS ACM, Azure Key Vault: στον load balancer       │
+│ δική μου CA      │ εσωτερικά συστήματα, mTLS ανάμεσα σε services      │
+│ self-signed      │ μόνο τοπικές δοκιμές                               │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  A wildcard (*.example.com) from Let's Encrypt needs DNS-01.
+  Wildcard (*.example.com) από Let's Encrypt θέλει DNS-01.
 
-6. Where TLS ends
-═════════════════
+6. Πού τελειώνει το TLS
+═══════════════════════
 
-  termination  at the load balancer / ingress; HTTP inside. The simplest.
-  re-encrypt   the ingress opens TLS again towards the pod.
-  passthrough  the ingress does not open it; the pod has the certificate.
-  mTLS         the client shows a certificate too. A service mesh (Istio,
-               Linkerd) does it automatically between pods.
+  termination  στον load balancer / ingress· μέσα HTTP. Το πιο απλό.
+  re-encrypt   ο ingress ξανανοίγει TLS προς το pod.
+  passthrough  ο ingress δεν το ανοίγει· το pod έχει το certificate.
+  mTLS         και ο client δείχνει certificate. Service mesh (Istio,
+               Linkerd) το κάνει αυτόματα ανάμεσα σε pods.
 
-7. Versions
+7. Εκδόσεις
 ═══════════
 
-  TLS 1.3   today's, faster
-  TLS 1.2   still accepted
-  ≤ 1.1, SSL   off: if something asks for them, it is very old
-  HSTS      a header that tells the browser "only https here"
+  TLS 1.3   το σημερινό, πιο γρήγορο
+  TLS 1.2   δεκτό ακόμα
+  ≤ 1.1, SSL   κλειστά: αν τα ζητάει κάτι, είναι πολύ παλιό
+  HSTS      header που λέει στον browser «μόνο https εδώ»
 
-8. Errors
-═════════
+8. Λάθη
+═══════
 
 ┌────────────────────────────┬──────────────────────────────────────────┐
-│ Message                    │ Usually                                  │
+│ Μήνυμα                     │ Συνήθως                                  │
 ├────────────────────────────┼──────────────────────────────────────────┤
-│ certificate has expired    │ not renewed: certbot / cert-manager      │
-│ hostname mismatch          │ the name is not in the SAN               │
-│ unable to get local issuer │ the intermediate is missing (fullchain), │
-│                            │ or an internal CA the client lacks       │
-│ self-signed certificate    │ a test cert, or TLS inspection           │
-│ not yet valid              │ wrong time on the machine: timedatectl   │
-│ wrong version number       │ TLS on a port without TLS: http on 443,  │
-│                            │ or https on 80                           │
+│ certificate has expired    │ δεν ανανεώθηκε: certbot / cert-manager   │
+│ hostname mismatch          │ το όνομα δεν είναι στο SAN               │
+│ unable to get local issuer │ λείπει το intermediate (fullchain), ή    │
+│                            │ εσωτερική CA που δεν ξέρει ο client      │
+│ self-signed certificate    │ δοκιμαστικό, ή TLS inspection στο δίκτυο │
+│ not yet valid              │ λάθος ώρα στο μηχάνημα: timedatectl      │
+│ wrong version number       │ TLS σε port χωρίς TLS: http στο 443,     │
+│                            │ ή https στο 80                           │
 └────────────────────────────┴──────────────────────────────────────────┘
 
-  An internal CA on Debian:  cp ca.crt /usr/local/share/ca-certificates/
-  and  sudo update-ca-certificates
+  Εσωτερική CA στο Debian:  cp ca.crt /usr/local/share/ca-certificates/
+  και  sudo update-ca-certificates
 
-9. More
-═══════
+9. Περισσότερα
+══════════════
 
   man openssl-s_client | man openssl-x509
   letsencrypt.org/docs | cert-manager.io/docs
-  Test a public site: ssllabs.com/ssltest
+  Δοκιμή δημόσιου site: ssllabs.com/ssltest

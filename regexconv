@@ -1,27 +1,27 @@
-REGEX · what to know
+REGEX · ό,τι πρέπει να ξέρεις
 
-  Everything: regexRules | See also: bashref
-  Patterns for text: grep, sed, awk, logs, validation.
+  Όλα: regexRules | Δες και: bashref
+  Μοτίβα για κείμενο: grep, sed, awk, logs, validation.
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Symbol           │ Matches                                            │
+│ Σύμβολο          │ Ταιριάζει                                          │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ .                │ any one character                                  │
-│ ^  /  $          │ start / end of the line                            │
-│ *  +  ?          │ 0 or more / 1 or more / 0 or 1                     │
-│ {3}  {2,5}       │ exactly 3 / from 2 to 5                            │
-│ [abc] [a-z]      │ one of these | [^0-9] = not a digit                │
-│ \d \w \s         │ digit / letter-digit-_ / space (not in plain       │
-│                  │ grep -E)                                           │
-│ a|b              │ a or b                                             │
-│ ( )              │ group: (ab)+ , and keeps the piece for \1          │
-│ \.  \*           │ the character itself                               │
+│ .                │ ένας οποιοσδήποτε χαρακτήρας                       │
+│ ^  /  $          │ αρχή / τέλος γραμμής                               │
+│ *  +  ?          │ 0 ή περισσότερα / 1 ή περισσότερα / 0 ή 1          │
+│ {3}  {2,5}       │ ακριβώς 3 / από 2 ως 5                             │
+│ [abc] [a-z]      │ ένας από αυτούς | [^0-9] = όχι ψηφίο               │
+│ \d \w \s         │ ψηφίο / γράμμα-ψηφίο-_ / κενό (όχι στο απλό grep   │
+│                  │ -E)                                                │
+│ a|b              │ a ή b                                              │
+│ ( )              │ ομάδα: (ab)+ , και κρατάει το κομμάτι για \1       │
+│ \.  \*           │ ο ίδιος ο χαρακτήρας                               │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  grep -E 'ERROR|WARN' app.log              one of the two
-  grep -Eo '[0-9]{1,3}(\.[0-9]{1,3}){3}' f  only the IPs
-  grep -P '\d+ms' f                         with \d (Perl regex)
-  sed -E 's/v([0-9]+)/version \1/' f        replace, with a group
-  [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]   a check in bash
+  grep -E 'ERROR|WARN' app.log              ένα από τα δύο
+  grep -Eo '[0-9]{1,3}(\.[0-9]{1,3}){3}' f  μόνο οι IP
+  grep -P '\d+ms' f                         με \d (Perl regex)
+  sed -E 's/v([0-9]+)/version \1/' f        αντικατάσταση με ομάδα
+  [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]   έλεγχος στο bash
 
-  Always -E (grep, sed) and single quotes.  Try it:  regex101.com
+  Πάντα -E (grep, sed) και μονά εισαγωγικά.  Δοκιμή:  regex101.com

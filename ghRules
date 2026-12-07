@@ -1,80 +1,80 @@
-GH · everything
-Commands: ghref | See also: gitRules
+GH · όλα
+Εντολές: ghref | Δες και: gitRules
 
-1. Signing in
-═════════════
+1. Σύνδεση
+══════════
 
-  gh auth login                  browser or token, HTTPS or SSH
-  gh auth status                 which account, which scopes
-  gh auth refresh -s workflow    add a permission (e.g. for workflows)
-  gh auth setup-git              git uses gh's login
-  Inside a repo, gh knows by itself which repo it is.
-  Elsewhere:  -R alice/repo
+  gh auth login                  browser ή token, HTTPS ή SSH
+  gh auth status                 με ποιον λογαριασμό, ποια scopes
+  gh auth refresh -s workflow    πρόσθεσε δικαίωμα (π.χ. για workflows)
+  gh auth setup-git              το git χρησιμοποιεί το login του gh
+  Μέσα σε repo, το gh ξέρει μόνο του ποιο repo είναι.
+  Αλλού:  -R user/repo
 
 2. Repos
 ════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ gh repo create app --public \    │ a new repo + clone                 │
+│ gh repo create app --public \    │ νέο repo + clone                   │
 │   --clone                        │                                    │
-│ gh repo create --source . \      │ upload an existing folder          │
+│ gh repo create --source . \      │ ανέβασε έναν υπάρχοντα φάκελο      │
 │   --private --push               │                                    │
-│ gh repo fork alice/repo --clone  │ fork and clone                     │
-│ gh repo view --web               │ in the browser                     │
-│ gh repo list alice               │ the repos of a user                │
-│ gh repo sync                     │ fork: get the original's changes   │
+│ gh repo fork user/repo --clone   │ fork και clone                     │
+│ gh repo view --web               │ στον browser                       │
+│ gh repo list user                │ τα repos ενός χρήστη               │
+│ gh repo sync                     │ fork: φέρε τις αλλαγές του αρχικού │
 └──────────────────────────────────┴────────────────────────────────────┘
 
 3. Pull requests
 ════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ gh pr create --fill              │ title and text from the commits    │
-│ gh pr create --draft --base dev  │ a draft, to another branch         │
-│ gh pr list --author @me          │ mine                               │
-│ gh pr status                     │ the PRs that concern me            │
-│ gh pr view 12 --comments         │ with the comments                  │
-│ gh pr diff 12                    │ the changes                        │
-│ gh pr checkout 12                │ the PR's branch locally            │
-│ gh pr checks 12 --watch          │ wait for the checks to finish      │
-│ gh pr review 12 --approve        │ approve (-r changes, -c comment)   │
-│ gh pr merge 12 --squash -d       │ merge and delete the branch        │
-│ gh pr ready 12                   │ from draft to ready                │
+│ gh pr create --fill              │ τίτλος και κείμενο από τα commits  │
+│ gh pr create --draft --base dev  │ draft, προς άλλο branch            │
+│ gh pr list --author @me          │ τα δικά μου                        │
+│ gh pr status                     │ τα PRs που με αφορούν              │
+│ gh pr view 12 --comments         │ με τα σχόλια                       │
+│ gh pr diff 12                    │ οι αλλαγές                         │
+│ gh pr checkout 12                │ το branch του PR τοπικά            │
+│ gh pr checks 12 --watch          │ περίμενε να τελειώσουν τα checks   │
+│ gh pr review 12 --approve        │ έγκριση (-r αλλαγές, -c σχόλιο)    │
+│ gh pr merge 12 --squash -d       │ merge και σβήσε το branch          │
+│ gh pr ready 12                   │ από draft σε έτοιμο                │
 └──────────────────────────────────┴────────────────────────────────────┘
 
 4. Actions
 ══════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ gh run list -w ci.yml            │ the runs of one workflow           │
-│ gh run watch                     │ choose a run and watch it live     │
-│ gh run view 123 --log-failed     │ only the logs that failed          │
-│ gh run rerun 123 --failed        │ again, only the failed jobs        │
-│ gh workflow list                 │ the workflows                      │
-│ gh workflow run deploy.yml \     │ run a workflow with                │
-│   -f env=prod                    │ workflow_dispatch and inputs       │
-│ gh run download 123              │ download the artifacts             │
+│ gh run list -w ci.yml            │ τα runs ενός workflow              │
+│ gh run watch                     │ διάλεξε run και δες το ζωντανά     │
+│ gh run view 123 --log-failed     │ μόνο τα logs που απέτυχαν          │
+│ gh run rerun 123 --failed        │ ξανά μόνο τα jobs που απέτυχαν     │
+│ gh workflow list                 │ τα workflows                       │
+│ gh workflow run deploy.yml \     │ τρέξε workflow με                  │
+│   -f env=prod                    │ workflow_dispatch και inputs       │
+│ gh run download 123              │ κατέβασε τα artifacts              │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-5. Secrets and variables
+5. Secrets και variables
 ════════════════════════
 
-  gh secret set DB_PASSWORD                  asks for it: not in history
-  gh secret set KUBECONFIG < ~/.kube/config  from a file
-  gh secret list                             only the names, never the values
-  gh variable set ENV --body prod            settings that are not secret
-  --env prod                                 to an environment, not the repo
+  gh secret set DB_PASSWORD                  ρωτάει την τιμή: όχι στο history
+  gh secret set KUBECONFIG < ~/.kube/config  από αρχείο
+  gh secret list                             μόνο τα ονόματα, ποτέ οι τιμές
+  gh variable set ENV --body prod            μη μυστικές ρυθμίσεις
+  --env prod                                 σε environment, όχι όλο το repo
 
 6. Issues, releases
 ═══════════════════
 
-  gh issue create -t "Title" -b "Text" -l bug
+  gh issue create -t "Τίτλος" -b "Κείμενο" -l bug
   gh issue list -l bug --state open
   gh issue close 7 -c "Fixed in #12"
   gh release create v1.2.0 --generate-notes ./dist/*
@@ -83,23 +83,23 @@ Commands: ghref | See also: gitRules
 7. gh api
 ═════════
 
-  All of GitHub's REST API, with gh's login:
+  Όλο το REST API του GitHub, με το login του gh:
     gh api repos/{owner}/{repo}/branches --jq '.[].name'
     gh api user --jq .login
     gh api -X POST repos/{owner}/{repo}/issues -f title=x
-  {owner} and {repo} are filled in from the repo I am in.
+  {owner} και {repo} συμπληρώνονται από το repo όπου είμαι.
 
-8. Useful
-═════════
+8. Χρήσιμα
+══════════
 
-  gh browse src/main.go:42           the file at that line, in the browser
+  gh browse src/main.go:42           το αρχείο στη γραμμή, στον browser
   gh search repos kind --language go
   gh gist create f.txt --public
-  gh alias set co 'pr checkout'      my own: gh co 12
-  GH_TOKEN=…                         for CI, instead of gh auth login
+  gh alias set co 'pr checkout'      δικά μου: gh co 12
+  GH_TOKEN=…                         για CI, αντί για gh auth login
 
-9. More
-═══════
+9. Περισσότερα
+══════════════
 
-  gh help <command> | cli.github.com/manual
+  gh help <εντολή> | cli.github.com/manual
   Actions: docs.github.com/actions

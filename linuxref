@@ -1,31 +1,31 @@
-LINUX · commands
+LINUX · εντολές
 
-  Everything: linuxRules | See also: netref, bashref
-  Files, permissions, processes, systemd, logs, disks.
+  Όλα: linuxRules | Δες και: netref, bashref
+  Αρχεία, δικαιώματα, processes, systemd, logs, δίσκοι.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ls -lah                          │ files with permissions and sizes   │
-│ chmod 755 f  /  chmod +x f       │ permissions / executable           │
-│ sudo chown user:group f          │ change the owner                   │
-│ df -h  /  du -sh * | sort -h     │ free disk / what takes space       │
-│ free -h                          │ memory                             │
-│ ps aux | grep java               │ find a process                     │
-│ top  /  htop                     │ who eats CPU and memory            │
-│ kill 1234  /  kill -9 1234       │ stop / by force                    │
+│ ls -lah                          │ αρχεία με δικαιώματα και μεγέθη    │
+│ chmod 755 f  /  chmod +x f       │ δικαιώματα / εκτελέσιμο            │
+│ sudo chown user:group f          │ αλλαγή ιδιοκτήτη                   │
+│ df -h  /  du -sh * | sort -h     │ ελεύθερος δίσκος / τι πιάνει χώρο  │
+│ free -h                          │ μνήμη                              │
+│ ps aux | grep java               │ βρες process                       │
+│ top  /  htop                     │ ποιος τρώει CPU και μνήμη          │
+│ kill 1234  /  kill -9 1234       │ σταμάτα / με το ζόρι               │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ systemctl status docker          │ running? and the latest logs       │
+│ systemctl status docker          │ τρέχει; και τα τελευταία logs      │
 │ sudo systemctl restart docker    │ restart (start, stop, enable)      │
-│ journalctl -u docker -f          │ the logs of a service, live        │
-│ journalctl -p err -b             │ errors since the last boot         │
+│ journalctl -u docker -f          │ logs μιας υπηρεσίας, ζωντανά       │
+│ journalctl -p err -b             │ λάθη από το τελευταίο boot         │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ sudo apt update && sudo apt \    │ update the system                  │
+│ sudo apt update && sudo apt \    │ ενημέρωσε το σύστημα               │
 │   upgrade                        │                                    │
-│ apt search x / apt install x     │ search / install (with sudo)       │
-│ id  /  groups                    │ who I am, in which groups          │
-│ uname -a  /  cat /etc/os-release │ kernel / distribution              │
+│ apt search x / apt install x     │ ψάξε / εγκατέστησε (με sudo)       │
+│ id  /  groups                    │ ποιος είμαι, σε ποια groups        │
+│ uname -a  /  cat /etc/os-release │ kernel / διανομή                   │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  755 = rwx r-x r-x (folders, scripts)   644 = rw- r-- r-- (files)
-  600 = only me (keys, .env)
+  755 = rwx r-x r-x (φάκελοι, scripts)   644 = rw- r-- r-- (αρχεία)
+  600 = μόνο εγώ (κλειδιά, .env)

@@ -1,101 +1,101 @@
-SEMVER · everything
-Knowledge: semverconv | See also: commitRules
+SEMVER · όλα
+Γνώση: semverconv | Δες και: commitRules
 
-1. The rules
-════════════
+1. Οι κανόνες
+═════════════
 
-  MAJOR.MINOR.PATCH, whole numbers only, no leading zeros (not 1.04).
-  A released version never changes: a fix = a new version.
+  MAJOR.MINOR.PATCH, μόνο ακέραιοι, χωρίς μηδενικά μπροστά (1.04 όχι).
+  Μια έκδοση που βγήκε δεν αλλάζει ποτέ: διόρθωση = νέα έκδοση.
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Version              │ What it means                                  │
+│ Έκδοση               │ Τι σημαίνει                                    │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ 1.4.2                │ normal                                         │
-│ 0.3.1                │ early development, anything may change         │
-│ 1.0.0                │ the first stable API                           │
-│ 2.0.0-alpha.1        │ pre-release: before 2.0.0                      │
+│ 1.4.2                │ κανονική                                       │
+│ 0.3.1                │ αρχική ανάπτυξη, όλα μπορεί να αλλάξουν        │
+│ 1.0.0                │ το πρώτο σταθερό API                           │
+│ 2.0.0-alpha.1        │ pre-release: πριν την 2.0.0                    │
 │ 2.0.0-rc.2           │ release candidate                              │
-│ 1.4.2+build.57       │ build metadata: ignored when comparing         │
+│ 1.4.2+build.57       │ build metadata: αγνοείται στη σύγκριση         │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  Order:  1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta < 1.0.0-rc.1 < 1.0.0
-  The v in v1.4.2 is not part of the version, it is a habit of tags.
+  Σειρά:  1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta < 1.0.0-rc.1 < 1.0.0
+  Το v στο v1.4.2 δεν είναι μέρος της έκδοσης, είναι σύμβαση στα tags.
 
-2. What counts as "breaks"
-══════════════════════════
+2. Τι μετράει σαν "σπάει"
+═════════════════════════
 
-  Anything that makes its user change something:
-    you delete or rename an endpoint, field, flag, function
-    a new required field or environment variable
-    another shape of the answer, another behavior for the same input
-    the minimum version of Java, Node, Kubernetes goes up
+  Ό,τι αναγκάζει αυτόν που το χρησιμοποιεί να αλλάξει κάτι:
+    σβήνεις ή μετονομάζεις endpoint, πεδίο, flag, συνάρτηση
+    υποχρεωτικό νέο πεδίο ή μεταβλητή περιβάλλοντος
+    άλλη μορφή στην απάντηση, άλλη συμπεριφορά στο ίδιο input
+    ανεβαίνει η ελάχιστη έκδοση Java, Node, Kubernetes
 
-  Does not break:  a new optional field, a new endpoint, faster
+  Δεν σπάει:  νέο προαιρετικό πεδίο, νέο endpoint, πιο γρήγορο
 
-3. Ranges in dependencies
+3. Ranges στις εξαρτήσεις
 ═════════════════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ I write          │ Takes                                              │
+│ Γράφω            │ Δέχεται                                            │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ 1.4.2            │ only this one                                      │
-│ ^1.4.2           │ >=1.4.2 <2.0.0: no new MAJOR (npm default)         │
-│ ~1.4.2           │ >=1.4.2 <1.5.0: only PATCH                         │
-│ ^0.4.2           │ >=0.4.2 <0.5.0: in 0.x the MINOR breaks            │
-│ >=1.4 <2         │ an explicit range                                  │
-│ * or latest      │ anything: never in production                      │
+│ 1.4.2            │ μόνο αυτή                                          │
+│ ^1.4.2           │ >=1.4.2 <2.0.0: όχι νέο MAJOR (npm default)        │
+│ ~1.4.2           │ >=1.4.2 <1.5.0: μόνο PATCH                         │
+│ ^0.4.2           │ >=0.4.2 <0.5.0: στο 0.x το MINOR σπάει             │
+│ >=1.4 <2         │ ρητό εύρος                                         │
+│ * ή latest       │ οτιδήποτε: ποτέ σε production                      │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  The lock file (package-lock.json, poetry.lock) keeps the exact
-  versions: it goes into git, or every build gets different ones.
-  Maven: no ^ ~, you write the exact version. -SNAPSHOT = in progress.
+  Το lock file (package-lock.json, poetry.lock) κρατάει τις ακριβείς
+  εκδόσεις: μπαίνει στο git, αλλιώς κάθε build παίρνει άλλες.
+  Maven: χωρίς ^ ~, γράφεις ακριβή έκδοση. -SNAPSHOT = υπό ανάπτυξη.
 
-4. From the commits to the version
-══════════════════════════════════
+4. Από τα commits στην έκδοση
+═════════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Commits since the last tag       │ New version from 1.4.2             │
+│ Commits από το τελευταίο tag     │ Νέα έκδοση από 1.4.2               │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ fix:                             │ 1.4.3                              │
-│ feat: (and fix)                  │ 1.5.0                              │
-│ feat!: / BREAKING CHANGE: footer │ 2.0.0                              │
-│ only docs: ci: chore:            │ none, no release needed            │
+│ feat: (και fix)                  │ 1.5.0                              │
+│ feat!: ή footer BREAKING CHANGE: │ 2.0.0                              │
+│ docs: ci: chore: μόνο            │ καμία, δεν χρειάζεται release      │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  Automatic:  semantic-release, release-please (GitHub Action)
-  read the commits, make the version, tag, CHANGELOG, release.
+  Αυτόματα:  semantic-release, release-please (GitHub Action)
+  διαβάζουν τα commits, βγάζουν έκδοση, tag, CHANGELOG, release.
 
-5. Tags and releases
+5. Tags και releases
 ════════════════════
 
-  git tag -a v1.5.0 -m "v1.5.0"      annotated tag: has an author, a date
-  git push origin v1.5.0             tags do not go with git push
-  git describe --tags                where I am relative to the last one
-  git tag -l 'v1.*'                  a list
+  git tag -a v1.5.0 -m "v1.5.0"      annotated tag: έχει συγγραφέα, ημ/νία
+  git push origin v1.5.0             τα tags δεν πάνε με το git push
+  git describe --tags                πού είμαι σε σχέση με το τελευταίο
+  git tag -l 'v1.*'                  λίστα
   gh release create v1.5.0 --generate-notes
 
-  A tag that was pushed is never rewritten: make a new version.
+  Ένα tag που έγινε push δεν το ξαναγράφεις: βγάζεις νέα έκδοση.
 
-6. Docker images and Helm
+6. Docker images και Helm
 ═════════════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Tag                  │ Which                                          │
+│ Tag                  │ Ποιο                                           │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ web:1.5.0            │ exactly this one, never changes                │
-│ web:1.5              │ the latest 1.5.x, it moves                     │
-│ web:1                │ the latest 1.x.y, it moves                     │
-│ web:latest           │ whatever was pushed last: not in prod          │
-│ web:sha-3f9a2c1      │ from a commit: good for dev and staging        │
-│ web@sha256:…         │ the digest: immutable, the safest              │
+│ web:1.5.0            │ ακριβώς αυτή, δεν αλλάζει ποτέ                 │
+│ web:1.5              │ το τελευταίο 1.5.x, μετακινείται               │
+│ web:1                │ το τελευταίο 1.x.y, μετακινείται               │
+│ web:latest           │ ό,τι έγινε push τελευταίο: όχι σε prod         │
+│ web:sha-3f9a2c1      │ από commit: καλό για dev και staging           │
+│ web@sha256:…         │ το digest: αμετάβλητο, το πιο ασφαλές          │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  Helm Chart.yaml:  version = the chart's (semver, required)
-                    appVersion = the application's inside
-  Only the image changes? The chart's version goes up too.
+  Helm Chart.yaml:  version = του chart (semver, υποχρεωτικό)
+                    appVersion = της εφαρμογής μέσα
+  Αλλάζει μόνο το image; Ανεβαίνει και το version του chart.
 
-7. More
-═══════
+7. Περισσότερα
+══════════════
 
-  semver.org | semver.npmjs.com (try ranges)
+  semver.org | semver.npmjs.com (δοκίμασε ranges)
   conventionalcommits.org | github.com/googleapis/release-please

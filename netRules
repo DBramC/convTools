@@ -1,147 +1,145 @@
-NETWORKING · everything
-Commands: netref | Knowledge: netconv
+NETWORKING · όλα
+Εντολές: netref | Γνώση: netconv | Δες και: dnsRules, httpRules, tlsRules
 
-  Per protocol: dnsRules, httpRules, tlsRules.
-
-1. The layers
+1. Τα επίπεδα
 ═════════════
 
-  Every layer stands on the one below. When something does not work,
-  you search from the bottom up.
+  Κάθε επίπεδο πατάει στο από κάτω. Όταν κάτι δεν δουλεύει, ψάχνεις
+  από κάτω προς τα πάνω.
 
 ┌────────┬───────────────┬──────────────────┬───────────────────────────┐
-│ Layer  │ What          │ Example          │ Breaks when               │
+│ Επίπ.  │ Τι            │ Παράδειγμα       │ Χαλάει όταν               │
 ├────────┼───────────────┼──────────────────┼───────────────────────────┤
-│ 2 link │ MAC, switch   │ Ethernet, Wi-Fi  │ cable, Wi-Fi, VLAN        │
-│ 3 net  │ IP, router    │ 10.0.1.15        │ wrong IP, route, gateway  │
-│ 4 tcp  │ ports         │ TCP 443, UDP 53  │ firewall, closed port     │
-│ 7 app  │ protocol      │ HTTP, DNS, SSH   │ wrong config, certificate │
+│ 2 link │ MAC, switch   │ Ethernet, Wi-Fi  │ καλώδιο, Wi-Fi, VLAN      │
+│ 3 net  │ IP, router    │ 10.0.1.15        │ λάθος IP, route, gateway  │
+│ 4 tcp  │ ports         │ TCP 443, UDP 53  │ firewall, κλειστό port    │
+│ 7 app  │ πρωτόκολλο    │ HTTP, DNS, SSH   │ λάθος config, certificate │
 └────────┴───────────────┴──────────────────┴───────────────────────────┘
 
-2. IP and CIDR
+2. IP και CIDR
 ══════════════
 
-  10.0.1.15/24:  the first 24 bits (10.0.1) are the network, the other
-  8 the machine. The same network = they talk directly.
+  10.0.1.15/24:  τα πρώτα 24 bits (10.0.1) είναι το δίκτυο, τα
+  υπόλοιπα 8 το μηχάνημα. Ίδιο δίκτυο = μιλάνε απευθείας.
 
 ┌────────┬──────────┬───────────────────────────────────────────────────┐
-│ CIDR   │ IPs      │ Usually                                           │
+│ CIDR   │ IP       │ Συνήθως                                           │
 ├────────┼──────────┼───────────────────────────────────────────────────┤
-│ /32    │ 1        │ one machine, e.g. in a firewall rule              │
-│ /28    │ 16       │ a small subnet                                    │
-│ /24    │ 256      │ one subnet, e.g. 10.0.1.0 - 10.0.1.255            │
-│ /16    │ 65536    │ a whole VPC                                       │
-│ /8     │ 16 mil.  │ 10.0.0.0/8, all of the private 10.x               │
-│ /0     │ all      │ 0.0.0.0/0 = the whole internet                    │
+│ /32    │ 1        │ ένα μηχάνημα, π.χ. σε κανόνα firewall             │
+│ /28    │ 16       │ μικρό subnet                                      │
+│ /24    │ 256      │ ένα subnet, π.χ. 10.0.1.0 - 10.0.1.255            │
+│ /16    │ 65536    │ ένα VPC ολόκληρο                                  │
+│ /8     │ 16 εκατ. │ 10.0.0.0/8, όλο το ιδιωτικό 10.x                  │
+│ /0     │ όλες     │ 0.0.0.0/0 = όλο το internet                       │
 └────────┴──────────┴───────────────────────────────────────────────────┘
 
-  Every bit fewer doubles it: /23 = 512, /22 = 1024.
-  The first IP is the network and the last the broadcast. Clouds keep
-  more of them (AWS: 5 per subnet).
-  IPv6: 128 bits, e.g. 2001:db8::1, ::1 = localhost.
+  Κάθε bit λιγότερο διπλασιάζει: /23 = 512, /22 = 1024.
+  Η πρώτη IP είναι το δίκτυο και η τελευταία το broadcast. Στο cloud
+  κρατάνε κι άλλες (AWS: 5 ανά subnet).
+  IPv6: 128 bits, π.χ. 2001:db8::1, ::1 = localhost.
 
-3. Routing and NAT
+3. Routing και NAT
 ══════════════════
 
   ip r
-    default via 192.168.1.1 dev wlan0     what I do not know → the router
-    192.168.1.0/24 dev wlan0              my own network, directly
+    default via 192.168.1.1 dev wlan0     ό,τι δεν ξέρω → στον router
+    192.168.1.0/24 dev wlan0              το δικό μου δίκτυο, απευθείας
 
 ┌──────────────┬────────────────────────────────────────────────────────┐
-│ Term         │ What it is                                             │
+│ Λέξη         │ Τι είναι                                               │
 ├──────────────┼────────────────────────────────────────────────────────┤
-│ SNAT / masq. │ I go out to the internet with the router's public IP   │
-│ DNAT         │ port forwarding: what comes to :80 → 10.0.1.15:8080    │
-│ docker -p    │ DNAT from the host's port to the container             │
-│ NAT gateway  │ in the cloud: private subnets go out to the            │
-│              │ internet, but nobody gets in from outside              │
-│ VPN          │ a private network over the internet                    │
+│ SNAT / masq. │ βγαίνω στο internet με τη δημόσια IP του router        │
+│ DNAT         │ port forwarding: ό,τι έρχεται στο :80 → 10.0.1.15:8080 │
+│ docker -p    │ DNAT από το port του host στο container                │
+│ NAT gateway  │ στο cloud: ιδιωτικά subnets βγαίνουν στο internet,     │
+│              │ αλλά από έξω δεν μπαίνει κανείς                        │
+│ VPN          │ ιδιωτικό δίκτυο πάνω από το internet                   │
 └──────────────┴────────────────────────────────────────────────────────┘
 
-4. TCP and UDP
+4. TCP και UDP
 ══════════════
 
-  TCP:  SYN → SYN-ACK → ACK, then the data. It knows if it arrived.
-  UDP:  sends and does not wait. DNS, video, metrics.
+  TCP:  SYN → SYN-ACK → ACK, μετά τα δεδομένα. Ξέρει αν έφτασαν.
+  UDP:  στέλνει και δεν περιμένει. DNS, video, μετρήσεις.
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ What I see           │ What it means                                  │
+│ Τι βλέπω             │ Τι σημαίνει                                    │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ connection refused   │ I reached the machine, nothing listens there   │
-│ timeout              │ lost on the way: firewall, route, wrong IP     │
-│ no route to host     │ I do not know how to get there                 │
-│ LISTEN               │ (ss) waits for connections                     │
-│ ESTABLISHED          │ (ss) an open connection                        │
-│ TIME_WAIT            │ (ss) closed lately, normal                     │
-│ 127.0.0.1:8080       │ (ss) listens only locally: no way from outside │
-│ 0.0.0.0:8080         │ (ss) listens on every interface                │
+│ connection refused   │ έφτασα στο μηχάνημα, κανείς δεν ακούει εκεί    │
+│ timeout              │ χάνεται στον δρόμο: firewall, route, λάθος IP  │
+│ no route to host     │ δεν ξέρω πώς να πάω εκεί                       │
+│ LISTEN               │ (ss) περιμένει συνδέσεις                       │
+│ ESTABLISHED          │ (ss) ανοιχτή σύνδεση                           │
+│ TIME_WAIT            │ (ss) έκλεισε πρόσφατα, φυσιολογικό             │
+│ 127.0.0.1:8080       │ (ss) ακούει μόνο τοπικά: από έξω δεν φτάνεις   │
+│ 0.0.0.0:8080         │ (ss) ακούει σε όλες τις κάρτες                 │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  The most common mistake in containers: the app listens on 127.0.0.1
-  inside the container, so -p does not reach it. It must be 0.0.0.0.
+  Το πιο συχνό λάθος σε containers: η app ακούει στο 127.0.0.1 μέσα
+  στο container, οπότε το -p δεν τη φτάνει. Πρέπει 0.0.0.0.
 
-5. Commands
-═══════════
+5. Εντολές
+══════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ip -br a  /  ip -br l            │ IPs / interfaces, short            │
-│ ip r get 8.8.8.8                 │ where this packet will go out      │
+│ ip -br a  /  ip -br l            │ IP / κάρτες, σύντομα               │
+│ ip r get 8.8.8.8                 │ από πού θα βγει αυτό το πακέτο     │
 │ ss -tulpn                        │ t TCP, u UDP, l listen, p process, │
-│                                  │ n numbers instead of names         │
-│ ss -tn state established         │ the open connections               │
-│ ping -c 3  /  traceroute         │ can I reach it? / which way        │
-│ nc -zv host 22                   │ an open port, no protocol          │
-│ nc -l 9000                       │ listen on 9000, to test            │
-│ curl -v telnet://host:5432       │ the same, if nc is missing         │
-│ nmap -sT -p- host                │ all TCP ports, only on your hosts  │
-│ sudo tcpdump -i any port 53      │ the packets live (apt install)     │
-│ nmcli dev show  /  nmtui         │ NetworkManager settings            │
+│                                  │ n αριθμοί αντί για ονόματα         │
+│ ss -tn state established         │ οι ανοιχτές συνδέσεις              │
+│ ping -c 3  /  traceroute         │ φτάνω; / από πού περνάω            │
+│ nc -zv host 22                   │ ανοιχτό port, χωρίς πρωτόκολλο     │
+│ nc -l 9000                       │ άκου στο 9000, για δοκιμή          │
+│ curl -v telnet://host:5432       │ το ίδιο με curl, αν λείπει το nc   │
+│ nmap -sT -p- host                │ όλα τα TCP ports, μόνο σε δικά σου │
+│ sudo tcpdump -i any port 53      │ τα πακέτα ζωντανά (apt install)    │
+│ nmcli dev show  /  nmtui         │ ρυθμίσεις NetworkManager           │
 └──────────────────────────────────┴────────────────────────────────────┘
 
 6. Firewall
 ═══════════
 
-  Linux:  nftables (iptables is the same thing underneath now).
-    sudo nft list ruleset           all the rules
-    ufw allow 22/tcp                simpler, if it is installed
-  Cloud:  security groups / NSG: rules per VM, everything closed except
-  what you open. Docker writes its own rules and bypasses ufw for the
-  ports with -p.
+  Linux:  nftables (iptables είναι πλέον το ίδιο από κάτω).
+    sudo nft list ruleset           όλοι οι κανόνες
+    ufw allow 22/tcp                πιο απλό, αν είναι εγκατεστημένο
+  Cloud:  security groups / NSG: κανόνες ανά VM, κλειστά όλα εκτός
+  από όσα ανοίξεις. Docker γράφει δικούς του κανόνες και παρακάμπτει
+  το ufw για τα ports με -p.
 
-7. Docker and Kubernetes
+7. Docker και Kubernetes
 ════════════════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ Term             │ What it is                                         │
+│ Λέξη             │ Τι είναι                                           │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ bridge (docker0) │ the containers' private network, 172.17.0.0/16     │
-│ my own network   │ containers find each other by name (127.0.0.11)    │
-│ --network host   │ the container uses the host's network              │
-│ Pod IP           │ every pod has an IP; it changes when remade        │
-│ ClusterIP        │ the Service's fixed IP, only inside the cluster    │
-│ NodePort         │ port 30000-32767 on every node                     │
-│ LoadBalancer     │ a cloud load balancer to the Service               │
-│ Ingress          │ HTTP from outside, by domain and path              │
-│ NetworkPolicy    │ a firewall between pods                            │
-│ CNI              │ the plugin that makes the network: Calico, Cilium  │
+│ bridge (docker0) │ το ιδιωτικό δίκτυο των containers, 172.17.0.0/16   │
+│ δικό μου network │ containers βρίσκονται με το όνομα (DNS 127.0.0.11) │
+│ --network host   │ το container χρησιμοποιεί το δίκτυο του host       │
+│ Pod IP           │ κάθε pod έχει IP, αλλάζει όταν ξαναφτιαχτεί        │
+│ ClusterIP        │ σταθερή IP του Service, μόνο μέσα στον cluster     │
+│ NodePort         │ port 30000-32767 σε κάθε node                      │
+│ LoadBalancer     │ load balancer του cloud προς το Service            │
+│ Ingress          │ HTTP από έξω, ανά domain και path                  │
+│ NetworkPolicy    │ firewall ανάμεσα σε pods                           │
+│ CNI              │ το plugin που φτιάχνει το δίκτυο: Calico, Cilium   │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-8. No connection: in order
-══════════════════════════
+8. Δεν συνδέεται: με τη σειρά
+═════════════════════════════
 
-  1. Does the name resolve?       dig +short host
-  2. Do I reach the IP?           ping, ip r get <ip>, traceroute
-  3. Does the port listen?        nc -zv host port  |  on the server: ss -tlpn
-  4. On the right IP?             0.0.0.0, not 127.0.0.1
-  5. Firewall / security group?   refused or timeout?
-  6. Does it answer right?        curl -v, the application's logs
+  1. Λύνεται το όνομα;           dig +short host
+  2. Φτάνω στην IP;              ping, ip r get <ip>, traceroute
+  3. Ακούει το port;             nc -zv host port  |  στον server: ss -tlpn
+  4. Ακούει στη σωστή IP;        0.0.0.0 και όχι 127.0.0.1
+  5. Firewall / security group;  refused ή timeout;
+  6. Απαντάει σωστά;             curl -v, τα logs της εφαρμογής
 
-9. More
-═══════
+9. Περισσότερα
+══════════════
 
   man ip | man ss | man nc
   Kubernetes: kubernetes.io/docs/concepts/services-networking
   Docker: docs.docker.com/engine/network
-  Book: Kurose & Ross, Computer Networking: A Top-Down Approach
+  Βιβλίο: Kurose & Ross, Computer Networking: A Top-Down Approach

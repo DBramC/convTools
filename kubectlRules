@@ -1,112 +1,112 @@
-KUBECTL · everything
-Commands: kubectlref | See also: k8sRules
+KUBECTL · όλα
+Εντολές: kubectlref | Δες και: k8sRules
 
-1. How it works
-═══════════════
+1. Η λογική
+═══════════
 
-  Deployment ──▶ ReplicaSet ──▶ Pods ◀── Service ◀── Ingress ◀── user
+  Deployment ──▶ ReplicaSet ──▶ Pods ◀── Service ◀── Ingress ◀── χρήστης
                                   ▲
                           ConfigMap, Secret, PVC
 
-  I write in YAML what I want (spec), the cluster makes it true (status).
-  I delete a pod: the Deployment makes another one at once.
+  Γράφω στο YAML τι θέλω (spec), ο cluster το κάνει να ισχύει (status).
+  Σβήνω ένα pod: το Deployment φτιάχνει αμέσως άλλο.
 
-┌─────────────┬────────┬────────────────────────────────────────────────┐
-│ Kind        │ Short  │ What it is                                     │
-├─────────────┼────────┼────────────────────────────────────────────────┤
-│ Pod         │ po     │ one or more containers together, temporary     │
-│ Deployment  │ deploy │ keeps N pods alive, does rolling updates       │
-│ ReplicaSet  │ rs     │ made by the Deployment, I leave it alone       │
-│ Service     │ svc    │ fixed name and IP for pods with same labels    │
-│ Ingress     │ ing    │ HTTP from outside, with domain and path        │
-│ ConfigMap   │ cm     │ settings as env or files                       │
-│ Secret      │ secret │ for passwords: base64, not encryption          │
-│ PVC         │ pvc    │ I ask for a disk that stays when the pod dies  │
-│ Namespace   │ ns     │ a separate space for names, e.g. dev, prod     │
-│ StatefulSet │ sts    │ for databases: a fixed name and disk per pod   │
-│ DaemonSet   │ ds     │ one pod on every node                          │
-│ Job/CronJob │ cj     │ runs once / on a schedule                      │
-│ Node        │ no     │ a machine of the cluster                       │
-└─────────────┴────────┴────────────────────────────────────────────────┘
+┌─────────────┬───────┬─────────────────────────────────────────────────┐
+│ Είδος       │ Short │ Τι είναι                                        │
+├─────────────┼───────┼─────────────────────────────────────────────────┤
+│ Pod         │ po    │ ένα ή περισσότερα containers μαζί, προσωρινό    │
+│ Deployment  │ deploy│ κρατάει N pods ζωντανά, κάνει rolling update    │
+│ ReplicaSet  │ rs    │ το φτιάχνει το Deployment, δεν το πειράζω       │
+│ Service     │ svc   │ σταθερό όνομα και IP για pods με ίδια labels    │
+│ Ingress     │ ing   │ HTTP από έξω, με domain και path                │
+│ ConfigMap   │ cm    │ ρυθμίσεις ως env ή αρχεία                       │
+│ Secret      │ secret│ για κωδικούς: base64, όχι κρυπτογράφηση         │
+│ PVC         │ pvc   │ ζητάω δίσκο που μένει όταν πεθάνει το pod       │
+│ Namespace   │ ns    │ ξεχωριστός χώρος για ονόματα, π.χ. dev, prod    │
+│ StatefulSet │ sts   │ για βάσεις: σταθερό όνομα και δίσκος ανά pod    │
+│ DaemonSet   │ ds    │ ένα pod σε κάθε node                            │
+│ Job/CronJob │ cj    │ τρέχει μία φορά / με πρόγραμμα                  │
+│ Node        │ no    │ μηχάνημα του cluster                            │
+└─────────────┴───────┴─────────────────────────────────────────────────┘
 
-2. Looking
-══════════
+2. Βλέπω
+════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it shows                      │
+│ Εντολή                           │ Τι δείχνει                         │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ kubectl get po,svc,deploy        │ many kinds together                │
-│ kubectl get po -l app=shop       │ only with this label               │
-│ kubectl get po --show-labels     │ with their labels                  │
-│ kubectl get po -w                │ live, until Ctrl+c                 │
-│ kubectl get deploy web -o yaml   │ the whole YAML, as it is now       │
-│ kubectl get po -o jsonpath=\     │ one field, e.g. the IPs            │
+│ kubectl get po,svc,deploy        │ πολλά είδη μαζί                    │
+│ kubectl get po -l app=shop       │ μόνο με αυτό το label              │
+│ kubectl get po --show-labels     │ με τα labels τους                  │
+│ kubectl get po -w                │ ζωντανά, μέχρι Ctrl+c              │
+│ kubectl get deploy web -o yaml   │ όλο το YAML, όπως είναι τώρα       │
+│ kubectl get po -o jsonpath=\     │ ένα πεδίο, π.χ. τα IPs             │
 │   '{.items[*].status.podIP}'     │                                    │
-│ kubectl get endpoints web        │ which pods the service sends to    │
-│ kubectl top po  /  top no        │ CPU and memory (needs metrics)     │
-│ kubectl api-resources            │ all the kinds and the short names  │
-│ kubectl explain deploy.spec      │ the docs of every field            │
+│ kubectl get endpoints web        │ σε ποια pods στέλνει το service    │
+│ kubectl top po  /  top no        │ CPU και μνήμη (θέλει metrics)      │
+│ kubectl api-resources            │ όλα τα είδη και τα short names     │
+│ kubectl explain deploy.spec      │ τεκμηρίωση για κάθε πεδίο          │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-3. Creating and changing
-════════════════════════
+3. Φτιάχνω και αλλάζω
+═════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ kubectl apply -f app.yaml        │ create or update                   │
-│ kubectl apply -f ./k8s/          │ all the YAML of the folder         │
-│ kubectl diff -f app.yaml         │ what will change, before apply     │
-│ kubectl create deploy web \      │ quickly, without a file            │
+│ kubectl apply -f app.yaml        │ φτιάξε ή ενημέρωσε                 │
+│ kubectl apply -f ./k8s/          │ όλα τα YAML του φακέλου            │
+│ kubectl diff -f app.yaml         │ τι θα αλλάξει, πριν το apply       │
+│ kubectl create deploy web \      │ γρήγορα χωρίς αρχείο               │
 │   --image=nginx --replicas=2     │                                    │
-│ kubectl create deploy web \      │ write the YAML to a file, to start │
-│   --image=nginx \                │ without writing it from zero       │
+│ kubectl create deploy web \      │ βγάλε το YAML σε αρχείο, για       │
+│   --image=nginx \                │ αρχή χωρίς να γράψω από το μηδέν   │
 │   --dry-run=client -o yaml > d.y │                                    │
-│ kubectl expose deploy web \      │ make a service for the deployment  │
+│ kubectl expose deploy web \      │ φτιάξε service για το deployment   │
 │   --port=80                      │                                    │
-│ kubectl set image deploy/web \   │ new image version, rolling update  │
+│ kubectl set image deploy/web \   │ νέα έκδοση image, rolling update   │
 │   web=nginx:1.27                 │                                    │
-│ kubectl edit deploy web          │ change it in $EDITOR, save = apply │
-│ kubectl label po web-x env=dev   │ add a label                        │
-│ kubectl delete po web-x          │ delete; the deployment makes a new │
-│ kubectl delete deploy web        │ delete the deployment and its pods │
+│ kubectl edit deploy web          │ αλλαγή στον $EDITOR, σώσε = apply  │
+│ kubectl label po web-x env=dev   │ βάλε label                         │
+│ kubectl delete po web-x          │ σβήσε, το deployment φτιάχνει νέο  │
+│ kubectl delete deploy web        │ σβήσε το deployment και τα pods    │
 └──────────────────────────────────┴────────────────────────────────────┘
 
 4. Rollouts
 ═══════════
 
-  kubectl rollout status deploy/web          wait until it finishes
-  kubectl rollout history deploy/web         the revisions
-  kubectl rollout undo deploy/web            back one
+  kubectl rollout status deploy/web          περίμενε να τελειώσει
+  kubectl rollout history deploy/web         οι εκδόσεις
+  kubectl rollout undo deploy/web            πίσω μία
   kubectl rollout undo deploy/web --to-revision=2
-  kubectl rollout restart deploy/web         new pods, e.g. after a cm change
+  kubectl rollout restart deploy/web         νέα pods, π.χ. μετά από αλλαγή cm
 
-5. Debug: why it does not work
-══════════════════════════════
+5. Debug: γιατί δεν δουλεύει
+════════════════════════════
 
-  Order:  get po → describe po (Events) → logs → logs -p → exec
+  Σειρά:  get po → describe po (Events) → logs → logs -p → exec
 
 ┌────────────────────────┬──────────────────────────────────────────────┐
-│ STATUS                 │ Usually means                                │
+│ STATUS                 │ Συνήθως σημαίνει                             │
 ├────────────────────────┼──────────────────────────────────────────────┤
-│ Pending                │ fits nowhere (requests) or a PVC is missing  │
-│ ImagePullBackOff       │ wrong image name/tag, or a private registry  │
-│ CrashLoopBackOff       │ starts and dies: logs -p                     │
-│ CreateContainerConfig… │ a ConfigMap or Secret is missing             │
-│ OOMKilled              │ went over limits.memory                      │
-│ Running, 0/1 Ready     │ the readinessProbe fails                     │
-│ Service, no endpoints  │ the selector does not match the labels       │
+│ Pending                │ δεν χωράει πουθενά (requests) ή λείπει PVC   │
+│ ImagePullBackOff       │ λάθος όνομα/tag image ή ιδιωτικό registry    │
+│ CrashLoopBackOff       │ ξεκινάει και πεθαίνει: logs -p               │
+│ CreateContainerConfig… │ λείπει ConfigMap ή Secret                    │
+│ OOMKilled              │ ξεπέρασε το limits.memory                    │
+│ Running, 0/1 Ready     │ αποτυγχάνει το readinessProbe                │
+│ Service χωρίς endpoints│ το selector δεν ταιριάζει με τα labels       │
 └────────────────────────┴──────────────────────────────────────────────┘
 
-  kubectl logs web-x -c sidecar             one container of a pod with many
-  kubectl logs deploy/web --all-containers  logs from the deployment
+  kubectl logs web-x -c sidecar             container μέσα σε pod με πολλά
+  kubectl logs deploy/web --all-containers  logs από το deployment
   kubectl run tmp --rm -it --image=busybox -- sh
-                                            a temporary pod for wget, nslookup
-  kubectl debug -it web-x --image=busybox   a debug container next to the pod
-  kubectl port-forward po/web-x 8080:80     try the pod without a service
+                                            προσωρινό pod για wget, nslookup
+  kubectl debug -it web-x --image=busybox   debug container δίπλα στο pod
+  kubectl port-forward po/web-x 8080:80     δοκίμασε το pod χωρίς service
 
-6. The YAML
-═══════════
+6. Το YAML
+══════════
 
   apiVersion: apps/v1
   kind: Deployment
@@ -115,7 +115,7 @@ Commands: kubectlref | See also: k8sRules
   spec:
     replicas: 2
     selector:
-      matchLabels: {app: web}         # the same as the template's labels
+      matchLabels: {app: web}         # ίδιο με τα labels του template
     template:
       metadata:
         labels: {app: web}
@@ -134,22 +134,22 @@ Commands: kubectlref | See also: k8sRules
   metadata:
     name: web
   spec:
-    selector: {app: web}              # finds the pods with this label
+    selector: {app: web}              # βρίσκει τα pods με αυτό το label
     ports: [{port: 80, targetPort: 80}]
 
-  Inside the cluster:  http://web  or  http://web.<namespace>.svc
+  Μέσα στον cluster:  http://web  ή  http://web.<namespace>.svc
 
-7. Contexts and namespaces
+7. Contexts και namespaces
 ══════════════════════════
 
-  kubectl config get-contexts                   which clusters I know
-  kubectl config current-context                which one I am on
-  kubectl config use-context kind-x             switch cluster
+  kubectl config get-contexts                   ποια clusters ξέρω
+  kubectl config current-context                σε ποιο είμαι
+  kubectl config use-context kind-x             άλλαξε cluster
   kubectl config set-context --current --namespace=dev
-  kubectl create ns dev                         a new namespace
+  kubectl create ns dev                         νέο namespace
 
-8. More
-═══════
+8. Περισσότερα
+══════════════
 
-  kubernetes.io/docs | kubectl explain <field>
+  kubernetes.io/docs | kubectl explain <πεδίο>
   Cheat sheet: kubernetes.io/docs/reference/kubectl/quick-reference

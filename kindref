@@ -1,27 +1,27 @@
-KIND · commands
+KIND · εντολές
 
-  Everything: kindRules | See also: kubectlref
-  Kubernetes inside docker containers: every node is a container.
-  For tests on the laptop.
+  Όλα: kindRules | Δες και: kubectlref
+  Kubernetes μέσα σε docker containers: κάθε node είναι ένα container.
+  Για δοκιμές στο laptop.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ kind create cluster              │ a cluster named kind, one node     │
-│ kind create cluster -n dev \     │ with a name and a config (many     │
-│   --config kind-config.yaml      │ nodes, ports)                      │
-│ kind get clusters                │ which clusters exist               │
-│ kind get nodes -n dev            │ the nodes (= containers)           │
-│ kind load docker-image app:1.0 \ │ put my own image on the nodes,     │
-│   -n dev                         │ without a registry                 │
-│ kind delete cluster -n dev       │ delete the cluster                 │
-│ kind export kubeconfig -n dev    │ write ~/.kube/config again         │
-│ kind export logs -n dev ./logs   │ all the logs, for debug            │
+│ kind create cluster              │ cluster με όνομα kind, ένα node    │
+│ kind create cluster -n dev \     │ με όνομα και config (πολλά nodes,  │
+│   --config kind-config.yaml      │ ports)                             │
+│ kind get clusters                │ ποια clusters υπάρχουν             │
+│ kind get nodes -n dev            │ τα nodes (= containers)            │
+│ kind load docker-image app:1.0 \ │ βάλε δικό μου image στα nodes,     │
+│   -n dev                         │ χωρίς registry                     │
+│ kind delete cluster -n dev       │ σβήσε το cluster                   │
+│ kind export kubeconfig -n dev    │ ξαναγράψε το ~/.kube/config        │
+│ kind export logs -n dev ./logs   │ όλα τα logs, για debug             │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ kubectl config use-context \     │ go to the cluster dev              │
+│ kubectl config use-context \     │ πήγαινε στο cluster dev            │
 │   kind-dev                       │                                    │
-│ kubectl get nodes                │ are they Ready?                    │
+│ kubectl get nodes                │ είναι Ready;                       │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  An image with :latest or no tag? Set imagePullPolicy: IfNotPresent,
-  or it looks on the internet and does not find the image you loaded.
+  Image με :latest ή χωρίς tag; Βάλε imagePullPolicy: IfNotPresent,
+  αλλιώς ψάχνει στο internet και δεν βρίσκει το image που φόρτωσες.
