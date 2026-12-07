@@ -2,7 +2,7 @@
 """Checks the sheets against convRules.md: the layout of each kind, the link lines, the tables
 (│ exactly under the ┬ of the top border, 73 columns wide), the 78-column limit and the catalog rows.
 
-    python3 ~/.convTools/check.py            every sheet, local/ included, and the catalog
+    python3 ~/.convTools/check.py            every sheet (keys/ ref/ conv/ rules/ local/) and the catalog
     python3 ~/.convTools/check.py dockerref  one sheet (local/ first, like the alias)
 
 Only for writing sheets: the aliases and refs do not need Python.
@@ -34,8 +34,14 @@ def kind_of(name):
     return m[1] if m else None
 
 
+def repo_path(name):
+    """Where the repo keeps a sheet: in the folder of its kind (rules/ for Rules)."""
+    kind = kind_of(name)
+    return DIR / kind.lower() / name if kind else DIR / name
+
+
 def path(name):
-    return LOCAL / name if (LOCAL / name).is_file() else DIR / name
+    return LOCAL / name if (LOCAL / name).is_file() else repo_path(name)
 
 
 def err(f, n, msg):
@@ -59,7 +65,7 @@ def check_links(f, n, line, w):
             k = kind_of(target)
             if not path(target).is_file():
                 err(f, n, f"links to {target}, which does not exist")
-            elif f.parent == DIR and not (DIR / target).is_file():
+            elif f.parent != LOCAL and not repo_path(target).is_file():
                 err(f, n, f"links to {target}, which is only in local/")
             elif m[1] != w["see"] and k and m[1] != w["label"][k]:
                 err(f, n, f"{target} goes under '{w['label'][k]}'")
@@ -153,10 +159,18 @@ if __name__ == "__main__":
     if sys.argv[1:]:
         targets = [path(a) for a in sys.argv[1:]]
     else:
-        targets = sorted(p for d in (DIR, LOCAL) if d.is_dir() for p in d.iterdir()
+        folders = [DIR / k.lower() for k in KINDS] + [LOCAL]
+        targets = sorted(p for d in folders if d.is_dir() for p in d.iterdir()
                          if p.is_file() and "." not in p.name and p.name != "refs")
+        # a sheet outside its kind's folder gets no alias
+        for p in sorted(DIR.iterdir()):
+            if p.is_file() and kind_of(p.name):
+                err(p, 1, f"a sheet goes in {kind_of(p.name).lower()}/")
         check_catalog()
     for f in targets:
+        if f.parent != LOCAL and f != repo_path(f.name):
+            err(f, 1, f"a {kind_of(f.name) or 'file without a kind'} goes in "
+                      f"{repo_path(f.name).parent.relative_to(DIR)}/")
         check(f)
     print("\n".join(errors) or "OK")
     sys.exit(1 if errors else 0)
