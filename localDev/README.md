@@ -27,6 +27,7 @@ The templates have a dot in their names, so they never become aliases and `check
    - Replace `TOPIC` with the topic in capitals and `topic` with the topic name (`mytoolRules`).
    - Replace every `<…>` with your text.
    - In the link lines, keep only the sheets that exist: a short sheet starts with `Everything: <topic>Rules`, and the `Rules` sheet names every short sheet of the topic. Delete `See also` if you have nothing to point to.
+   - The `═` line under a heading is exactly as long as the heading.
    - Tables stay 73 columns wide: write inside a cell and pad it with spaces up to the next `│`. Text that does not fit goes on in the next row.
 4. **Add the catalog row**, in `local/refs` for your own sheets or in `refs` for the repo. The kinds have fixed places (`convRules.md` §8):
 
