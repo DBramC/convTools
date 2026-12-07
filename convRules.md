@@ -84,7 +84,7 @@ They fit on one screen, to print next to your work.
 1   DOCKER · commands
 2
 3     Everything: dockerRules | See also: kubectlref
-4     Build images and run them as containers. Compose: many at once.
+4     image = the template (build)   container = a running instance (run)
 5
 6   ┌──────────────────────────────────┬────────────────────────────────────┐
     │ Command                          │ What it does                       │
@@ -95,7 +95,7 @@ They fit on one screen, to print next to your work.
     │ docker compose up -d --build     │ start everything in compose.yaml   │
     └──────────────────────────────────┴────────────────────────────────────┘
 
-      -e KEY=val  environment variable    -v ./data:/data  mount a folder
+      -e KEY=val   environment variable        -v ./data:/data   folder
 ```
 
 | Line | What |
@@ -103,7 +103,7 @@ They fit on one screen, to print next to your work.
 | 1 | `TOPIC · title` (§3) |
 | 2 | empty |
 | 3 | the link line, indented by 2 |
-| 4 | the description, indented by 2: what it is, in one sentence, two lines at most. Starts with what the thing does, not with "This sheet…" |
+| 4 | the description, indented by 2: what it is, in one sentence, two lines at most. Starts with what the tool does, not with "This sheet…" |
 | 5 (or 6) | empty |
 | then | one table with the most used things, in groups split by `├──┼──┤`. A second table or a small diagram only when the topic needs it (`httpconv`: methods and status codes) |
 | last | 2 to 4 lines of notes, indented by 2: flags, a warning, where to look next |
@@ -145,7 +145,7 @@ They fit on one screen, to print next to your work.
 | then | numbered sections |
 
 - **Section heading:** `N. Title`, numbered from 1 with no gaps, a line of `═` exactly as long as the heading under it, and one empty line before and after.
-- **Section 1** explains how the thing works: usually titled `How it works`, with a small diagram (`──▶`) and a table `Term │ What it is`. A topic with a more natural start may name it otherwise (`1. Modes` in `vimRules`, `1. The fields` in `cronRules`).
+- **Section 1** explains how the tool works: usually titled `How it works`, with a small diagram (`──▶`) and a table `Term │ What it is`. A topic with a more natural start may name it otherwise (`1. Modes` in `vimRules`, `1. The fields` in `cronRules`).
 - **Middle sections:** tables of commands or options, short code examples indented by 2, common mistakes, debugging, what never goes into git.
 - **The last section** is always `More`: man pages, official docs, a book or a site, in 1 to 3 lines. A sheet is a help to learn and to remember, not the only source: `More` says where to go on.
 
