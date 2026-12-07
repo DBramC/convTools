@@ -13,7 +13,7 @@ Check for mistakes:  shellcheck script.sh   (sudo apt install shellcheck)
 │ Setting      │ What it does                                           │
 ├──────────────┼────────────────────────────────────────────────────────┤
 │ -e           │ stop at the first error                                │
-│ -u           │ error when a variable that does not exist is used      │
+│ -u           │ error when an unset variable is used                   │
 │ -o pipefail  │ a | b fails if a fails                                 │
 │ -x           │ print every command before it runs (for debug)         │
 └──────────────┴────────────────────────────────────────────────────────┘
@@ -24,13 +24,13 @@ Check for mistakes:  shellcheck script.sh   (sudo apt install shellcheck)
 ══════════════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ I write              │ What it is                                     │
+│ You write            │ What it is                                     │
 ├──────────────────────┼────────────────────────────────────────────────┤
 │ $1 $2 …              │ the arguments of the script or function        │
-│ $#  /  "$@"          │ how many arguments / all, each one apart       │
+│ $#  /  "$@"          │ how many arguments / all, each one separate    │
 │ $0  /  $$            │ the name of the script / its PID               │
-│ ${x:-def}            │ x, or def if it is empty                       │
-│ ${x:?message}        │ stop with a message if x is empty              │
+│ ${x:-def}            │ x, or def if it is unset or empty              │
+│ ${x:?message}        │ stop with a message if x is unset or empty     │
 │ ${#x}                │ the length of x                                │
 │ ${x%.txt}            │ cut .txt from the end                          │
 │ ${x#*/}              │ cut up to the first / from the start           │
@@ -81,7 +81,7 @@ Check for mistakes:  shellcheck script.sh   (sudo apt install shellcheck)
       *)        echo "usage: $0 start|stop" >&2; exit 1 ;;
   esac
 
-  break = leave the loop     continue = to the next round
+  break = leave the loop     continue = go to the next iteration
 
 5. Functions and exit codes
 ═══════════════════════════
@@ -95,18 +95,18 @@ Check for mistakes:  shellcheck script.sh   (sudo apt install shellcheck)
   out=$(greet)                       # the output into a variable
 
   exit 1          end the script with an error
-  echo x >&2      a message to the errors, not to the output
+  echo x >&2      a message to stderr, not to stdout
   cmd || exit 1   stop if it fails
 
 6. Input, output, files
 ═══════════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ I write              │ What it does                                   │
+│ You write            │ What it does                                   │
 ├──────────────────────┼────────────────────────────────────────────────┤
 │ read -rp "Name: " n  │ ask the user                                   │
 │ cmd <<'EOF'          │ heredoc: many lines as input; with 'EOF'       │
-│ …                    │ the $x do not expand                           │
+│ …                    │ $x is not expanded                             │
 │ EOF                  │                                                │
 │ cmd <<< "$x"         │ one string as input                            │
 │ diff <(a) <(b)       │ the output of commands as if it were files     │
@@ -121,7 +121,7 @@ Check for mistakes:  shellcheck script.sh   (sudo apt install shellcheck)
 ┌──────────────────────────┬────────────────────────────────────────────┐
 │ Command                  │ What it does                               │
 ├──────────────────────────┼────────────────────────────────────────────┤
-│ grep -rni x .            │ search everywhere, any case, with line     │
+│ grep -rni x .            │ recursive, ignore case, line numbers       │
 │ grep -v x  /  grep -c x  │ lines without x / how many have x          │
 │ cut -d: -f1 /etc/passwd  │ the 1st column, split by :                 │
 │ awk '{print $2}'         │ the 2nd column, split by spaces            │

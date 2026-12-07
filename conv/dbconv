@@ -1,7 +1,7 @@
 DATABASES · what to know
 
   Everything: dbRules | See also: secretsconv
-  What must stay when the container is deleted.
+  Databases: the data that must survive when a container is deleted.
 
 ┌────────────────┬───────┬──────────────────────────────────────────────┐
 │ Database       │ Port  │ For                                          │
@@ -14,7 +14,7 @@ DATABASES · what to know
 └────────────────┴───────┴──────────────────────────────────────────────┘
 
   postgresql://user:pass@db:5432/shop        or JDBC:
-  jdbc:postgresql://db:5432/shop             (user, pass apart)
+  jdbc:postgresql://db:5432/shop             (user and password separate)
 
   Docker:  without your own volume, a new container = an empty database
     docker run -d --name db -e POSTGRES_PASSWORD=… \

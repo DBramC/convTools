@@ -30,7 +30,7 @@ Knowledge: yamlconv
 ══════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ I write          │ What comes out                                     │
+│ You write        │ What comes out                                     │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ a: hello world   │ a string, without quotes                           │
 │ a: "tab\there"   │ double: take \n \t \" \\                           │
@@ -48,7 +48,7 @@ Knowledge: yamlconv
 ═══════════════════
 
 ┌───────────────────────┬───────────────────────────────────────────────┐
-│ I write               │ Becomes                                       │
+│ You write             │ Becomes                                       │
 ├───────────────────────┼───────────────────────────────────────────────┤
 │ 42  /  4.2  /  1e3    │ numbers                                       │
 │ 1.10                  │ 1.1: the version is lost! "1.10"              │
@@ -67,7 +67,7 @@ Knowledge: yamlconv
 ═════════════════════
 
   They need quotes when the value:
-    starts with  { } [ ] , & * # ? | - < > = ! % @ `  or  "  '
+    starts with  { } [ ] , & * # ? | - > ! % @ `  or  "  '
     contains     ": " or " #"
     is           yes, no, on, off, true, false, null, ~ as text
   E.g.  cron: "*/5 * * * *"    url: "http://x#top"    on: "push"
@@ -109,7 +109,7 @@ Knowledge: yamlconv
 │ yq . f.yaml                      │ YAML → JSON                        │
 │ kubectl apply --dry-run=client \ │ check a manifest                   │
 │   -f f.yaml                      │                                    │
-│ docker compose config            │ the final compose, anchors done    │
+│ docker compose config            │ final compose, anchors expanded    │
 │ ansible-playbook --syntax-check  │ check a playbook                   │
 └──────────────────────────────────┴────────────────────────────────────┘
 

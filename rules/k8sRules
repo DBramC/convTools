@@ -7,7 +7,7 @@ Knowledge: k8sconv | See also: kubectlRules
   kubectl apply ──▶ API server ──▶ etcd (the desired state)
                         │
          controllers: make reality the same as etcd
-         scheduler:   choose a node for every new pod
+         scheduler:   chooses a node for every new pod
                         │
                         ▼
          node: kubelet starts the containers (containerd)
@@ -31,7 +31,7 @@ Knowledge: k8sconv | See also: kubectlRules
   metadata: { name: web, namespace: shop }
   spec:
     replicas: 3
-    selector: { matchLabels: { app: web } }     # which pods are mine
+    selector: { matchLabels: { app: web } }     # which pods it manages
     template:
       metadata: { labels: { app: web } }        # the same as the selector!
       spec:

@@ -22,7 +22,7 @@ Commands: netref | Knowledge: netconv
 ══════════════
 
   10.0.1.15/24:  the first 24 bits (10.0.1) are the network, the other
-  8 the machine. The same network = they talk directly.
+  8 the machine. Same network = they talk directly.
 
 ┌────────┬──────────┬───────────────────────────────────────────────────┐
 │ CIDR   │ IPs      │ Usually                                           │
@@ -37,20 +37,20 @@ Commands: netref | Knowledge: netconv
 
   Every bit fewer doubles it: /23 = 512, /22 = 1024.
   The first IP is the network and the last the broadcast. Clouds keep
-  more of them (AWS: 5 per subnet).
+  reserve more (AWS: 5 per subnet).
   IPv6: 128 bits, e.g. 2001:db8::1, ::1 = localhost.
 
 3. Routing and NAT
 ══════════════════
 
   ip r
-    default via 192.168.1.1 dev wlan0     what I do not know → the router
-    192.168.1.0/24 dev wlan0              my own network, directly
+    default via 192.168.1.1 dev wlan0     other networks → the router
+    192.168.1.0/24 dev wlan0              the local network, directly
 
 ┌──────────────┬────────────────────────────────────────────────────────┐
 │ Term         │ What it is                                             │
 ├──────────────┼────────────────────────────────────────────────────────┤
-│ SNAT / masq. │ I go out to the internet with the router's public IP   │
+│ SNAT / masq. │ go out to the internet with the router's public IP     │
 │ DNAT         │ port forwarding: what comes to :80 → 10.0.1.15:8080    │
 │ docker -p    │ DNAT from the host's port to the container             │
 │ NAT gateway  │ in the cloud: private subnets go out to the            │
@@ -65,20 +65,20 @@ Commands: netref | Knowledge: netconv
   UDP:  sends and does not wait. DNS, video, metrics.
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ What I see           │ What it means                                  │
+│ What you see         │ What it means                                  │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ connection refused   │ I reached the machine, nothing listens there   │
+│ connection refused   │ the machine answered, nothing listens there    │
 │ timeout              │ lost on the way: firewall, route, wrong IP     │
-│ no route to host     │ I do not know how to get there                 │
+│ no route to host     │ no route to that network                       │
 │ LISTEN               │ (ss) waits for connections                     │
 │ ESTABLISHED          │ (ss) an open connection                        │
-│ TIME_WAIT            │ (ss) closed lately, normal                     │
-│ 127.0.0.1:8080       │ (ss) listens only locally: no way from outside │
+│ TIME_WAIT            │ (ss) recently closed, normal                   │
+│ 127.0.0.1:8080       │ (ss) local only: unreachable from outside      │
 │ 0.0.0.0:8080         │ (ss) listens on every interface                │
 └──────────────────────┴────────────────────────────────────────────────┘
 
   The most common mistake in containers: the app listens on 127.0.0.1
-  inside the container, so -p does not reach it. It must be 0.0.0.0.
+  inside the container, so -p does not reach it. It must listen on 0.0.0.0.
 
 5. Commands
 ═══════════
@@ -91,7 +91,7 @@ Commands: netref | Knowledge: netconv
 │ ss -tulpn                        │ t TCP, u UDP, l listen, p process, │
 │                                  │ n numbers instead of names         │
 │ ss -tn state established         │ the open connections               │
-│ ping -c 3  /  traceroute         │ can I reach it? / which way        │
+│ ping -c 3  /  traceroute         │ does it answer? / which route      │
 │ nc -zv host 22                   │ an open port, no protocol          │
 │ nc -l 9000                       │ listen on 9000, to test            │
 │ curl -v telnet://host:5432       │ the same, if nc is missing         │
@@ -103,9 +103,9 @@ Commands: netref | Knowledge: netconv
 6. Firewall
 ═══════════
 
-  Linux:  nftables (iptables is the same thing underneath now).
+  Linux:  nftables (iptables today usually runs on top of nftables).
     sudo nft list ruleset           all the rules
-    ufw allow 22/tcp                simpler, if it is installed
+    sudo ufw allow 22/tcp           simpler, if it is installed
   Cloud:  security groups / NSG: rules per VM, everything closed except
   what you open. Docker writes its own rules and bypasses ufw for the
   ports with -p.
@@ -117,7 +117,7 @@ Commands: netref | Knowledge: netconv
 │ Term             │ What it is                                         │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ bridge (docker0) │ the containers' private network, 172.17.0.0/16     │
-│ my own network   │ containers find each other by name (127.0.0.11)    │
+│ user-defined net │ containers find each other by name (127.0.0.11)    │
 │ --network host   │ the container uses the host's network              │
 │ Pod IP           │ every pod has an IP; it changes when remade        │
 │ ClusterIP        │ the Service's fixed IP, only inside the cluster    │
@@ -132,7 +132,7 @@ Commands: netref | Knowledge: netconv
 ══════════════════════════
 
   1. Does the name resolve?       dig +short host
-  2. Do I reach the IP?           ping, ip r get <ip>, traceroute
+  2. Is the IP reachable?         ping, ip r get <ip>, traceroute
   3. Does the port listen?        nc -zv host port  |  on the server: ss -tlpn
   4. On the right IP?             0.0.0.0, not 127.0.0.1
   5. Firewall / security group?   refused or timeout?

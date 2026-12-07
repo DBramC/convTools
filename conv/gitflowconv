@@ -11,7 +11,7 @@ GITFLOW · what to know
 │ Model            │ How                                                │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ GitHub flow      │ main + small branches + PR. The most common        │
-│ Trunk-based      │ everyone on main, branches live a few hours, what  │
+│ Trunk-based      │ everyone on main, branches 1-2 days at most, what  │
 │                  │ is not ready hides behind feature flags            │
 │ Git Flow         │ main, develop, feature/, release/, hotfix/.        │
 │                  │ For scheduled releases. Heavy for web apps         │

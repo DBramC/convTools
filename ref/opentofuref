@@ -1,8 +1,8 @@
 OPENTOFU · commands
 
   Everything: opentofuRules
-  I write in .tf the infrastructure I want, tofu builds it and
-  remembers what it built in the state.
+  You describe the infrastructure in .tf files; tofu builds it and
+  records in the state what it built.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Command                          │ What it does                       │
@@ -13,7 +13,7 @@ OPENTOFU · commands
 │ tofu plan                        │ what will change, changing nothing │
 │ tofu plan -out=tf.plan           │ keep the plan                      │
 │ tofu apply tf.plan               │ do exactly this plan               │
-│ tofu apply                       │ plan, then ask yes                 │
+│ tofu apply                       │ plan, then asks for yes            │
 │ tofu destroy                     │ delete what it built               │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ tofu output                      │ the outputs, e.g. IP, URL          │

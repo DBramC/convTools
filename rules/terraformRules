@@ -28,9 +28,9 @@ Commands: terraformref
   main.tf  variables.tf  outputs.tf  versions.tf  terraform.tfvars
 
   terraform {
-    required_version = ">= 1.9"
+    required_version = ">= 1.11"                # S3 use_lockfile
     required_providers {
-      aws = { source = "hashicorp/aws", version = "~> 5.0" }
+      aws = { source = "hashicorp/aws", version = "~> 6.0" }
     }
     backend "s3" {                       # a state shared by the team
       bucket       = "my-tfstate"
@@ -62,7 +62,7 @@ Commands: terraformref
 ════════════════════════════
 
   default  <  TF_VAR_x  <  terraform.tfvars  <  *.auto.tfvars
-           <  -var-file=  <  -var        (the last one wins)
+           <  -var and -var-file, in the order given (the last wins)
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ In the variable                  │ What it does                       │
@@ -70,18 +70,18 @@ Commands: terraformref
 │ type = list(string)              │ string number bool list map object │
 │ default = "dev"                  │ if none is given                   │
 │ sensitive = true                 │ not printed in the plan            │
-│ validation { condition = …       │ my own check, with a message       │
+│ validation { condition = …       │ a custom check, with a message     │
 │   error_message = "…" }          │                                    │
 │ nullable = false                 │ does not take null                 │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-4. Many alike, conditions, dependencies
-═══════════════════════════════════════
+4. Loops, conditions, dependencies
+══════════════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ I write                          │ What it does                       │
+│ Code                             │ What it does                       │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ count = 3                        │ 3 alike, with count.index | x[0]   │
+│ count = 3                        │ 3 copies, with count.index | x[0]  │
 │ count = var.on ? 1 : 0           │ exists only if it is true          │
 │ for_each = toset(["a", "b"])     │ one per key, each.key              │
 │ for_each = var.users             │ from a map: each.key, each.value   │
@@ -105,7 +105,7 @@ Commands: terraformref
 
   module "vpc" {
     source  = "./modules/vpc"                  # or from the registry:
-    # source = "terraform-aws-modules/vpc/aws"  version = "~> 5.0"
+    # source = "terraform-aws-modules/vpc/aws"  version = "~> 6.0"
     cidr    = "10.0.0.0/16"
   }
   … = module.vpc.vpc_id                        # the module's output

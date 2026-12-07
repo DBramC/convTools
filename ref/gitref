@@ -6,7 +6,7 @@ GIT · commands
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Command                          │ What it does                       │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ git status -sb                   │ what changed, which branch I am on │
+│ git status -sb                   │ what changed, the current branch   │
 │ git diff  /  git diff --staged   │ changes not staged / staged        │
 │ git add -p                       │ choose pieces for the commit       │
 │ git commit -m "feat: add x"      │ commit                             │
@@ -20,7 +20,7 @@ GIT · commands
 │ git branch -d feat/x             │ delete a merged branch             │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ git restore f                    │ throw away the changes of f        │
-│ git restore --staged f           │ take f out of the commit           │
+│ git restore --staged f           │ unstage f (out of the next commit) │
 │ git reset --soft HEAD~1          │ un-commit, the changes stay        │
 │ git revert abc123                │ a new commit that undoes it, push  │
 │ git stash  /  git stash pop      │ put aside / bring back             │

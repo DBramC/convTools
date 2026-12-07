@@ -85,7 +85,7 @@ Knowledge: dbconv
   3-2-1:  3 copies, on 2 different media, 1 off site.
   Automatic (cron, CronJob), with a check that they happened, and a
   restore that is tested regularly. A disk snapshot while the database
-  writes may not hold up. For point-in-time: WAL archiving (pgBackRest).
+  writes may not be consistent. Point-in-time: WAL archiving (pgBackRest).
 
 6. In containers and Kubernetes
 ═══════════════════════════════
@@ -108,7 +108,7 @@ Knowledge: dbconv
 ════════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ I see                            │ Look at                            │
+│ You see                          │ Look at                            │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ connection refused               │ is it running? right host/port?    │
 │                                  │ listen_addresses; firewall         │

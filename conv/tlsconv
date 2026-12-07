@@ -12,7 +12,7 @@ TLS · what to know
 │ SAN              │ the names it covers: shop.example.com,             │
 │                  │ *.example.com                                      │
 │ CA               │ an authority that signs certs (Let's Encrypt)      │
-│ chain            │ my cert → intermediate → root CA                   │
+│ chain            │ the server's cert → intermediate → root CA         │
 │ self-signed      │ signed by itself: others do not trust it           │
 │ Let's Encrypt    │ free, expires in 90 days: renew automatically      │
 │ cert-manager     │ issues and renews certificates in Kubernetes       │

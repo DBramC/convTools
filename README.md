@@ -1,13 +1,13 @@
 # convTools
 
-Cheat sheets for the terminal, for DevOps work: Docker, Kubernetes, git, networking, Terraform, Ansible and more. Each sheet is a plain text file, and each file is a command that prints it. You forget a flag, you type `dockerref`, and the answer is on the screen, next to your work.
+Cheat sheets for the terminal, for DevOps work: Docker, Kubernetes, git, networking, Terraform, Ansible and more. Each sheet is a plain text file with a command of the same name that prints it. Forgot a flag? Type `dockerref`, and the answer is on the screen, next to your work.
 
 ```
 $ dockerref
 DOCKER · commands
 
   Everything: dockerRules
-  Build images and run them as containers. Compose: many at once.
+  image = the template (build)   container = a running instance (run)
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Command                          │ What it does                       │
@@ -17,13 +17,13 @@ DOCKER · commands
 …
 ```
 
-The sheets are a help to learn and to remember, not the only source: every long sheet ends with where to read more.
+The sheets help you learn and remember, but they are not the only source: every long sheet ends with pointers for further reading.
 
-It works on any Linux with zsh or bash, and needs only `cat`, `awk` and `less`. With [kitty](https://sw.kovidgoyal.net/kitty/), `refs <sheet>` opens a new window.
+It works on any Linux with zsh or bash, and needs only `cat`, `awk` and `less`. If [kitty](https://sw.kovidgoyal.net/kitty/) is installed, `refs <sheet>` opens the sheets in a new kitty window.
 
 ## How it started
 
-It started with one sheet, `convcommit`: the rules of [Conventional Commits](https://www.conventionalcommits.org), one word away while writing a commit message. That way of working (the rules of a thing, printed next to your work when you need them) grew into more: the commands of a tool, the keys of a program, the knowledge behind a topic, and a full sheet for each. The knowledge kind is still called `conv` after it, and that sheet is `commitconv` today.
+It started with one sheet, `convcommit`: the rules of [Conventional Commits](https://www.conventionalcommits.org), one word away while writing a commit message. That way of working (the rules of a tool, printed next to your work when you need them) grew into more: the commands of a tool, the keys of a program, the knowledge behind a topic, and a full sheet for each. The knowledge kind is still called `conv` after it, and that sheet is `commitconv` today.
 
 ## Commands
 
@@ -45,7 +45,7 @@ A sheet's name is a topic and a kind: `docker` + `ref` = `dockerref`.
 | `conv` | [`conv/`](conv) | short: knowledge, the concepts and the errors to recognize | `netconv`, `yamlconv`, `commitconv` |
 | `Rules` | [`rules/`](rules) | long: everything about the topic | `dockerRules`, `k8sRules` |
 
-The short ones fit on one screen. Every topic has a `Rules` sheet, and every sheet names the ones to read next. The catalog, `refs`, is at the root with the docs and the scripts.
+The short ones fit on one screen. Every topic has a `Rules` sheet, and every sheet names the ones to read next. The catalog, `refs`, is at the root of the repo, with the documentation and the scripts.
 
 ## Install
 
@@ -64,7 +64,7 @@ git clone -b greek https://github.com/DBramC/convTools ~/.convTools    # Greek
 ~/.convTools/install.sh
 ```
 
-This adds a few marked lines at the end of `~/.zshrc`, or of `~/.bashrc` if your shell is bash (`~/.convTools/install.sh bash` to choose). Nothing else in the file changes. A copy of the file as it was goes to `~/.convTools/backup/`.
+This adds a few lines, between a start and an end marker, at the end of `~/.zshrc`, or of `~/.bashrc` if your shell is bash (`~/.convTools/install.sh bash` to choose). Nothing else in the file changes. A copy of the file as it was before is saved in `~/.convTools/backup/`.
 
 **3. Try it.** Open a new terminal and type `refs`: the list of all sheets. Then type a name from the list, e.g. `dockerref`.
 
@@ -74,7 +74,7 @@ This adds a few marked lines at the end of `~/.zshrc`, or of `~/.bashrc` if your
 
 ```bash
 ~/.convTools/uninstall.sh    # takes those lines out of your rc, nothing else
-rm -rf ~/.convTools          # deletes the sheets, and the backups in it
+rm -rf ~/.convTools          # deletes the sheets, and the backups inside it
 ```
 
 | Branch | Language |
@@ -88,17 +88,17 @@ rm -rf ~/.convTools          # deletes the sheets, and the backups in it
 
 | File | What it does |
 |---|---|
-| `install.sh` | Appends one marked block to `~/.zshrc` or `~/.bashrc` (`install.sh bash` to choose). The block only sources `convtools.zsh` or `convtools.bash`, so a `git pull` updates everything. It keeps a copy of the file first, in `~/.convTools/backup/`, and does nothing if the block is already there. |
+| `install.sh` | Appends one block, between a start and an end marker, to `~/.zshrc` or `~/.bashrc` (`install.sh bash` to choose). The block only sources `convtools.zsh` or `convtools.bash`, so a `git pull` updates everything. It keeps a copy of the file first, in `~/.convTools/backup/`, and does nothing if the block is already there. |
 | `uninstall.sh` | Deletes that block and nothing else, from its start line to its end line, after a copy in `~/.convTools/backup/`. If the block looks broken it changes nothing and tells you. The sheets stay in `~/.convTools`. |
-| `convtools.zsh`, `convtools.bash` | Make an alias of every sheet, and the `refs` command. |
+| `convtools.zsh`, `convtools.bash` | Define an alias for every sheet, and the `refs` command. |
 | `catalog.awk` | Sorts and filters the catalog for `refs`. |
 | `check.py` | Checks every sheet against `convRules.md`. Needs Python 3, only if you write sheets. |
 
-**Backups:** before they change your `~/.zshrc` or `~/.bashrc`, `install.sh` and `uninstall.sh` save a copy of it in `~/.convTools/backup/`, e.g. `zshrc-before-install-20261207-210100`. Git ignores that folder, so `git pull` never touches it. The scripts never put a backup back: `uninstall.sh` deletes only the block from your current rc, so lines you added after the install stay. A backup is a safety copy; compare it first with `diff ~/.convTools/backup/<file> ~/.zshrc` before you take anything from it.
+**Backups:** before they change your `~/.zshrc` or `~/.bashrc`, `install.sh` and `uninstall.sh` save a copy of it in `~/.convTools/backup/`, e.g. `zshrc-before-install-20261207-210100`. Git ignores that folder, so `git pull` never touches it. The scripts never put a backup back: `uninstall.sh` deletes only the block from your current rc, so lines you added after the install stay. Backups are safety copies: before you take anything from one, compare it with `diff ~/.convTools/backup/<file> ~/.zshrc`.
 
 ## Your own sheets
 
-Put them in `~/.convTools/local/`, which git ignores: they become aliases like the others, a sheet there wins over one of the repo with the same name, and `git pull` never touches them. Rows in `local/refs` join the catalog.
+Put them in `~/.convTools/local/`, which git ignores: they become aliases like the others, a sheet there takes precedence over a repo sheet with the same name, and `git pull` never touches them. Rows in `local/refs` are added to the catalog.
 
 ## Contributing
 
@@ -106,7 +106,7 @@ Sheets follow **`convRules.md`**: names, the layout of each kind, tables, and th
 
 Want a different format for your own copy? Change `convRules.md`, and the same numbers or words in `check.py`.
 
-Want the sheets in another language? It becomes a new branch, with its own `<language>convRules.md`: [`AGENTS.md`](AGENTS.md) has the steps.
+Want the sheets in another language? Each language is a separate branch, with its own `<language>convRules.md`: [`AGENTS.md`](AGENTS.md) has the steps.
 
 **Working with an AI agent?** [`AGENTS.md`](AGENTS.md) tells it how to add or remove a topic, how to check commands on the machine first, and how the two branches stay in step.
 

@@ -41,7 +41,7 @@ Commands: dockerref
 3. Dockerfile
 ═════════════
 
-  FROM eclipse-temurin:21-jre          # the image I start from
+  FROM eclipse-temurin:21-jre          # the base image
   WORKDIR /app                         # cd, creates it if missing
   COPY target/app.jar app.jar          # from the host into the image
   RUN apt-get update && apt-get install -y curl   # runs at build
@@ -136,7 +136,7 @@ Commands: dockerref
   docker system df                 how much space they take
   docker container prune           stopped containers
   docker image prune -a            images not in use
-  docker volume prune              volumes without a container: data lost!
+  docker volume prune -a           volumes no container uses: data lost!
   docker system prune -a           all of the above except volumes
 
 8. More

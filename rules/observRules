@@ -12,8 +12,8 @@ Knowledge: observconv
 ┌──────────────────┬────────────────────────────────────────────────────┐
 │ Term             │ What it is                                         │
 ├──────────────────┼────────────────────────────────────────────────────┤
-│ monitoring       │ I know that something broke                        │
-│ observability    │ I understand WHY, from what the system emits       │
+│ monitoring       │ you know that something broke                      │
+│ observability    │ you understand WHY, from what the system emits     │
 │ scrape           │ Prometheus asks the application, every 15-60s      │
 │ exporter         │ emits metrics for something without its own:       │
 │                  │ node_exporter (machine), postgres_exporter         │

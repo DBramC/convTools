@@ -20,7 +20,7 @@ GH · commands
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ gh run list                      │ the latest runs of Actions         │
 │ gh run watch                     │ follow a run live                  │
-│ gh run view --log-failed         │ only the logs that failed          │
+│ gh run view --log-failed         │ only the logs of the failed steps  │
 │ gh issue list  /  issue create   │ issues                             │
 └──────────────────────────────────┴────────────────────────────────────┘
 

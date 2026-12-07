@@ -132,7 +132,7 @@ Commands: ansibleref | See also: yamlRules, sshRules
   ansible-vault edit / view / encrypt / decrypt  file
   ansible-playbook site.yml --ask-vault-pass
   ansible-playbook site.yml --vault-password-file ~/.vault_pass
-  Habit:  vault_db_password in vault.yml, and db_password:
+  Convention:  vault_db_password in vault.yml, and db_password:
   "{{ vault_db_password }}" in a plain file, so you can see what exists.
 
 8. Debug

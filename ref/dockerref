@@ -1,7 +1,7 @@
 DOCKER · commands
 
   Everything: dockerRules
-  image = the mold (build)    container = one that runs (run)
+  image = the template (build)   container = a running instance (run)
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Command                          │ What it does                       │

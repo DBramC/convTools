@@ -15,7 +15,7 @@ Knowledge: jenkinsconv | See also: cronRules
 │ agent            │ runs the builds; the controller ideally none       │
 │ executor         │ how many builds at once on one agent               │
 │ pipeline job     │ one Jenkinsfile, from SCM or written in the UI     │
-│ multibranch      │ finds branches and PRs with a Jenkinsfile itself   │
+│ multibranch      │ finds by itself branches, PRs with a Jenkinsfile   │
 │ declarative      │ pipeline { … }: the structured syntax, use this    │
 │ scripted         │ node { … }: plain Groovy, for special cases        │
 │ shared library   │ shared Groovy code for many Jenkinsfiles           │
@@ -55,7 +55,7 @@ Knowledge: jenkinsconv | See also: cronRules
 ════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ I write                          │ What it does                       │
+│ You write                        │ What it does                       │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ agent any                        │ any agent that is free             │
 │ agent { label 'linux' }          │ an agent with this label           │
@@ -82,7 +82,7 @@ Knowledge: jenkinsconv | See also: cronRules
 ══════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Type                             │ How I get it                       │
+│ Type                             │ How you get it                     │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ username + password              │ X = credentials('id') →            │
 │                                  │ X_USR, X_PSW (and X = user:pass)   │
@@ -136,7 +136,7 @@ Knowledge: jenkinsconv | See also: cronRules
 
   webhook (GitHub → Jenkins)    the best: runs at once
   pollSCM('H/5 * * * *')        checks git every 5 minutes
-  cron('H 2 * * *')             every night, whatever changed
+  cron('H 2 * * *')             every night, whether or not anything changed
   H = a fixed random number per job, so that they do not all start
   together (cronRules).
 
@@ -144,7 +144,7 @@ Knowledge: jenkinsconv | See also: cronRules
 ═══════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ I see                            │ Usually                            │
+│ Symptom                          │ Usually                            │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ docker: permission denied        │ the jenkins user is not in the     │
 │                                  │ docker group                       │

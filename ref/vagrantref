@@ -19,7 +19,7 @@ VAGRANT · commands
 │ vagrant destroy -f               │ delete the VMs completely          │
 │ vagrant snapshot save clean      │ snapshot / go back:                │
 │                                  │ vagrant snapshot restore clean     │
-│ vagrant box list                 │ the boxes I have downloaded        │
+│ vagrant box list                 │ the boxes you have downloaded      │
 │ vagrant ssh-config               │ settings for ssh, scp, ansible     │
 └──────────────────────────────────┴────────────────────────────────────┘
 

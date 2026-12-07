@@ -30,7 +30,7 @@ Knowledge: cronconv
 2. crontab on Linux
 ═══════════════════
 
-  crontab -e                     my own jobs
+  crontab -e                     your own jobs
   crontab -l                     see them
   sudo crontab -e -u app         another user's
   /etc/cron.d/backup             the system's: it has a user field too
@@ -51,7 +51,7 @@ Knowledge: cronconv
 │ the % in the command             │ \% : in crontab % = new line       │
 │ it is not executable             │ chmod +x, and #! at the top        │
 │ it runs twice at the same time   │ flock -n /tmp/x.lock cmd           │
-│ wrong time                       │ timedatectl: the server is in UTC  │
+│ wrong time                       │ timedatectl: often it is UTC       │
 └──────────────────────────────────┴────────────────────────────────────┘
 
 3. systemd timers (the newer way)
@@ -60,7 +60,7 @@ Knowledge: cronconv
   /etc/systemd/system/backup.timer:
     [Timer]
     OnCalendar=*-*-* 02:30:00      every day 02:30
-    Persistent=true                if it was off, run when it starts
+    Persistent=true                if the machine was off, it runs at boot
     [Install]
     WantedBy=timers.target
   + backup.service with the ExecStart= (linuxRules §5)
@@ -78,8 +78,8 @@ Knowledge: cronconv
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ Kubernetes       │ CronJob: schedule: "0 2 * * *", timeZone:          │
 │                  │ "Europe/Athens", concurrencyPolicy: Forbid         │
-│ GitHub Actions   │ on: schedule: - cron: "0 2 * * *" | always UTC,    │
-│                  │ may run late, at most every 5 minutes              │
+│ GitHub Actions   │ on: schedule: - cron: "0 2 * * *" | UTC unless     │
+│                  │ timezone: is set; may run late; 5 min minimum      │
 │ Jenkins          │ triggers { cron('H 2 * * *') } | H = a fixed       │
 │                  │ "random" value per job, so they do not all start   │
 │                  │ together. H/15 = every 15 minutes, fixed per job   │

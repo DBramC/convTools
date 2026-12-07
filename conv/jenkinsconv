@@ -20,7 +20,7 @@ JENKINS · what to know
           }
       }
       post {
-          failure { echo 'Broken' }           // always, success, failure
+          failure { echo 'Build failed' }     // always, success, failure
       }
   }
 

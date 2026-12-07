@@ -13,14 +13,14 @@ Commands: sshref
 │ id_ed25519       │ the private key: never leaves the machine          │
 │ id_ed25519.pub   │ public: you give it to servers, GitHub, the cloud  │
 │ authorized_keys  │ (server) which public keys get in                  │
-│ known_hosts      │ (client) the fingerprints of servers I know        │
+│ known_hosts      │ (client) the fingerprints of known servers         │
 │ config           │ (client) names and settings per server             │
 │ sshd_config      │ (server, /etc/ssh) the SSH server's settings       │
 └──────────────────┴────────────────────────────────────────────────────┘
 
-  First connection: "authenticity of host can't be established" = I
-  do not know this server yet. If it changes later, ssh stops: either
-  the server was rebuilt (ssh-keygen -R host), or someone is in between.
+  First connection: "authenticity of host can't be established" = the
+  client does not know this server yet. If it changes later, ssh stops: either
+  the server was rebuilt (ssh-keygen -R host), or someone is in the middle.
 
 2. Keys
 ═══════
@@ -58,11 +58,11 @@ Commands: sshref
 4. ssh-agent
 ════════════
 
-  Keeps the keys unlocked, so I do not type the passphrase every time.
+  Keeps the keys unlocked, so you do not type the passphrase every time.
     eval "$(ssh-agent)"          start it (the desktop usually does)
     ssh-add                      add the default key
     ssh-add -l                   which ones it holds
-    ssh -A host                  agent forwarding: only to servers I
+    ssh -A host                  agent forwarding: only to servers you
                                  trust, root there can use it
 
 5. Files
@@ -86,11 +86,11 @@ Commands: sshref
 ┌──────────────────────────────────────┬────────────────────────────────┐
 │ Command                              │ What it does                   │
 ├──────────────────────────────────────┼────────────────────────────────┤
-│ ssh -L 8080:localhost:80 host        │ local: the server's :80 on my  │
+│ ssh -L 8080:localhost:80 host        │ local: server's :80 on your    │
 │                                      │ own localhost:8080             │
 │ ssh -L 5432:db.internal:5432 bastion │ a database only the bastion    │
 │                                      │ can see                        │
-│ ssh -R 9000:localhost:3000 host      │ remote: my own :3000 on the    │
+│ ssh -R 9000:localhost:3000 host      │ remote: your own :3000 on the  │
 │                                      │ server's :9000                 │
 │ ssh -D 1080 host                     │ SOCKS proxy via the server     │
 │ ssh -N -f -L …                       │ tunnel only, in background     │
@@ -107,7 +107,7 @@ Commands: sshref
   sudo systemctl reload ssh        keep one connection open as a test!
   journalctl -u ssh -f             who tries to get in
 
-8. I cannot get in
+8. The login fails
 ══════════════════
 
 ┌───────────────────────────────┬───────────────────────────────────────┐

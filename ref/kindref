@@ -12,7 +12,7 @@ KIND · commands
 │   --config kind-config.yaml      │ nodes, ports)                      │
 │ kind get clusters                │ which clusters exist               │
 │ kind get nodes -n dev            │ the nodes (= containers)           │
-│ kind load docker-image app:1.0 \ │ put my own image on the nodes,     │
+│ kind load docker-image app:1.0 \ │ put your own image on the nodes,   │
 │   -n dev                         │ without a registry                 │
 │ kind delete cluster -n dev       │ delete the cluster                 │
 │ kind export kubeconfig -n dev    │ write ~/.kube/config again         │

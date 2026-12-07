@@ -12,13 +12,14 @@ HTTP · commands
 │   -w '%{http_code}\n' URL        │                                    │
 │ curl -L URL                      │ follow the redirects               │
 │ curl --json '{"name":"x"}' URL   │ POST with JSON (and its headers)   │
-│ curl -H "Authorization: Bearer \ │ with a token                       │
-│   $TOKEN" URL                    │                                    │
+│ curl --oauth2-bearer "$TOKEN" \  │ a token (Authorization: Bearer)    │
+│   URL                            │                                    │
 │ curl -u user:pass URL            │ Basic auth                         │
 │ curl -fsS URL                    │ for scripts: an error on 4xx/5xx   │
 │ curl --retry 5 --retry-delay 2   │ try again, e.g. after a deploy     │
-│ curl --resolve shop.test:443:\   │ send to the IP as if it were the   │
-│   10.0.1.15 https://shop.test    │ domain, without DNS                │
+│ curl --resolve \                 │ send to the IP as if it were the   │
+│   shop.test:443:10.0.1.15 \      │ domain, without DNS                │
+│   https://shop.test              │                                    │
 │ curl -o file URL                 │ download to a file                 │
 └──────────────────────────────────┴────────────────────────────────────┘
 

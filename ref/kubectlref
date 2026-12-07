@@ -22,7 +22,7 @@ KUBECTL · commands
 │ kubectl rollout undo deploy/web  │ back to the previous version       │
 │ kubectl get events -w            │ what happens in the cluster, live  │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ kubectl config get-contexts      │ which clusters I can reach         │
+│ kubectl config get-contexts      │ which clusters you can reach       │
 │ kubectl config use-context dev   │ switch cluster (context)           │
 │ kubectl config set-context \     │ the namespace used without -n      │
 │   --current --namespace=dev      │                                    │

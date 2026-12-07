@@ -14,11 +14,11 @@ refs gitref helmref   several in one window, as pages: :n next, :p previous
 
 Read this whole file, and `convRules.md`, before you change or add anything. **`convRules.md` is the format: names, the layout of each kind, the words, tables, the catalog.** Every sheet you write follows it, and `python3 ~/.convTools/check.py` must print `OK` when you finish.
 
-**What it is and what not.** A help to learn and to remember what a DevOps engineer needs: you print it, read it, find it again when you forget. It is not the only source of knowledge, so every `Rules` sheet ends with a section that says where to go on (man, official docs, a book).
+**What it is, and what it is not.** A help to learn and remember what a DevOps engineer needs: you print a sheet, read it, and find it again when you forget. It is not the only source of knowledge, so every `Rules` sheet ends with a section that says where to go on (man, official docs, a book).
 
 **Generic and personal.** The repo has only what holds everywhere. What belongs to one machine (the keys of a window manager, one person's Neovim, aliases) goes in `~/.convTools/local/`, which git ignores (`.gitignore`). The user keeps it where they like, e.g. in their dotfiles. See §4.
 
-**The name of the folder.** It used to be `~/.referenceAlias`: it started with the developer writing an alias in `~/.zshrc` for every cheat sheet, an alias that ran `cat` on a file. When the sheets became a system (keys, ref, conv, Rules) with a catalog and aliases that make themselves, it was renamed `~/.convTools`, after `conv`. If you find `referenceAlias` in an old config or on another machine, it is the same folder.
+**The name of the folder.** It used to be `~/.referenceAlias`: it started with the developer writing an alias in `~/.zshrc` for every cheat sheet, an alias that ran `cat` on a file. When the sheets became a system (keys, ref, conv, Rules) with a catalog and aliases that are created automatically, it was renamed `~/.convTools`, after `conv`. If you find `referenceAlias` in an old config or on another machine, it is the same folder.
 
 **Why `conv`.** The kind `conv` is named after `convcommit` (today `commitconv`, the Conventional Commits sheet): it was the first sheet, and the whole idea started from it. The catalog does not say so. If the user asks why it is called that, this is the answer.
 
@@ -30,7 +30,8 @@ Read this whole file, and `convRules.md`, before you change or add anything. **`
 | `greek` | Greek, technical terms in English | `greekconvRules.md` | the same files as `main` |
 
 - The two branches differ **only in the sheets, `refs`, `README.md`, and the translated rules**: they are in the branch's language. `AGENTS.md`, `convRules.md`, `LICENSE.md`, the scripts, `convtools.zsh`, `convtools.bash`, `catalog.awk` and `check.py` are the same in both, in English.
-- A change to a shared file is made on `main` and merged into `greek` (`git checkout greek && git merge main`). It merges cleanly because the shared files never differ.
+- A change to a shared file is made on `main` and merged into `greek` (`git checkout greek && git merge main`). Shared files merge cleanly, because they never differ between the branches; only `README.md` stops at a conflict (next point).
+- If the merge also touches sheets (they changed on both branches), keep the branch's own version of every sheet, `refs` and `README.md` before you commit the merge: `git checkout HEAD -- keys ref conv rules refs README.md`. Otherwise git can merge English lines into a Greek sheet. Then check that no line 1 uses the other language's title.
 - `README.md` says the same in both languages. Change it on `main`, then write the same change in Greek on `greek`: the merge stops at a conflict in `README.md`, resolve it with the Greek text. Keep the kinds (`keys`, `ref`, `conv`, `Rules`), commands, file names and technical terms in English.
 - `convRules.md` is the source of the rules. `greekconvRules.md` is its Greek translation, on `greek` only, for people who write Greek sheets. A change to `convRules.md` (on `main`) is written in Greek in `greekconvRules.md` too (on `greek`), in the same commit as the merge. If the two ever disagree, `convRules.md` wins.
 - A new or changed sheet goes into both branches, each in its language, with the same layout, the same tables and the same lines where possible. If you can write only one language, write it and tell the user that the other branch still needs it.
@@ -48,6 +49,8 @@ If someone wants the tool in another language, it becomes a new branch, made lik
    - `README.md`.
 4. Create **`<language>convRules.md`** at the root (`germanconvRules.md`): `convRules.md` translated, with its examples taken from the translated sheets. It exists only on that branch, like `greekconvRules.md` on `greek`.
 5. `python3 check.py` must print `OK`. Push the branch, and add it to the branch tables of this file and of `README.md` in every branch.
+
+**Translation style.** This applies to every translation: sheets, `refs`, `README.md`, the translated rules, and every later change to them. Write in plain, everyday language, as in the README of a professional repository that describes features and related topics: no slang, no humor, no word-for-word phrasing. Write natural sentences of the target language, with its own grammar and word order; never copy the English sentence structure. Keep topic names, kinds, commands, file names and technical terms in English. Read the result once as a native reader would: anything that sounds translated is rewritten.
 
 ## 2. Names
 
@@ -98,7 +101,7 @@ Name = **topic + kind** (`dockerref`, `k8sconv`, `gitRules`). The full rules are
    - Never edit the user's rc by hand for convTools. What the shell needs changes in `convtools.zsh` / `convtools.bash`, which the block sources.
    - Only zsh and bash. For another shell (fish etc.), ask the user before you write anything.
 
-3. The new window depends on the user's terminal. `refs <sheet>` opens kitty if there is one, otherwise less in the same terminal. For another terminal, change the `kitty …` line in `convtools.zsh` / `convtools.bash`. Find which terminal they use (`echo $TERM`, `ps -o comm= -p $PPID`). The `less …` part stays as it is: `less -c -Ps"$lessprompt" $files`. The terminal must start inside the folder, so that the less prompt shows only the sheet's name:
+3. The new window depends on the user's terminal. `refs <sheet>` opens kitty if there is one, otherwise less in the same terminal. For another terminal, change the `kitty …` line in `convtools.zsh` / `convtools.bash`. Find which terminal they use (`echo $TERM`, `ps -o comm= -p $PPID`). The `less …` part stays as it is: `less -c -Ps"$lessprompt" $files`. The terminal must start inside the folder, so that the less prompt shows the sheet's short path (`ref/dockerref`):
 
    | Terminal | Line |
    |---|---|
@@ -156,7 +159,7 @@ Every line of a sheet must be true **on this machine**. Never write from memory 
 3. Write the short sheet(s) and the `Rules` sheet in the folder of their kind (`~/.convTools/ref/dockerref`, `~/.convTools/rules/dockerRules`) or in `~/.convTools/local/`, in the layout of `convRules.md`. Link related topics both ways.
 4. Add one row to `refs` (generic) or `local/refs` (personal), in the right group (`convRules.md` §8).
 5. Run `python3 ~/.convTools/check.py`: it must print `OK`.
-6. Try it in a new shell: `zsh -ic '<short>; <long>; refs; refs <kind>'`. The rc needs no change: the alias makes itself.
+6. Try it in a new shell: `zsh -ic '<short>; <long>; refs; refs <kind>'`. The rc needs no change: the alias is created automatically.
 7. Generic: write it in the other branch's language too (§1), update the topic table of `README.md` if it has one, and commit. Personal: wherever the user keeps `local/`, e.g. their dotfiles.
 
 ## 7. Removing a topic

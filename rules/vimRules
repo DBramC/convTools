@@ -1,6 +1,10 @@
 VIM · everything
 Keys: vimkeys
 
+  The same everywhere: Neovim, vim on a server or in a container, and
+  VS Code with the vim extension.
+  To learn it from the start, with exercises:  vimtutor  or  nvim +Tutor
+
 1. Modes
 ════════
 
@@ -32,9 +36,9 @@ Keys: vimkeys
 │ d         │ delete (and keep it for p)                                │
 │ c         │ delete and go into insert                                 │
 │ y         │ copy (yank)                                               │
-│ > / <     │ indent in / out                                           │
+│ > / <     │ indent more / less                                        │
 │ gU / gu   │ uppercase / lowercase                                     │
-│ =         │ the right indentation                                     │
+│ =         │ fix the indentation                                       │
 └───────────┴───────────────────────────────────────────────────────────┘
 
 3. Moving
@@ -125,7 +129,7 @@ Keys: vimkeys
 ├──────────────────────┼────────────────────────────────────────────────┤
 │ :w / :q / :wq / :q!  │ save / quit / both / quit without saving       │
 │ :e file              │ open a file                                    │
-│ :sp / :vs            │ split the screen across / down                 │
+│ :sp / :vs            │ split the window horizontally / vertically     │
 │ Ctrl+w h/j/k/l       │ to the window in that direction                │
 │ Ctrl+w q / Ctrl+w o  │ close this one / keep only this one            │
 │ :bn / :bp            │ next / previous open file                      │

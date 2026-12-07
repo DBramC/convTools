@@ -99,9 +99,9 @@ Keys: k9skeys | See also: kubectlRules
 ═══════════
 
   ~/.config/k9s/config.yaml     general (e.g. readOnly, refreshRate)
-  ~/.config/k9s/aliases.yaml    my own short names: dp → deployments
-  ~/.config/k9s/hotkeys.yaml    my own keys for screens
-  ~/.config/k9s/plugins.yaml    my own commands on a resource
+  ~/.config/k9s/aliases.yaml    your own short names: dp → deployments
+  ~/.config/k9s/hotkeys.yaml    your own keys for screens
+  ~/.config/k9s/plugins.yaml    your own commands on a resource
   ~/.config/k9s/skins/          colors
 
 9. More

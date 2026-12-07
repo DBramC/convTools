@@ -1,8 +1,8 @@
 TERRAFORM · commands
 
   Everything: terraformRules
-  I write in .tf the infrastructure I want, terraform builds it and
-  remembers what it built in the state.
+  You describe the infrastructure in .tf files; terraform builds it and
+  records in the state what it built.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Command                          │ What it does                       │
@@ -13,7 +13,7 @@ TERRAFORM · commands
 │ terraform plan                   │ what will change, changing nothing │
 │ terraform plan -out=tf.plan      │ keep the plan                      │
 │ terraform apply tf.plan          │ do exactly this plan               │
-│ terraform apply                  │ plan, then ask yes                 │
+│ terraform apply                  │ plan, then asks for yes            │
 │ terraform destroy                │ delete what it built               │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ terraform output                 │ the outputs, e.g. IP, URL          │

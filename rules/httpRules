@@ -28,7 +28,7 @@ Commands: httpref | Knowledge: httpconv | See also: tlsRules
 │ GET      │ no     │ yes        │ read                                 │
 │ HEAD     │ no     │ yes        │ like GET, only headers               │
 │ POST     │ yes    │ no         │ create / an action                   │
-│ PUT      │ yes    │ yes        │ replace it all                       │
+│ PUT      │ yes    │ yes        │ replace the whole object             │
 │ PATCH    │ yes    │ no         │ change part of it                    │
 │ DELETE   │ no     │ yes        │ delete                               │
 │ OPTIONS  │ no     │ yes        │ what is allowed (CORS preflight)     │
@@ -47,8 +47,8 @@ Commands: httpref | Knowledge: httpconv | See also: tlsRules
 │ 200  │ OK                                                             │
 │ 201  │ created, usually with Location                                 │
 │ 204  │ OK, without a body                                             │
-│ 301  │ moved for good | 308 the same, keeping the method              │
-│ 302  │ moved for now | 307 the same, keeping the method               │
+│ 301  │ moved permanently | 308 the same, keeping the method           │
+│ 302  │ moved temporarily | 307 the same, keeping the method           │
 │ 304  │ not modified (with ETag / If-None-Match)                       │
 │ 400  │ bad request                                                    │
 │ 401  │ no identity or a wrong one (authentication)                    │
@@ -89,8 +89,8 @@ Commands: httpref | Knowledge: httpconv | See also: tlsRules
 ═══════════
 
   HTTP/1.1   text, one request at a time per connection
-  HTTP/2     binary, many requests at once on one connection, over TLS
-  HTTP/3     over QUIC (UDP), faster on bad networks
+  HTTP/2     binary, many requests at once on one connection, usually TLS
+  HTTP/3     over QUIC (UDP), faster on lossy networks
 
 6. Proxies, ingress, health checks
 ══════════════════════════════════
@@ -102,10 +102,10 @@ Commands: httpref | Knowledge: httpconv | See also: tlsRules
   and http. The real ones are in X-Forwarded-For and X-Forwarded-Proto.
 
   Health checks:
-    /healthz, /livez    am I alive?  if not, restart     (livenessProbe)
-    /readyz             can I take traffic?               (readinessProbe)
-  Readiness does not check other services' databases: if the database
-  goes down, everything goes down.
+    /healthz, /livez    alive?  if not, restart          (livenessProbe)
+    /readyz             ready for traffic?                (readinessProbe)
+  Readiness should not depend on a shared database: if the database
+  goes down, every pod becomes not ready at once.
 
 7. Authentication
 ═════════════════
@@ -126,13 +126,13 @@ Commands: httpref | Knowledge: httpconv | See also: tlsRules
 ════════
 
 ┌────────────────────────┬──────────────────────────────────────────────┐
-│ I see                  │ Look at                                      │
+│ You see                │ Look at                                      │
 ├────────────────────────┼──────────────────────────────────────────────┤
 │ 404 only from outside  │ the ingress's host and path, the Host header │
 │ 502 / 503 at ingress   │ the service's endpoints, the pods' readiness │
 │ 504                    │ the proxy's timeouts, slow queries           │
-│ redirect loop          │ the proxy sends http, the app https again:   │
-│                        │ X-Forwarded-Proto                            │
+│ redirect loop          │ the proxy sends http, the app redirects      │
+│                        │ to https again: X-Forwarded-Proto            │
 │ CORS in the browser    │ Access-Control-Allow-Origin is missing; curl │
 │                        │ does not show it                             │
 │ 413                    │ body size in the ingress / nginx             │

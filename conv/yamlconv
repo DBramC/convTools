@@ -24,7 +24,7 @@ YAML · what to know
 │ Trap             │ Write                                              │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ version: 1.10    │ "1.10", or it becomes the number 1.1               │
-│ zip: 01234       │ "01234", or it becomes the octal number 668        │
+│ zip: 01234       │ "01234", or a number: 1234 (octal 668 in YAML 1.1) │
 │ port: "8080"     │ Kubernetes ports want a number, env a string       │
 │ pass: abc #1     │ "abc #1": ' #' starts a comment                    │
 │ msg: a: b        │ "a: b": ': ' confuses it                           │

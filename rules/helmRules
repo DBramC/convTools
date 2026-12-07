@@ -7,7 +7,7 @@ Commands: helmref | See also: kubectlRules
   For Helm 4: where a flag was renamed, the old name is in parentheses.
 
   chart (templates + values.yaml)
-        + my own values ──▶ YAML ──▶ cluster = release
+        + your own values ──▶ YAML ──▶ cluster = release
 
 ┌─────────────┬─────────────────────────────────────────────────────────┐
 │ Term        │ What it is                                              │
@@ -39,7 +39,7 @@ Commands: helmref | See also: kubectlRules
 │ keep the old ones on upgrade     │ --reset-then-reuse-values          │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  I keep the values in a file in git, not in a --set that is forgotten.
+  Keep the values in a file in git, not in a --set that is forgotten.
 
 3. Install, upgrade, rollback
 ═════════════════════════════
@@ -70,8 +70,8 @@ Commands: helmref | See also: kubectlRules
   helm show chart bitnami/nginx    the chart's version, description
   helm pull bitnami/nginx --untar  download the chart to read it
 
-5. My own chart
-═══════════════
+5. Your own chart
+═════════════════
 
   helm create mychart
     mychart/
@@ -91,7 +91,7 @@ Commands: helmref | See also: kubectlRules
 │ {{ .Values.x | default "a" }}    │ x, or "a" if it is missing         │
 │ {{ .Values.x | quote }}          │ inside " "                         │
 │ {{- if .Values.tls.enabled }}    │ a piece only if true, up to the    │
-│   …  {{- end }}                  │ end | - trims the spaces next to it│
+│   …  {{- end }}                  │ end | - trims the whitespace       │
 │ {{- range .Values.ports }}       │ once for every item                │
 │ {{- toYaml .Values.res |         │ a whole YAML block, indented 12    │
 │       nindent 12 }}              │                                    │

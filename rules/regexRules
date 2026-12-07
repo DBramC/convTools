@@ -59,7 +59,7 @@ Knowledge: regexconv | See also: bashRules
   (a|b)c            ac or bc
   \1                what the 1st group took (in sed: in the replacement)
   (?:abc)           a group that is not kept (PCRE)
-  (?<ver>\d+)       a named group (PCRE, Python)
+  (?<ver>\d+)       a named group (PCRE; in Python (?P<ver>\d+))
   (?=x)  (?!x)      followed / not followed by x, not taking it (PCRE)
 
   sed -E 's/(\w+)@(\w+)/\2 at \1/'        swaps two pieces

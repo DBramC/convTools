@@ -15,7 +15,7 @@ TERMINAL · keys
 │ Ctrl+_           │ undo                                               │
 │ Ctrl+r           │ search the history, Ctrl+r again = older           │
 │ Alt+.            │ insert the last argument of the previous command   │
-│ Ctrl+x Ctrl+e    │ the long command in $EDITOR (bash, Oh My Zsh)      │
+│ Ctrl+x Ctrl+e    │ open the command in $EDITOR (bash, Oh My Zsh)      │
 │ Tab Tab          │ completion: commands, files, flags                 │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ Ctrl+c           │ stop the running command                           │

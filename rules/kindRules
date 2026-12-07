@@ -19,7 +19,7 @@ Commands: kindref | See also: kubectlRules
 │ context           │ kind-<name> in ~/.kube/config                     │
 │ node image        │ kindest/node:vX.Y.Z: which Kubernetes version     │
 │ extraPortMappings │ a port of the laptop → a port of the node, to     │
-│                   │ reach a NodePort or the ingress                   │
+│                   │ reach a NodePort                                  │
 │ extraMounts       │ a folder of the laptop inside the node            │
 └───────────────────┴───────────────────────────────────────────────────┘
 
@@ -31,15 +31,9 @@ Commands: kindref | See also: kubectlRules
     apiVersion: kind.x-k8s.io/v1alpha4
     nodes:
       - role: control-plane
-        labels:
-          ingress-ready: "true"           # the ingress runs here
         extraPortMappings:
-          - containerPort: 80             # the node's :80
-            hostPort: 80                  # on my localhost:80
-          - containerPort: 443
-            hostPort: 443
-          - containerPort: 30080          # a NodePort
-            hostPort: 30080
+          - containerPort: 30080          # a NodePort of the node
+            hostPort: 30080               # on your localhost:30080
       - role: worker
       - role: worker
 
@@ -47,8 +41,8 @@ Commands: kindref | See also: kubectlRules
   Another Kubernetes version:  --image kindest/node:v1.33.1
   (the versions: in kind's releases on GitHub)
 
-3. My own images
-════════════════
+3. Your own images
+══════════════════
 
   docker build -t shop:1.0 .
   kind load docker-image shop:1.0 -n dev
@@ -57,8 +51,8 @@ Commands: kindref | See also: kubectlRules
   Every new build: a new tag (1.1), or kind load again + rollout restart.
   Check:  docker exec dev-control-plane crictl images | grep shop
 
-4. How I reach the application
-══════════════════════════════
+4. Reaching the application
+═══════════════════════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
 │ Way                  │ What it needs                                  │
@@ -66,16 +60,15 @@ Commands: kindref | See also: kubectlRules
 │ port-forward         │ nothing: kubectl port-forward svc/web 8080:80  │
 │ NodePort             │ a Service of type NodePort with nodePort:      │
 │                      │ 30080, and the same in extraPortMappings       │
-│ Ingress              │ an ingress controller + ports 80/443 in config │
+│ Ingress              │ cloud-provider-kind, running on the laptop     │
 │ LoadBalancer         │ cloud-provider-kind, or MetalLB                │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  Ingress NGINX for kind:
-    kubectl apply -f \
-      https://kind.sigs.k8s.io/examples/ingress/deploy-ingress-nginx.yaml
-    kubectl wait -n ingress-nginx --for=condition=ready pod \
-      -l app.kubernetes.io/component=controller --timeout=90s
-  Then an Ingress with host shop.localhost → http://shop.localhost
+  cloud-provider-kind (v0.9+) gives IPs to LoadBalancer and Ingress:
+    go install sigs.k8s.io/cloud-provider-kind@latest  (or a release)
+    cloud-provider-kind               keep it running; needs docker access
+  Then:  kubectl get ingress  →  ADDRESS is the IP to open
+  Ingress NGINX was retired in March 2026: not for new clusters.
 
 5. Many clusters
 ════════════════
@@ -89,12 +82,12 @@ Commands: kindref | See also: kubectlRules
 ════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ I see                            │ Look at                            │
+│ Symptom                          │ Look at                            │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ErrImagePull for my own image    │ kind load, and IfNotPresent        │
+│ ErrImagePull for your own image  │ kind load, and IfNotPresent        │
 │ create cluster fails             │ --retain and kind export logs      │
 │ too many open files              │ inotify limits: see Known Issues   │
-│ I cannot reach the NodePort      │ extraPortMappings in the config,   │
+│ the NodePort does not answer     │ extraPortMappings in the config,   │
 │                                  │ which apply only at create         │
 │ the cluster is gone after reboot │ docker ps -a: start the containers │
 └──────────────────────────────────┴────────────────────────────────────┘

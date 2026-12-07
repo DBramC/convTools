@@ -25,6 +25,3 @@ VIM · keys
 └──────────────────┴────────────────────────────────────────────────────┘
 
   The logic:  [count] verb object    d3w = delete 3 words
-
-  True everywhere: Neovim, vim on a server or a container, VS Code's vim
-  extension.  From the start, with exercises:  vimtutor  or  nvim +Tutor

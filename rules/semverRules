@@ -36,7 +36,7 @@ Knowledge: semverconv | See also: commitRules
 ═════════════════════════
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ I write          │ Takes                                              │
+│ You write        │ Takes                                              │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ 1.4.2            │ only this one                                      │
 │ ^1.4.2           │ >=1.4.2 <2.0.0: no new MAJOR (npm default)         │
@@ -70,7 +70,7 @@ Knowledge: semverconv | See also: commitRules
 
   git tag -a v1.5.0 -m "v1.5.0"      annotated tag: has an author, a date
   git push origin v1.5.0             tags do not go with git push
-  git describe --tags                where I am relative to the last one
+  git describe --tags                where you are relative to the last tag
   git tag -l 'v1.*'                  a list
   gh release create v1.5.0 --generate-notes
 
@@ -82,7 +82,7 @@ Knowledge: semverconv | See also: commitRules
 ┌──────────────────────┬────────────────────────────────────────────────┐
 │ Tag                  │ Which                                          │
 ├──────────────────────┼────────────────────────────────────────────────┤
-│ web:1.5.0            │ exactly this one, never changes                │
+│ web:1.5.0            │ exactly this one, by convention never moves    │
 │ web:1.5              │ the latest 1.5.x, it moves                     │
 │ web:1                │ the latest 1.x.y, it moves                     │
 │ web:latest           │ whatever was pushed last: not in prod          │
@@ -90,8 +90,8 @@ Knowledge: semverconv | See also: commitRules
 │ web@sha256:…         │ the digest: immutable, the safest              │
 └──────────────────────┴────────────────────────────────────────────────┘
 
-  Helm Chart.yaml:  version = the chart's (semver, required)
-                    appVersion = the application's inside
+  Helm Chart.yaml:  version = the chart's own version (semver, required)
+                    appVersion = the version of the app it deploys
   Only the image changes? The chart's version goes up too.
 
 7. More

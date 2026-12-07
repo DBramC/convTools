@@ -45,7 +45,7 @@ Commands: vagrantref | See also: ansibleRules
     end
   end
 
-  Many alike VMs with a loop:
+  Many identical VMs with a loop:
     (1..3).each do |i|
       config.vm.define "node#{i}" do |n|
         n.vm.network :private_network, ip: "192.168.56.#{10 + i}"
@@ -104,14 +104,14 @@ Commands: vagrantref | See also: ansibleRules
 ════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ I see                            │ Look at                            │
+│ Symptom                          │ Look at                            │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ box … doesn't support libvirt    │ another box, or VirtualBox         │
-│ permission denied on libvirt     │ groups: libvirt (after a login)    │
+│ permission denied on libvirt     │ join group libvirt, log in again   │
 │ NFS asks for a password / fails  │ type: "rsync" in synced_folder     │
 │ IP conflict                      │ another subnet in private_network  │
 │ the VM does not show             │ vagrant global-status --prune      │
-│ I want details                   │ VAGRANT_LOG=info vagrant up        │
+│ more details                     │ VAGRANT_LOG=info vagrant up        │
 └──────────────────────────────────┴────────────────────────────────────┘
 
 7. More

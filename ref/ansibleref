@@ -1,13 +1,13 @@
 ANSIBLE · commands
 
   Everything: ansibleRules | See also: yamlconv, sshref
-  Configures many servers over SSH, with no agent. I write what I want
-  in YAML (a playbook), and it runs again without breaking anything.
+  Configures many servers over SSH, with no agent. You describe the
+  result in YAML (a playbook); running it again changes nothing.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Command                          │ What it does                       │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ansible all -i inv.ini -m ping   │ can I reach them all?              │
+│ ansible all -i inv.ini -m ping   │ are all hosts reachable?           │
 │ ansible web -a 'uptime'          │ one command on a group             │
 │ ansible web -b -m apt \          │ ad-hoc module, with sudo (-b)      │
 │   -a 'name=nginx state=present'  │                                    │
@@ -20,7 +20,7 @@ ANSIBLE · commands
 │ … -K                             │ ask for the sudo password          │
 │ ansible-inventory --graph        │ the servers and the groups         │
 │ ansible-doc apt                  │ the docs of a module               │
-│ ansible-vault edit secrets.yml   │ encrypted secrets                  │
+│ ansible-vault edit secrets.yml   │ edit an encrypted file             │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   inv.ini:   [web]                    site.yml:   - hosts: web

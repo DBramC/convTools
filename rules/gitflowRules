@@ -79,9 +79,9 @@ Knowledge: gitflowconv | See also: gitRules, ghRules
 5. Review
 ═════════
 
-  The writer:    a small PR (< 400 lines), a description of why, how I
-                 tested it, screenshots if it is UI
-  The reviewer:  correct? safe? tests? will I understand it in 6 months?
+  The writer:    a small PR (< 400 lines), a description of why, how it was
+                 tested, screenshots if it is UI
+  The reviewer:  correct? safe? tests? will it be clear in 6 months?
                  comments on the code, not on the person
   Draft PR:      gh pr create --draft: feedback early
 
@@ -103,11 +103,11 @@ Knowledge: gitflowconv | See also: gitRules, ghRules
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ conflicts in the PR              │ rebase on origin/main, resolve,    │
 │                                  │ push --force-with-lease (gitRules) │
-│ I committed to main by mistake   │ git switch -c feature/x, then      │
+│ committed to main by mistake     │ git switch -c feature/x, then      │
 │                                  │ git branch -f main origin/main     │
 │ something bad got into main      │ git revert <sha> in a new PR, not  │
 │                                  │ reset: everyone has main           │
-│ the branch fell weeks behind     │ smaller PRs next time              │
+│ the branch fell weeks behind     │ rebase now; smaller PRs next time  │
 └──────────────────────────────────┴────────────────────────────────────┘
 
 8. More

@@ -8,20 +8,20 @@ Commands: kubectlref | See also: k8sRules
                                   ▲
                           ConfigMap, Secret, PVC
 
-  I write in YAML what I want (spec), the cluster makes it true (status).
-  I delete a pod: the Deployment makes another one at once.
+  You write in YAML what you want (spec); the cluster makes it so (status).
+  Delete a pod: the Deployment makes another one at once.
 
 ┌─────────────┬────────┬────────────────────────────────────────────────┐
 │ Kind        │ Short  │ What it is                                     │
 ├─────────────┼────────┼────────────────────────────────────────────────┤
 │ Pod         │ po     │ one or more containers together, temporary     │
 │ Deployment  │ deploy │ keeps N pods alive, does rolling updates       │
-│ ReplicaSet  │ rs     │ made by the Deployment, I leave it alone       │
+│ ReplicaSet  │ rs     │ made by the Deployment; leave it alone         │
 │ Service     │ svc    │ fixed name and IP for pods with same labels    │
 │ Ingress     │ ing    │ HTTP from outside, with domain and path        │
 │ ConfigMap   │ cm     │ settings as env or files                       │
 │ Secret      │ secret │ for passwords: base64, not encryption          │
-│ PVC         │ pvc    │ I ask for a disk that stays when the pod dies  │
+│ PVC         │ pvc    │ a request for a disk that outlives the pod     │
 │ Namespace   │ ns     │ a separate space for names, e.g. dev, prod     │
 │ StatefulSet │ sts    │ for databases: a fixed name and disk per pod   │
 │ DaemonSet   │ ds     │ one pod on every node                          │
@@ -29,8 +29,8 @@ Commands: kubectlref | See also: k8sRules
 │ Node        │ no     │ a machine of the cluster                       │
 └─────────────┴────────┴────────────────────────────────────────────────┘
 
-2. Looking
-══════════
+2. Inspecting
+═════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Command                          │ What it shows                      │
@@ -42,7 +42,7 @@ Commands: kubectlref | See also: k8sRules
 │ kubectl get deploy web -o yaml   │ the whole YAML, as it is now       │
 │ kubectl get po -o jsonpath=\     │ one field, e.g. the IPs            │
 │   '{.items[*].status.podIP}'     │                                    │
-│ kubectl get endpoints web        │ which pods the service sends to    │
+│ kubectl describe svc web         │ which pods the service sends to    │
 │ kubectl top po  /  top no        │ CPU and memory (needs metrics)     │
 │ kubectl api-resources            │ all the kinds and the short names  │
 │ kubectl explain deploy.spec      │ the docs of every field            │
@@ -95,14 +95,14 @@ Commands: kubectlref | See also: k8sRules
 │ CreateContainerConfig… │ a ConfigMap or Secret is missing             │
 │ OOMKilled              │ went over limits.memory                      │
 │ Running, 0/1 Ready     │ the readinessProbe fails                     │
-│ Service, no endpoints  │ the selector does not match the labels       │
+│ Service, 0 endpoints   │ the selector does not match the labels       │
 └────────────────────────┴──────────────────────────────────────────────┘
 
   kubectl logs web-x -c sidecar             one container of a pod with many
-  kubectl logs deploy/web --all-containers  logs from the deployment
+  kubectl logs deploy/web --all-pods        every pod of the deployment
   kubectl run tmp --rm -it --image=busybox -- sh
                                             a temporary pod for wget, nslookup
-  kubectl debug -it web-x --image=busybox   a debug container next to the pod
+  kubectl debug -it web-x --image=busybox   a debug container inside the pod
   kubectl port-forward po/web-x 8080:80     try the pod without a service
 
 6. The YAML
@@ -142,8 +142,8 @@ Commands: kubectlref | See also: k8sRules
 7. Contexts and namespaces
 ══════════════════════════
 
-  kubectl config get-contexts                   which clusters I know
-  kubectl config current-context                which one I am on
+  kubectl config get-contexts                   your kubeconfig contexts
+  kubectl config current-context                which one is active
   kubectl config use-context kind-x             switch cluster
   kubectl config set-context --current --namespace=dev
   kubectl create ns dev                         a new namespace

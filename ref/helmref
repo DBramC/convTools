@@ -16,7 +16,7 @@ HELM · commands
 │   bitnami/nginx -f values.yaml   │                                    │
 │ helm list -A                     │ the releases in all namespaces     │
 │ helm status web                  │ the state and the chart's notes    │
-│ helm get values web              │ the values I gave                  │
+│ helm get values web              │ the values you set                 │
 │ helm history web                 │ the revisions of the release       │
 │ helm rollback web 2              │ back to revision 2                 │
 │ helm uninstall web               │ delete the release                 │

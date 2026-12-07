@@ -12,17 +12,17 @@ CRON · what to know
   * * * * *  command
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
-│ I write          │ When                                               │
+│ You write        │ When                                               │
 ├──────────────────┼────────────────────────────────────────────────────┤
 │ */5 * * * *      │ every 5 minutes                                    │
 │ 0 * * * *        │ every hour, at :00                                 │
 │ 30 2 * * *       │ every day at 02:30                                 │
-│ 0 9 * * 1-5      │ Monday - Friday at 09:00                           │
+│ 0 9 * * 1-5      │ Monday to Friday at 09:00                          │
 │ 0 0 1 * *        │ on the 1st of every month                          │
 │ 0 3 * * 0        │ every Sunday at 03:00                              │
 │ 0 8,20 * * *     │ at 08:00 and at 20:00                              │
 └──────────────────┴────────────────────────────────────────────────────┘
 
   *  every   ,  list   -  range   /  step
-  crontab -e  edit   |   crontab -l  mine
+  crontab -e  edit   |   crontab -l  list
   The time is the server's, usually UTC. Check:  crontab.guru

@@ -10,10 +10,10 @@ Commands: linuxref | See also: netRules, bashRules
 │ /etc         │ settings of the whole system                           │
 │ /var/log     │ logs, the ones not in journalctl                       │
 │ /var/lib     │ data of services: docker, postgres, jenkins            │
-│ /home/alice  │ my own, ~                                              │
+│ /home/alice  │ the user's home folder, ~                              │
 │ /tmp         │ temporary, deleted on reboot                           │
 │ /usr/bin     │ the system's programs                                  │
-│ /usr/local   │ programs I installed by hand                           │
+│ /usr/local   │ programs installed by hand                             │
 │ /opt         │ big programs in their own folder                       │
 │ /proc, /sys  │ the kernel as files: /proc/cpuinfo, /proc/meminfo      │
 │ /dev         │ devices: disks, /dev/null                              │
@@ -42,7 +42,7 @@ Commands: linuxref | See also: netRules, bashRules
 │ chmod u+x,g-w f                  │ add / remove one                   │
 │ chmod -R g+rX dir                │ recursive; X = x only on folders   │
 │ sudo chown -R app:app /srv/app   │ owner and group                    │
-│ umask                            │ what is taken from new files       │
+│ umask                            │ bits removed from new files        │
 │ chmod u+s / g+s / +t             │ setuid / new files get the         │
 │                                  │ folder's group / sticky (/tmp)     │
 └──────────────────────────────────┴────────────────────────────────────┘
@@ -51,7 +51,7 @@ Commands: linuxref | See also: netRules, bashRules
 ═════════════════
 
   sudo useradd -m -s /bin/bash app      a new user with a home
-  sudo usermod -aG docker $USER         into a group (works after a login)
+  sudo usermod -aG docker $USER         into a group (after a new login)
   sudo passwd app                       password
   sudo -u app whoami                    a command as another user
   sudo visudo                           sudo settings, with a check
@@ -63,7 +63,7 @@ Commands: linuxref | See also: netRules, bashRules
 ┌──────────────────────────────────┬────────────────────────────────────┐
 │ Command                          │ What it does                       │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ps aux --sort=-%mem | head       │ who eats memory                    │
+│ ps aux --sort=-%mem | head       │ sorted by memory                   │
 │ ps -ef --forest                  │ who started whom                   │
 │ pgrep -a java  /  pkill java     │ find / stop by name                │
 │ kill -15 PID                     │ SIGTERM: close properly (default)  │
@@ -89,7 +89,7 @@ Commands: linuxref | See also: netRules, bashRules
 │ sudo systemctl disable x         │ not at boot                        │
 │ systemctl list-units --failed    │ what failed                        │
 │ systemctl cat x                  │ the service's file                 │
-│ sudo systemctl edit x            │ my own changes, apart              │
+│ sudo systemctl edit x            │ your changes, in a drop-in file    │
 │ sudo systemctl daemon-reload     │ after a change to a .service       │
 │ systemctl list-timers            │ timers, the new cron (cronRules)   │
 └──────────────────────────────────┴────────────────────────────────────┘
@@ -97,6 +97,7 @@ Commands: linuxref | See also: netRules, bashRules
   /etc/systemd/system/app.service:
     [Unit]
     Description=My app
+    Wants=network-online.target
     After=network-online.target
     [Service]
     User=app
@@ -112,10 +113,10 @@ Commands: linuxref | See also: netRules, bashRules
 
   journalctl -u app -f                 live
   journalctl -u app --since "1 hour ago"
-  journalctl -b -p warning             warnings and up, since the boot
+  journalctl -b -p warning             warnings and worse, this boot
   journalctl -k                        the kernel's messages (dmesg)
   journalctl --disk-usage              how much space they take
-  tail -f /var/log/nginx/error.log     old style logs in files
+  tail -f /var/log/nginx/error.log     logs that are kept as files
 
 7. Disks
 ════════
@@ -124,9 +125,9 @@ Commands: linuxref | See also: netRules, bashRules
 │ Command                          │ What it does                       │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ df -h                            │ free space per disk                │
-│ df -i                            │ inodes: full of many small files   │
+│ df -i                            │ inodes (many small files)          │
 │ du -sh * | sort -h               │ what takes space here              │
-│ du -xh / | sort -h | tail -20    │ the 20 biggest on the whole disk   │
+│ du -xh / | sort -h | tail -20    │ the 20 biggest folders on /        │
 │ lsblk  /  sudo blkid             │ disks and partitions / UUID        │
 │ mount  /  /etc/fstab             │ what is mounted / what at boot     │
 │ sudo lsof +L1                    │ deleted files a process still      │
@@ -140,7 +141,7 @@ Commands: linuxref | See also: netRules, bashRules
 ═════════════════════════════
 
   sudo apt update                      a new package list
-  sudo apt upgrade                     update what I have
+  sudo apt upgrade                     update the installed packages
   apt search x / apt show x            search / information
   sudo apt install x / remove x        install / remove
   dpkg -L x                            the files of a package

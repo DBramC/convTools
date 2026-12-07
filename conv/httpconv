@@ -18,17 +18,17 @@ HTTP · what to know
 │ Code │ What it means, and where to look                               │
 ├──────┼────────────────────────────────────────────────────────────────┤
 │ 200  │ OK | 201 created | 204 OK without a body                       │
-│ 301  │ moved for good (302 for now): see the Location header          │
+│ 301  │ moved permanently (302: temporarily): see Location             │
 │ 304  │ not modified, take it from the cache                           │
 │ 400  │ bad request: the body or the parameters                        │
-│ 401  │ I do not know who you are: token missing or expired            │
-│ 403  │ I know who you are, but it is not allowed                      │
+│ 401  │ not authenticated: token missing or expired                    │
+│ 403  │ authenticated, but not allowed                                 │
 │ 404  │ not found: wrong path, or wrong host in the ingress            │
 │ 429  │ too many requests (rate limit)                                 │
-│ 500  │ the application crashed: the application's logs                │
+│ 500  │ an error in the application: see its logs                      │
 │ 502  │ the proxy got a bad answer from the backend: is it up?         │
 │ 503  │ no backend available: pods not ready, maintenance              │
 │ 504  │ the proxy waited for the backend and timed out                 │
 └──────┴────────────────────────────────────────────────────────────────┘
 
-  4xx = the asker's fault   5xx = the server's fault
+  4xx = a client error   5xx = a server error

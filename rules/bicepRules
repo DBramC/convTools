@@ -6,7 +6,7 @@ Commands: bicepref
 
   main.bicep ──az deployment──▶ ARM JSON ──▶ Azure Resource Manager
        ▲                                            │
-       └──── what-if: the difference with what exists ┘
+       └── what-if: the difference with what exists ┘
 
 ┌─────────────┬─────────────────────────────────────────────────────────┐
 │ Term        │ What it is                                              │
@@ -18,11 +18,11 @@ Commands: bicepref
 │ output      │ output, e.g. an id or a URL                             │
 │ scope       │ where the deploy goes: resource group, subscription,    │
 │             │ management group, tenant                                │
-│ existing    │ something that exists already: I read it, not create it │
+│ existing    │ an existing resource: it is read, not created           │
 └─────────────┴─────────────────────────────────────────────────────────┘
 
-  There is no state file. What I delete from the code STAYS in Azure,
-  unless I use deployment stacks (§7).
+  There is no state file. What you delete from the code STAYS in Azure,
+  unless you use deployment stacks (§7).
 
 2. One file
 ═══════════
@@ -71,7 +71,7 @@ Commands: bicepref
 ══════════════════════════════════
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ I write                          │ What it does                       │
+│ Code                             │ What it does                       │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ resource x '…' = if (env ==      │ exists only if it is true          │
 │   'prod') { … }                  │                                    │
@@ -85,7 +85,7 @@ Commands: bicepref
 │ a.?b  /  a ?? 'def'              │ safe field / default when null     │
 └──────────────────────────────────┴────────────────────────────────────┘
 
-  Dependencies come by themselves when I use st.id somewhere.
+  Dependencies are added automatically when you use st.id somewhere.
 
   resource kv 'Microsoft.KeyVault/vaults@2023-07-01' existing = {
     name: 'kv-shop'
@@ -114,7 +114,7 @@ Commands: bicepref
 │ az deployment sub create \       │ to a subscription, e.g. to create  │
 │   -l westeurope                  │ the resource groups                │
 │ … what-if                        │ what will change                   │
-│ … create --confirm-with-what-if  │ what-if, then a question           │
+│ … create --confirm-with-what-if  │ what-if, then asks to confirm      │
 │ … create --mode Complete         │ deletes what is in the group but   │
 │                                  │ not in the file: careful!          │
 │ az deployment group list -g rg \ │ the earlier deploys                │
@@ -142,7 +142,7 @@ Commands: bicepref
   az bicep decompile -f old.json          ARM JSON → Bicep
   az bicep lint -f main.bicep
   bicepconfig.json                        the linter's settings
-  VS Code: the Bicep extension, completes Azure's types
+  VS Code: the Bicep extension, with completion for Azure types
 
 9. More
 ═══════

@@ -15,10 +15,10 @@ SSH · commands
 │ scp host:/var/log/app.log .      │ copy from the server               │
 │ rsync -avz site/ host:/srv/site/ │ sync a folder, only the changes    │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ ssh -L 5432:localhost:5432 host  │ the server's database on my own    │
+│ ssh -L 5432:localhost:5432 host  │ the server's database on your own  │
 │                                  │ localhost:5432                     │
 │ ssh -J bastion user@private      │ through a bastion host             │
-│ ssh -v user@host                 │ debug: why I cannot get in         │
+│ ssh -v user@host                 │ debug: why the login fails         │
 │ ssh-keygen -R host               │ delete the old fingerprint         │
 └──────────────────────────────────┴────────────────────────────────────┘
 

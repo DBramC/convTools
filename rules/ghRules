@@ -8,7 +8,7 @@ Commands: ghref | See also: gitRules
   gh auth status                 which account, which scopes
   gh auth refresh -s workflow    add a permission (e.g. for workflows)
   gh auth setup-git              git uses gh's login
-  Inside a repo, gh knows by itself which repo it is.
+  Inside a repo, gh detects the repo by itself.
   Elsewhere:  -R alice/repo
 
 2. Repos
@@ -35,8 +35,8 @@ Commands: ghref | See also: gitRules
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ gh pr create --fill              │ title and text from the commits    │
 │ gh pr create --draft --base dev  │ a draft, to another branch         │
-│ gh pr list --author @me          │ mine                               │
-│ gh pr status                     │ the PRs that concern me            │
+│ gh pr list --author @me          │ yours                              │
+│ gh pr status                     │ the PRs that concern you           │
 │ gh pr view 12 --comments         │ with the comments                  │
 │ gh pr diff 12                    │ the changes                        │
 │ gh pr checkout 12                │ the PR's branch locally            │
@@ -54,7 +54,7 @@ Commands: ghref | See also: gitRules
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ gh run list -w ci.yml            │ the runs of one workflow           │
 │ gh run watch                     │ choose a run and watch it live     │
-│ gh run view 123 --log-failed     │ only the logs that failed          │
+│ gh run view 123 --log-failed     │ only the logs of the failed steps  │
 │ gh run rerun 123 --failed        │ again, only the failed jobs        │
 │ gh workflow list                 │ the workflows                      │
 │ gh workflow run deploy.yml \     │ run a workflow with                │
@@ -87,7 +87,7 @@ Commands: ghref | See also: gitRules
     gh api repos/{owner}/{repo}/branches --jq '.[].name'
     gh api user --jq .login
     gh api -X POST repos/{owner}/{repo}/issues -f title=x
-  {owner} and {repo} are filled in from the repo I am in.
+  {owner} and {repo} are filled in from the repo you are in.
 
 8. Useful
 ═════════
@@ -95,7 +95,7 @@ Commands: ghref | See also: gitRules
   gh browse src/main.go:42           the file at that line, in the browser
   gh search repos kind --language go
   gh gist create f.txt --public
-  gh alias set co 'pr checkout'      my own: gh co 12
+  gh alias set co 'pr checkout'      your own alias: gh co 12
   GH_TOKEN=…                         for CI, instead of gh auth login
 
 9. More

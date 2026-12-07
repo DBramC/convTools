@@ -12,20 +12,20 @@ LINUX · commands
 │ df -h  /  du -sh * | sort -h     │ free disk / what takes space       │
 │ free -h                          │ memory                             │
 │ ps aux | grep java               │ find a process                     │
-│ top  /  htop                     │ who eats CPU and memory            │
-│ kill 1234  /  kill -9 1234       │ stop / by force                    │
+│ top  /  htop                     │ what uses CPU and memory           │
+│ kill 1234  /  kill -9 1234       │ stop / force it (SIGKILL)          │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ systemctl status docker          │ running? and the latest logs       │
 │ sudo systemctl restart docker    │ restart (start, stop, enable)      │
 │ journalctl -u docker -f          │ the logs of a service, live        │
-│ journalctl -p err -b             │ errors since the last boot         │
+│ journalctl -p err -b             │ errors in the current boot         │
 ├──────────────────────────────────┼────────────────────────────────────┤
 │ sudo apt update && sudo apt \    │ update the system                  │
 │   upgrade                        │                                    │
 │ apt search x / apt install x     │ search / install (with sudo)       │
-│ id  /  groups                    │ who I am, in which groups          │
+│ id  /  groups                    │ who you are, in which groups       │
 │ uname -a  /  cat /etc/os-release │ kernel / distribution              │
 └──────────────────────────────────┴────────────────────────────────────┘
 
   755 = rwx r-x r-x (folders, scripts)   644 = rw- r-- r-- (files)
-  600 = only me (keys, .env)
+  600 = only the owner (keys, .env)

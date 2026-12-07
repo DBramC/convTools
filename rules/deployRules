@@ -53,7 +53,7 @@ Knowledge: deployconv | See also: semverRules
 
   Canary:
     a second Deployment with 1 replica next to the 9 old ones: ~10%
-    exact percentages: ingress-nginx canary annotations, Istio,
+    exact percentages: Gateway API weights, Istio,
     Argo Rollouts, Flagger
 
 ┌────────────────┬──────────────────────────────────────────────────────┐
@@ -94,7 +94,7 @@ Knowledge: deployconv | See also: semverRules
   [ ] image with a version tag or a digest, not :latest
   [ ] readinessProbe, resources, more than 1 replica
   [ ] migrations compatible with the previous version
-  [ ] I know how to roll back, and I have tried it
+  [ ] the rollback is known and tested
   [ ] dashboards and alerts for the new version (observconv)
   [ ] not on a Friday afternoon
 

@@ -2,14 +2,14 @@ REFS · catalog                                  ~/.convTools | AGENTS.md
 SYNOPSIS
   [<topic><kind>]…         print here
   refs [keys|ref|conv]     the catalog, or only one kind
-  refs <topic><kind>…      print in a new terminal, with less  (:n :p, q)
-  kind: keys keys | ref commands | conv knowledge | and Rules: all, always
+  refs <topic><kind>…      open in a new terminal, with less  (:n :p, q)
+  kind: keys keys | ref commands | conv knowledge | Rules: all, every topic
 
   Topic     │ Kind             │ For
   ──────────┼──────────────────┼─────────────────────────────────────────
   term      │ keys             │ terminal: zsh, bash
   vim       │ keys             │ the language of vim
-  k9s       │ keys             │ Kubernetes on a screen
+  k9s       │ keys             │ Kubernetes in a terminal UI
   linux     │       ref        │ permissions, processes, systemd, disks
   bash      │       ref        │ pipes, variables, scripts
   ssh       │       ref        │ keys, config, tunnels, rsync
@@ -18,7 +18,7 @@ SYNOPSIS
   docker    │       ref        │ Dockerfile, compose, debug
   kubectl   │       ref        │ Kubernetes, YAML, debug pods
   kind      │       ref        │ Kubernetes in docker
-  helm      │       ref        │ values, my own charts
+  helm      │       ref        │ values, writing your own charts
   ansible   │       ref        │ inventory, playbooks, roles, vault
   vagrant   │       ref        │ VMs with a Vagrantfile and libvirt
   terraform │       ref        │ state, modules

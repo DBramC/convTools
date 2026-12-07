@@ -14,10 +14,10 @@ Commands: dnsref | Knowledge: dnsconv | See also: netRules
 ┌───────────────┬───────────────────────────────────────────────────────┐
 │ Term          │ What it is                                            │
 ├───────────────┼───────────────────────────────────────────────────────┤
-│ resolver      │ asks on my behalf and keeps a cache                   │
+│ resolver      │ asks on the client's behalf, keeps a cache            │
 │ authoritative │ the server that defines the records of a domain       │
 │ zone          │ all the records of a domain, at one DNS provider      │
-│ registrar     │ where I bought the domain; I set the NS there         │
+│ registrar     │ where the domain was bought; the NS are set there     │
 │ TTL           │ how long an answer stays in the caches                │
 │ apex          │ the bare domain, example.com, without www             │
 └───────────────┴───────────────────────────────────────────────────────┘
@@ -34,7 +34,7 @@ Commands: dnsref | Knowledge: dnsconv | See also: netRules
 │        │ records on the same name. For a cloud load balancer:         │
 │        │ ALIAS / ANAME                                                │
 │ MX     │ email, with priority: 10 mail1, 20 mail2                     │
-│ TXT    │ verification (Google, Let's Encrypt DNS-01), SPF, DKIM       │
+│ TXT    │ verification (Google, Let's Encrypt DNS-01), SPF, DKIM,      │
 │        │ DMARC                                                        │
 │ NS     │ the authoritative servers of the domain                      │
 │ SOA    │ zone details: serial, how long an NXDOMAIN is kept           │
@@ -60,8 +60,8 @@ Commands: dnsref | Knowledge: dnsconv | See also: netRules
 │ File / command       │ What it does                                   │
 ├──────────────────────┼────────────────────────────────────────────────┤
 │ /etc/hosts           │ names resolved locally, before DNS             │
-│ /etc/resolv.conf     │ nameserver = whom I ask, search = what I add   │
-│                      │ to bare names                                  │
+│ /etc/resolv.conf     │ nameserver = the server, search = what is      │
+│                      │ added to bare names                            │
 │ /etc/nsswitch.conf   │ hosts: in which order (files, dns, mdns…)      │
 │ getent hosts x       │ as every program resolves it                   │
 │ dig / host           │ ask DNS directly, without /etc/hosts           │
@@ -88,12 +88,12 @@ Commands: dnsref | Knowledge: dnsconv | See also: netRules
 ═════════
 
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ I see                │ Usually                                        │
+│ You see              │ Usually                                        │
 ├──────────────────────┼────────────────────────────────────────────────┤
 │ NXDOMAIN             │ wrong name, or the record is not made yet      │
 │ SERVFAIL             │ the server failed: DNSSEC, NS that do not      │
 │                      │ answer                                         │
-│ timeout              │ the DNS server is unreachable: firewall, 53    │
+│ timeout              │ DNS server unreachable: firewall, port 53      │
 │ old IP               │ cache: wait for the TTL, or ask the NS         │
 │ works with dig,      │ /etc/hosts or the search domain changes the    │
 │ not in the program   │ answer: getent hosts                           │
