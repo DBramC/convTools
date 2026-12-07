@@ -2,12 +2,14 @@
 # Takes convTools out of your shell: deletes the block that install.sh added to ~/.zshrc and ~/.bashrc,
 # from its start line to its end line, and NOTHING else. The sheets in ~/.convTools stay; delete the folder yourself.
 # It touches a file only if it finds exactly one start line and one end line after it. Otherwise it changes nothing.
+# The file as it was before is kept in ~/.convTools/backup/.
 set -euo pipefail
 
 # Same two lines as in install.sh
 BEGIN='#################### CONV TOOLS (start) ####################'
 END='#################### CONV TOOLS (end) ######################'
 
+dir=$HOME/.convTools
 found=0
 for rc in "${ZDOTDIR:-$HOME}/.zshrc" "$HOME/.bashrc"; do
     [[ -f $rc ]] || continue
@@ -21,7 +23,10 @@ for rc in "${ZDOTDIR:-$HOME}/.zshrc" "$HOME/.bashrc"; do
         continue
     fi
 
-    backup=$rc.convtools-backup-$(date +%Y%m%d-%H%M%S)
+    # The rc as it was, in ~/.convTools/backup/; next to the rc only if ~/.convTools is gone already
+    name=${rc##*/}
+    if [[ -d $dir ]]; then mkdir -p "$dir/backup"; backup=$dir/backup/${name#.}-before-uninstall-$(date +%Y%m%d-%H%M%S)
+    else backup=$rc.convtools-backup-$(date +%Y%m%d-%H%M%S); fi
     [[ -e $backup ]] && backup+=.$$   # two runs in the same second keep both backups
     cp -p "$rc" "$backup"
     tmp=$(mktemp)
@@ -39,6 +44,7 @@ done
 if (( found )); then
     echo "Open a new terminal: the open ones keep the aliases and refs until they close."
     echo "The sheets are still in ~/.convTools. To delete them too:  rm -r ~/.convTools"
+    echo "That deletes the backups in ~/.convTools/backup as well: move them out first if you want them."
 else
     echo "No convTools block in ~/.zshrc or ~/.bashrc. Nothing changed."
 fi

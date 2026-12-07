@@ -21,6 +21,10 @@ DOCKER · εντολές
 
 Δουλεύει σε κάθε Linux με zsh ή bash, και θέλει μόνο `cat`, `awk` και `less`. Με [kitty](https://sw.kovidgoyal.net/kitty/), το `refs <sheet>` ανοίγει νέο παράθυρο.
 
+## Πώς ξεκίνησε
+
+Ξεκίνησε με ένα sheet, το `convcommit`: οι κανόνες των [Conventional Commits](https://www.conventionalcommits.org), μια λέξη μακριά την ώρα που γράφεις ένα commit message. Αυτός ο τρόπος δουλειάς (οι κανόνες ενός πράγματος, τυπωμένοι δίπλα στη δουλειά σου όταν τους χρειάζεσαι) εξελίχθηκε σε κάτι περισσότερο: τις εντολές ενός εργαλείου, τα πλήκτρα ενός προγράμματος, τη γνώση πίσω από ένα θέμα, και ένα πλήρες sheet για το καθένα. Το είδος της γνώσης λέγεται ακόμα `conv` από αυτό, και εκείνο το sheet σήμερα είναι το `commitconv`.
+
 ## Εντολές
 
 ```
@@ -45,25 +49,47 @@ refs <θέμα><είδος>…              άνοιξε sheets σε νέο term
 
 ## Εγκατάσταση
 
+Χρειάζεσαι zsh ή bash, και git.
+
+**1. Κατέβασε τα sheets.** Κάνε clone το repo στο `~/.convTools`, στη γλώσσα που θέλεις:
+
 ```bash
-git clone https://github.com/DBramC/convTools ~/.convTools               # αγγλικά
-git clone -b greek https://github.com/DBramC/convTools ~/.convTools      # ελληνικά
+git clone https://github.com/DBramC/convTools ~/.convTools             # αγγλικά
+git clone -b greek https://github.com/DBramC/convTools ~/.convTools    # ελληνικά
+```
+
+**2. Σύνδεσέ το με το shell σου.**
+
+```bash
 ~/.convTools/install.sh
 ```
 
-Άνοιξε νέο terminal και γράψε `refs`. Ενημέρωση με `git -C ~/.convTools pull`.
+Αυτό προσθέτει λίγες σημαδεμένες γραμμές στο τέλος του `~/.zshrc`, ή του `~/.bashrc` αν το shell σου είναι bash (`~/.convTools/install.sh bash` για να διαλέξεις). Τίποτα άλλο στο αρχείο δεν αλλάζει. Ένα αντίγραφο του αρχείου όπως ήταν μπαίνει στο `~/.convTools/backup/`.
+
+**3. Δοκίμασέ το.** Άνοιξε νέο terminal και γράψε `refs`: η λίστα με όλα τα sheets. Μετά γράψε ένα όνομα από τη λίστα, π.χ. `dockerref`.
+
+**Ενημέρωση:** `git -C ~/.convTools pull`
+
+**Απεγκατάσταση:**
+
+```bash
+~/.convTools/uninstall.sh    # βγάζει αυτές τις γραμμές από το rc σου, τίποτα άλλο
+rm -rf ~/.convTools          # σβήνει τα sheets, και τα αντίγραφα μέσα του
+```
 
 | Branch | Γλώσσα |
 |---|---|
 | `main` | αγγλικά |
 | `greek` | ελληνικά, με τους τεχνικούς όρους στα αγγλικά |
 
+**Γιατί `~/.convTools`, με τελεία;** Ένας φάκελος που το όνομά του ξεκινάει με τελεία είναι κρυφός, οπότε ο φάκελος home σου μένει καθαρός: το `ls ~` δεν τον δείχνει. Όλο το εργαλείο είναι μέσα του, και τα αντίγραφα: δεν προσθέτει κανένα άλλο αρχείο στο home σου.
+
 ## Scripts
 
 | Αρχείο | Τι κάνει |
 |---|---|
-| `install.sh` | Προσθέτει ένα σημαδεμένο block στο τέλος του `~/.zshrc` ή του `~/.bashrc` (`install.sh bash` για να διαλέξεις). Το block μόνο κάνει source το `convtools.zsh` ή το `convtools.bash`, οπότε ένα `git pull` ενημερώνει τα πάντα. Κρατάει πρώτα αντίγραφο, και δεν κάνει τίποτα αν το block είναι ήδη εκεί. |
-| `uninstall.sh` | Σβήνει αυτό το block και τίποτα άλλο, από τη γραμμή αρχής ως τη γραμμή τέλους, αφού κρατήσει αντίγραφο. Αν το block φαίνεται χαλασμένο, δεν αλλάζει τίποτα και σου το λέει. Τα sheets μένουν στο `~/.convTools`. |
+| `install.sh` | Προσθέτει ένα σημαδεμένο block στο τέλος του `~/.zshrc` ή του `~/.bashrc` (`install.sh bash` για να διαλέξεις). Το block μόνο κάνει source το `convtools.zsh` ή το `convtools.bash`, οπότε ένα `git pull` ενημερώνει τα πάντα. Κρατάει πρώτα αντίγραφο του αρχείου, στο `~/.convTools/backup/`, και δεν κάνει τίποτα αν το block είναι ήδη εκεί. |
+| `uninstall.sh` | Σβήνει αυτό το block και τίποτα άλλο, από τη γραμμή αρχής ως τη γραμμή τέλους, αφού κρατήσει αντίγραφο στο `~/.convTools/backup/`. Αν το block φαίνεται χαλασμένο, δεν αλλάζει τίποτα και σου το λέει. Τα sheets μένουν στο `~/.convTools`. |
 | `convtools.zsh`, `convtools.bash` | Κάνουν κάθε sheet alias, και ορίζουν την εντολή `refs`. |
 | `catalog.awk` | Ταξινομεί και φιλτράρει τον κατάλογο για το `refs`. |
 | `check.py` | Ελέγχει κάθε sheet με βάση το `convRules.md`. Θέλει Python 3, μόνο αν γράφεις sheets. |

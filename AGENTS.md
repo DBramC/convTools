@@ -88,7 +88,7 @@ Name = **topic + kind** (`dockerref`, `k8sconv`, `gitRules`). The full rules are
    #################### CONV TOOLS (end) ######################
    ```
 
-   If the block is there already, it does nothing. Before it writes, it keeps a backup: `<rc>.convtools-backup-<time>`. It changes nothing else in the file.
+   If the block is there already, it does nothing. Before it writes, it keeps a copy of the rc in `~/.convTools/backup/` (`zshrc-before-install-<time>`; uninstall makes `…-before-uninstall-…`), which git ignores: never put backups in the home folder. It changes nothing else in the file.
 
    `~/.convTools/uninstall.sh` takes it out: it deletes from the start line to the end line and nothing else, and only if it finds exactly one of each, in the right order. Otherwise it leaves the file as it is and tells the user to delete the block by hand. The sheets stay in the folder.
 
@@ -188,5 +188,6 @@ The root holds only these: the sheets are in `keys/`, `ref/`, `conv/`, `rules/` 
 | `check.py` | checks sheets and catalog against `convRules.md`. Needs Python 3, only to write sheets |
 | `<language>convRules.md` | `convRules.md` translated, only on that language's branch (`greekconvRules.md` on `greek`, §1) |
 | `keys/`, `ref/`, `conv/`, `rules/` | the sheets, one folder per kind (`rules/` holds the `Rules` sheets) |
-| `.gitignore` | keeps `local/` out of the repo |
+| `.gitignore` | keeps `local/` and `backup/` out of the repo |
+| `backup/` | copies of the rc from before install.sh and uninstall.sh changed it, outside git |
 | `local/` | the personal sheets and `local/refs` (§4), outside git |
