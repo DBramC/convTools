@@ -1,0 +1,28 @@
+SSH · commands
+
+  Everything: sshRules
+  Connecting to servers with keys, copying files, tunnels.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ ssh-keygen -t ed25519 -C laptop  │ a new key in ~/.ssh/id_ed25519     │
+│ ssh-copy-id user@host            │ put the public key on the server   │
+│ ssh user@host                    │ connect                            │
+│ ssh -p 2222 -i ~/.ssh/k host     │ another port / another key         │
+│ ssh host 'df -h'                 │ run one command and leave          │
+│ scp f.txt host:/tmp/             │ copy to the server                 │
+│ scp host:/var/log/app.log .      │ copy from the server               │
+│ rsync -avz site/ host:/srv/site/ │ sync a folder, only the changes    │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ ssh -L 5432:localhost:5432 host  │ the server's database on my own    │
+│                                  │ localhost:5432                     │
+│ ssh -J bastion user@private      │ through a bastion host             │
+│ ssh -v user@host                 │ debug: why I cannot get in         │
+│ ssh-keygen -R host               │ delete the old fingerprint         │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  ~/.ssh/config:   Host web          and then just:  ssh web
+                     HostName 10.0.1.15
+                     User deploy
+  Permissions:  ~/.ssh 700 | private key 600 | authorized_keys 600

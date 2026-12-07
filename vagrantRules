@@ -1,0 +1,121 @@
+VAGRANT · everything
+Commands: vagrantref | See also: ansibleRules
+
+1. How it works
+═══════════════
+
+  Vagrantfile ──vagrant up──▶ provider (libvirt / VirtualBox) ──▶ VMs
+       │                          box = a ready OS image
+       └──provision──▶ a shell script or Ansible inside the VM
+
+┌──────────────┬────────────────────────────────────────────────────────┐
+│ Term         │ What it is                                             │
+├──────────────┼────────────────────────────────────────────────────────┤
+│ box          │ a ready image: generic/debian12, generic/ubuntu2204    │
+│ provider     │ which program runs the VMs: libvirt, VirtualBox        │
+│ provisioner  │ what sets the VM up after boot: shell, ansible, file   │
+│ synced dir   │ the project's folder inside the VM, at /vagrant        │
+│ .vagrant/    │ the state of the VMs; not in git                       │
+└──────────────┴────────────────────────────────────────────────────────┘
+
+  Boxes:  portal.cloud.hashicorp.com/vagrant/discover
+  Every box says which providers it supports: pick one for yours.
+
+2. Vagrantfile
+══════════════
+
+  Vagrant.configure("2") do |config|
+    config.vm.box = "generic/debian12"
+
+    config.vm.provider :libvirt do |lv|
+      lv.memory = 2048
+      lv.cpus = 2
+    end
+
+    config.vm.define "web" do |web|
+      web.vm.hostname = "web"
+      web.vm.network :private_network, ip: "192.168.56.10"
+      web.vm.network :forwarded_port, guest: 80, host: 8080
+      web.vm.provision :shell, path: "setup-web.sh"
+    end
+
+    config.vm.define "db" do |db|
+      db.vm.hostname = "db"
+      db.vm.network :private_network, ip: "192.168.56.11"
+    end
+  end
+
+  Many alike VMs with a loop:
+    (1..3).each do |i|
+      config.vm.define "node#{i}" do |n|
+        n.vm.network :private_network, ip: "192.168.56.#{10 + i}"
+      end
+    end
+
+3. Provisioning
+═══════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ In the Vagrantfile               │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ vm.provision :shell, inline:     │ commands inside the VM, as root    │
+│   "apt-get install -y nginx"     │                                    │
+│ vm.provision :shell,             │ a script from the project          │
+│   path: "setup.sh"               │                                    │
+│ vm.provision :file, source: "a", │ copy a file into the VM            │
+│   destination: "/tmp/a"          │                                    │
+│ vm.provision :ansible do |a|     │ Ansible from the laptop:           │
+│   a.playbook = "site.yml"        │ Vagrant makes the inventory        │
+│ end                              │                                    │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  It runs on the first vagrant up. Then: vagrant provision, or
+  vagrant up --provision. It must run again without breaking anything.
+
+4. Commands
+═══════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ vagrant validate                 │ errors in the Vagrantfile          │
+│ vagrant up web                   │ only one VM                        │
+│ vagrant suspend / resume         │ freeze / go on, with the memory    │
+│ vagrant ssh web -c 'uptime'      │ one command                        │
+│ vagrant port web                 │ the forwarded ports                │
+│ vagrant upload f.txt /tmp/ web   │ a file into the VM                 │
+│ vagrant snapshot list            │ the snapshots                      │
+│ vagrant box add generic/debian12 │ download (--provider libvirt)      │
+│ vagrant box update / prune       │ a new version / drop the old ones  │
+│ vagrant global-status --prune    │ clean VMs that no longer exist     │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+5. With libvirt
+═══════════════
+
+  The VM shows in virt-manager too, and with:
+    virsh list --all                  all the VMs of libvirt
+    virsh net-list --all              the networks
+  With libvirt the synced folder uses NFS or rsync:
+    config.vm.synced_folder ".", "/vagrant", type: "rsync"
+    vagrant rsync-auto                sync again on every change
+
+6. It does not start
+════════════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ I see                            │ Look at                            │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ box … doesn't support libvirt    │ another box, or VirtualBox         │
+│ permission denied on libvirt     │ groups: libvirt (after a login)    │
+│ NFS asks for a password / fails  │ type: "rsync" in synced_folder     │
+│ IP conflict                      │ another subnet in private_network  │
+│ the VM does not show             │ vagrant global-status --prune      │
+│ I want details                   │ VAGRANT_LOG=info vagrant up        │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+7. More
+═══════
+
+  developer.hashicorp.com/vagrant/docs
+  vagrant-libvirt.github.io/vagrant-libvirt

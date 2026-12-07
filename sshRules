@@ -1,0 +1,135 @@
+SSH · everything
+Commands: sshref
+
+1. How it works
+═══════════════
+
+  laptop: private key ──proves to──▶ server: public key in
+  ~/.ssh/id_ed25519                   ~/.ssh/authorized_keys
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ File             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ id_ed25519       │ the private key: never leaves the machine          │
+│ id_ed25519.pub   │ public: you give it to servers, GitHub, the cloud  │
+│ authorized_keys  │ (server) which public keys get in                  │
+│ known_hosts      │ (client) the fingerprints of servers I know        │
+│ config           │ (client) names and settings per server             │
+│ sshd_config      │ (server, /etc/ssh) the SSH server's settings       │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  First connection: "authenticity of host can't be established" = I
+  do not know this server yet. If it changes later, ssh stops: either
+  the server was rebuilt (ssh-keygen -R host), or someone is in between.
+
+2. Keys
+═══════
+
+  ssh-keygen -t ed25519 -C "laptop-2026"     a new one, with a passphrase
+  ssh-keygen -p -f ~/.ssh/id_ed25519         change the passphrase
+  ssh-keygen -y -f ~/.ssh/id_ed25519         print the public one again
+  ssh-keygen -lf ~/.ssh/id_ed25519.pub       fingerprint
+  ssh-copy-id -i ~/.ssh/id_ed25519.pub user@host
+
+  ed25519: short and fast. rsa -b 4096 only for very old servers.
+  One key per machine, not one for all.
+
+3. ~/.ssh/config
+════════════════
+
+  Host web                       # ssh web
+      HostName 10.0.1.15
+      User deploy
+      Port 2222
+      IdentityFile ~/.ssh/work_ed25519
+      IdentitiesOnly yes         # only this key
+
+  Host private-*                 # every private-...
+      ProxyJump bastion          # through the bastion
+
+  Host github.com
+      IdentityFile ~/.ssh/github_ed25519
+
+  Host *
+      ServerAliveInterval 60     # so it does not close when idle
+
+  The config works for scp, rsync, git, ansible too.
+
+4. ssh-agent
+════════════
+
+  Keeps the keys unlocked, so I do not type the passphrase every time.
+    eval "$(ssh-agent)"          start it (the desktop usually does)
+    ssh-add                      add the default key
+    ssh-add -l                   which ones it holds
+    ssh -A host                  agent forwarding: only to servers I
+                                 trust, root there can use it
+
+5. Files
+════════
+
+┌──────────────────────────────────────┬────────────────────────────────┐
+│ Command                              │ What it does                   │
+├──────────────────────────────────────┼────────────────────────────────┤
+│ scp -r dir host:/srv/                │ a folder                       │
+│ rsync -avz src/ host:/dst/           │ only changes, keeps perms      │
+│ rsync -avz --delete src/ host:/dst/  │ deletes what src does not have │
+│ rsync -avzn …                        │ -n: dry run, shows the changes │
+│ sftp host                            │ interactive: ls, get, put      │
+└──────────────────────────────────────┴────────────────────────────────┘
+
+  rsync:  src/ = the contents,  src = the folder itself inside dst.
+
+6. Tunnels
+══════════
+
+┌──────────────────────────────────────┬────────────────────────────────┐
+│ Command                              │ What it does                   │
+├──────────────────────────────────────┼────────────────────────────────┤
+│ ssh -L 8080:localhost:80 host        │ local: the server's :80 on my  │
+│                                      │ own localhost:8080             │
+│ ssh -L 5432:db.internal:5432 bastion │ a database only the bastion    │
+│                                      │ can see                        │
+│ ssh -R 9000:localhost:3000 host      │ remote: my own :3000 on the    │
+│                                      │ server's :9000                 │
+│ ssh -D 1080 host                     │ SOCKS proxy via the server     │
+│ ssh -N -f -L …                       │ tunnel only, in background     │
+└──────────────────────────────────────┴────────────────────────────────┘
+
+7. The server (sshd)
+════════════════════
+
+  /etc/ssh/sshd_config.d/hardening.conf:
+    PasswordAuthentication no      keys only
+    PermitRootLogin no             no root directly
+    AllowUsers deploy              only these
+  sudo sshd -t                     check before the restart
+  sudo systemctl reload ssh        keep one connection open as a test!
+  journalctl -u ssh -f             who tries to get in
+
+8. I cannot get in
+══════════════════
+
+┌───────────────────────────────┬───────────────────────────────────────┐
+│ Message                       │ Usually                               │
+├───────────────────────────────┼───────────────────────────────────────┤
+│ Permission denied (publickey) │ wrong user, wrong key, or the key     │
+│                               │ is not in authorized_keys             │
+│ UNPROTECTED PRIVATE KEY FILE  │ chmod 600 on the private key          │
+│ authorized_keys is ignored    │ permissions: ~ not group-write,       │
+│                               │ ~/.ssh 700, authorized_keys 600       │
+│ HOST IDENTIFICATION CHANGED   │ rebuilt? ssh-keygen -R host           │
+│ Connection refused            │ sshd is not running, or another port  │
+│ Connection timed out          │ firewall, security group, wrong IP    │
+│ Too many authentication fail. │ it tries too many keys:               │
+│                               │ IdentitiesOnly yes                    │
+└───────────────────────────────┴───────────────────────────────────────┘
+
+  ssh -vvv user@host   which keys it tries, and why it fails
+  On the server:  journalctl -u ssh   or   /var/log/auth.log
+
+9. More
+═══════
+
+  man ssh | man ssh_config | man sshd_config | man rsync
+  GitHub: docs.github.com/authentication/connecting-to-github-with-ssh

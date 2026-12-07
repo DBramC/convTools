@@ -1,0 +1,27 @@
+GH · commands
+
+  Everything: ghRules | See also: gitref
+  The GitHub CLI: repos, PRs, issues, Actions from the terminal.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ gh auth login  /  gh auth status │ sign in / with which account       │
+│ gh repo clone alice/repo         │ clone                              │
+│ gh repo create app --private \   │ new repo from this folder, pushed  │
+│   --source . --push              │                                    │
+│ gh browse                        │ open the repo in the browser       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ gh pr create --fill              │ a PR from the branch, its commits  │
+│ gh pr list  /  gh pr view 12     │ the PRs / one                      │
+│ gh pr checkout 12                │ get the PR's branch locally        │
+│ gh pr checks                     │ do the checks pass?                │
+│ gh pr merge 12 --squash          │ merge                              │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ gh run list                      │ the latest runs of Actions         │
+│ gh run watch                     │ follow a run live                  │
+│ gh run view --log-failed         │ only the logs that failed          │
+│ gh issue list  /  issue create   │ issues                             │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  Most of them take --web: open the same thing in the browser.

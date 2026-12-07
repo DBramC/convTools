@@ -1,0 +1,28 @@
+VAGRANT · commands
+
+  Everything: vagrantRules | See also: ansibleref
+  VMs from one file (Vagrantfile): the same environment for everyone,
+  you delete it and build it again.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ vagrant init generic/debian12    │ a new Vagrantfile with this box    │
+│ vagrant up                       │ create / start the VMs             │
+│ vagrant ssh  /  vagrant ssh web  │ into the VM / one of many          │
+│ vagrant status                   │ the VMs of this folder             │
+│ vagrant global-status --prune    │ all the VMs, in every folder       │
+│ vagrant halt                     │ shut down (power off)              │
+│ vagrant reload --provision       │ restart with the new Vagrantfile,  │
+│                                  │ and provision again                │
+│ vagrant provision                │ only the provisioning, again       │
+│ vagrant destroy -f               │ delete the VMs completely          │
+│ vagrant snapshot save clean      │ snapshot / go back:                │
+│                                  │ vagrant snapshot restore clean     │
+│ vagrant box list                 │ the boxes I have downloaded        │
+│ vagrant ssh-config               │ settings for ssh, scp, ansible     │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  With libvirt (KVM):  vagrant up --provider=libvirt, or
+  export VAGRANT_DEFAULT_PROVIDER=libvirt. It needs a box that supports
+  libvirt, e.g. generic/debian12.

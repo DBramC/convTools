@@ -1,0 +1,27 @@
+DEPLOY · what to know
+
+  Everything: deployRules | See also: semverconv, k8sconv
+  How a new version gets to production without anything going down.
+
+  build once ──▶ image:1.4.2 ──▶ dev ──▶ staging ──▶ prod
+                 (the same image everywhere, only the config changes)
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Strategy         │ How                                                │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ Recreate         │ delete the old ones, start the new. Has downtime   │
+│ Rolling          │ a few at a time: a new pod is ready, an old one    │
+│                  │ goes. The default of a Deployment                  │
+│ Blue/green       │ two equal environments, only where the traffic     │
+│                  │ points changes. Rollback in seconds, double cost   │
+│ Canary           │ 5% of the traffic to the new one, watch the        │
+│                  │ errors, then all of it                             │
+│ Feature flag     │ the code is in but switched off; it switches on    │
+│                  │ without a deploy                                   │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  Without a readinessProbe, rolling sends traffic to pods that are not
+  ready. The probe is what makes zero downtime.
+
+  Rollback:  kubectl rollout undo deploy/web | helm rollback web
+  Database:  first add the column, then deploy, then drop the old one

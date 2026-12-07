@@ -1,0 +1,175 @@
+# convTools: instructions for agents
+
+`~/.convTools` is a git repo of cheat sheets in plain text, to read in the terminal. It is a generic tool: it works on any Linux with zsh or bash and needs only `cat`, `awk` and `less` (and kitty, if there is one). Every file without a dot in its name becomes an alias of the same name that prints it:
+
+```
+dockerref             prints ~/.convTools/dockerref
+dockerref gitref      prints both, one after the other
+refs                  the catalog, printed from the top of the screen
+refs conv             only the topics with a conv sheet (same for keys, ref). Plain refs
+                      shows keys, ref and commitconv, and points to refs conv
+refs dockerRules      opens a sheet in a new terminal window, in less
+refs gitref helmref   several in one window, as pages: :n next, :p previous
+```
+
+Read this whole file, and `convRules.md`, before you change or add anything. **`convRules.md` is the format: names, the layout of each kind, the words, tables, the catalog.** Every sheet you write follows it, and `python3 ~/.convTools/check.py` must print `OK` when you finish.
+
+**What it is and what not.** A help to learn and to remember what a DevOps engineer needs: you print it, read it, find it again when you forget. It is not the only source of knowledge, so every `Rules` sheet ends with a section that says where to go on (man, official docs, a book).
+
+**Generic and personal.** The repo has only what holds everywhere. What belongs to one machine (the keys of a window manager, one person's Neovim, aliases) goes in `~/.convTools/local/`, which git ignores (`.gitignore`). The user keeps it where they like, e.g. in their dotfiles. See §4.
+
+**The name of the folder.** It used to be `~/.referenceAlias`: it started with the developer writing an alias in `~/.zshrc` for every cheat sheet, an alias that ran `cat` on a file. When the sheets became a system (keys, ref, conv, Rules) with a catalog and aliases that make themselves, it was renamed `~/.convTools`, after `conv`. If you find `referenceAlias` in an old config or on another machine, it is the same folder.
+
+**Why `conv`.** The kind `conv` is named after `convcommit` (today `commitconv`, the Conventional Commits sheet): it was the first sheet, and the whole idea started from it. The catalog does not say so. If the user asks why it is called that, this is the answer.
+
+## 1. Branches
+
+| Branch | Sheets and `refs` | Everything else |
+|---|---|---|
+| `main` | English | English |
+| `greek` | Greek, technical terms in English | the same files as `main` |
+
+- The two branches differ **only in the sheets and `refs`**. `AGENTS.md`, `convRules.md`, `README.md`, `LICENSE.md`, the scripts, `convtools.zsh`, `convtools.bash`, `catalog.awk` and `check.py` are the same in both, in English.
+- A change to a shared file is made on `main` and merged into `greek` (`git checkout greek && git merge main`). It merges cleanly because the shared files never differ.
+- A new or changed sheet goes into both branches, each in its language, with the same layout, the same tables and the same lines where possible. If you can write only one language, write it and tell the user that the other branch still needs it.
+- Find the branch of this machine with `git -C ~/.convTools branch --show-current`, and write in its language.
+
+## 2. Names
+
+Name = **topic + kind** (`dockerref`, `k8sconv`, `gitRules`). The full rules are in `convRules.md` §1. In short:
+
+| Kind | Has | Examples |
+|---|---|---|
+| `keys` | short: the keys of a program | `termkeys`, `vimkeys`, `k9skeys` |
+| `ref` | short: the commands of a tool | `dockerref`, `gitref`, `netref` |
+| `conv` | short: knowledge, what to know | `commitconv`, `yamlconv`, `netconv` |
+| `Rules` | long: everything about the topic | `dockerRules`, `netRules` |
+
+- One topic per tool. Even when two tools look alike (terraform and opentofu), each has its own files, and neither mentions the other.
+- A general topic points to the specific ones: `netconv` names `dnsconv`, `httpconv`, `tlsconv`.
+
+## 3. Install on a new machine
+
+1. Clone the repo to `~/.convTools`, on the branch of the user's language:
+
+   ```bash
+   git clone -b greek https://github.com/DBramC/convTools ~/.convTools   # or main
+   ```
+
+   Updates: `git -C ~/.convTools pull`.
+2. Run:
+
+   ```bash
+   ~/.convTools/install.sh          # for the shell in $SHELL
+   ~/.convTools/install.sh bash     # or name it: zsh | bash
+   ```
+
+   It appends one block to the end of `~/.zshrc` or `~/.bashrc`, between two marker lines. The block is only comments and one line that sources `~/.convTools/convtools.zsh` (or `.bash`): all the code is in the repo, so a `git pull` updates it and the block never changes.
+
+   ```
+   #################### CONV TOOLS (start) ####################
+   # comments: what it gives, how it goes away
+   [[ -f ~/.convTools/convtools.zsh ]] && source ~/.convTools/convtools.zsh
+   #################### CONV TOOLS (end) ######################
+   ```
+
+   If the block is there already, it does nothing. Before it writes, it keeps a backup: `<rc>.convtools-backup-<time>`. It changes nothing else in the file.
+
+   `~/.convTools/uninstall.sh` takes it out: it deletes from the start line to the end line and nothing else, and only if it finds exactly one of each, in the right order. Otherwise it leaves the file as it is and tells the user to delete the block by hand. The sheets stay in the folder.
+
+   **Rules for the block:**
+   - The two marker lines are the same in `install.sh` and `uninstall.sh`. Never change one without the other: a block written with old markers would no longer come out.
+   - What the user changes INSIDE the block is lost on uninstall. Their own settings go outside it.
+   - Never edit the user's rc by hand for convTools. What the shell needs changes in `convtools.zsh` / `convtools.bash`, which the block sources.
+   - Only zsh and bash. For another shell (fish etc.), ask the user before you write anything.
+
+3. The new window depends on the user's terminal. `refs <sheet>` opens kitty if there is one, otherwise less in the same terminal. For another terminal, change the `kitty …` line in `convtools.zsh` / `convtools.bash`. Find which terminal they use (`echo $TERM`, `ps -o comm= -p $PPID`). The `less …` part stays as it is: `less -c -Ps"$lessprompt" $files`. The terminal must start inside the folder, so that the less prompt shows only the sheet's name:
+
+   | Terminal | Line |
+   |---|---|
+   | kitty | `kitty --detach --directory ~/.convTools --title "${files[*]}" less …` |
+   | alacritty | `alacritty --working-directory ~/.convTools --title "${files[*]}" -e less … &!` |
+   | gnome-terminal | `gnome-terminal --working-directory ~/.convTools --title "${files[*]}" -- less …` |
+   | konsole | `konsole --workdir ~/.convTools -e less … &!` |
+   | wezterm | `wezterm start --cwd ~/.convTools -- less … &!` |
+   | none of these, tmux | `(cd ~/.convTools && less …)` in the same terminal: the code does this already without kitty |
+
+   In bash `&!` is written `& disown`. This is a change to a shared file: ask the user whether it is for their machine only (then it stays a local change they must keep across pulls) or for everyone (then it goes on `main`).
+
+4. Open a new terminal or run `source ~/.zshrc`, and try `refs` and an alias.
+
+## 4. Personal sheets: `local/`
+
+A sheet that lists keys that do not exist on the user's machine is worse than no sheet. So the repo has only generic sheets, and personal ones stay in `~/.convTools/local/`:
+
+```
+~/.convTools/
+  dockerref, gitRules, …     the repo: true everywhere
+  local/                     the user's, outside git
+    i3keys, i3Rules          one setup: their keys, their config
+    termkeys                 same name as a generic sheet: this one wins
+    refs                     their rows in the catalog, their aliases
+```
+
+- **Aliases:** a file in `local/` becomes an alias like all others. If it has the name of a sheet of the repo, the alias, `refs <name>` and `check.py` take the local one. So the user has their own version, e.g. a `termkeys` with their own bindkeys, without changing a file of the repo, and `git pull` never conflicts.
+- **`local/refs`:** their topic rows, in the shape of the catalog (`convRules.md` §8). `refs` merges them with the repo's and sorts them together. Anything else in it (e.g. a table of their aliases and keys) prints at the end of the catalog.
+- **Generic or personal?** If it holds on every machine with the tool at its defaults, it goes in the repo. If it depends on a config (bindkey, `~/.config/i3/config`, Neovim plugins, aliases, the username), it goes in `local/`.
+- A sheet of the repo never points to a sheet of `local/`: on another machine it is not there.
+- For a new user: write their sheets in `local/` from their own config (§5), and their rows in `local/refs`.
+
+## 5. Before you write: check on the machine
+
+Every line of a sheet must be true **on this machine**. Never write from memory what you can check.
+
+| For | Look at |
+|---|---|
+| zsh keys | `zsh -ic bindkey` |
+| bash / readline keys | `bind -P`, `~/.inputrc` |
+| kitty keys | `map` in `~/.config/kitty/kitty.conf`, and kitty's defaults |
+| i3 / sway keys | `grep bindsym ~/.config/i3/config` (or `~/.config/sway/config`), and the `mode`s |
+| Neovim keys | `~/.config/nvim/`, and `:map` / `:Telescope keymaps` inside nvim |
+| commands and flags | `<tool> --help`, `<tool> <subcommand> --help`, `<tool> version` |
+| what is installed | `which <tool>`, `<tool> --version` |
+
+- When a flag was renamed in a new version (e.g. Helm 4 renamed `--atomic` to `--rollback-on-failure`), write the new one and, once, the old one in parentheses.
+- When a tool is not installed and you cannot check it, tell the user when you finish.
+
+## 6. New topic, step by step
+
+1. Choose the kind and the name (`convRules.md` §1), and whether it is generic (repo) or personal (`local/`, §4). Ask the user before you make a topic they did not ask for.
+2. Check the tool on the machine (§5).
+3. Write the short sheet(s) and the `Rules` sheet in `~/.convTools/` or `~/.convTools/local/`, in the layout of `convRules.md`. Link related topics both ways.
+4. Add one row to `refs` (generic) or `local/refs` (personal), in the right group (`convRules.md` §8).
+5. Run `python3 ~/.convTools/check.py`: it must print `OK`.
+6. Try it in a new shell: `zsh -ic '<short>; <long>; refs; refs <kind>'`. The rc needs no change: the alias makes itself.
+7. Generic: write it in the other branch's language too (§1), update the topic table of `README.md` if it has one, and commit. Personal: wherever the user keeps `local/`, e.g. their dotfiles.
+
+## 7. Removing a topic
+
+1. Find what points to it: `grep -rn '<topic>\(keys\|ref\|conv\|Rules\)' ~/.convTools` (with `local/`). Delete or change those links, so that no sheet points to something that does not exist.
+2. Delete the topic's files (the short sheet(s) and the `Rules`).
+3. Delete its row from `refs` or `local/refs`.
+4. If a personal alias or key left the machine (e.g. an alias in `~/.zshrc`), delete it from the sheets of `local/` and from the aliases of `local/refs`.
+5. `python3 ~/.convTools/check.py`, then `git rm` in the repo where it was (convTools, in both branches, or the dotfiles).
+6. Open shells keep the alias until `source ~/.zshrc` or a new terminal.
+
+To remove only one kind (e.g. `dnsref`, keeping `dnsconv`): delete only that file, take the kind out of the catalog row and move the row to its new group, and take `dnsref` out of the link lines of the others. `check.py` finds the links you missed.
+
+## 8. Files that are not sheets
+
+Every one has a dot in its name, so it gets no alias. A new helper file needs a dot in its name too.
+
+| File | What it is |
+|---|---|
+| `AGENTS.md` | this file |
+| `convRules.md` | the format of the sheets and the catalog |
+| `README.md` | for people: what it is, how to install |
+| `LICENSE.md` | MIT |
+| `refs` | the catalog (no dot, but `refs` is a function, never an alias) |
+| `catalog.awk` | how `refs` merges, filters and sorts the catalog |
+| `convtools.zsh`, `convtools.bash` | the aliases and `refs`: what the block in the rc sources |
+| `install.sh` | appends the block to the shell's rc (§3) |
+| `uninstall.sh` | takes it out, and only it (§3) |
+| `check.py` | checks sheets and catalog against `convRules.md`. Needs Python 3, only to write sheets |
+| `.gitignore` | keeps `local/` out of the repo |
+| `local/` | the personal sheets and `local/refs` (§4), outside git |

@@ -1,0 +1,32 @@
+BASH · commands
+
+  Everything: bashRules | See also: termkeys, regexconv
+  Pipes, variables, if, loops. True in bash and zsh.
+
+┌────────────────────────┬──────────────────────────────────────────────┐
+│ I write                │ What it does                                 │
+├────────────────────────┼──────────────────────────────────────────────┤
+│ a | b                  │ the output of a becomes the input of b       │
+│ > f  /  >> f           │ write to a file / append to its end          │
+│ 2> f  /  &> f          │ only the errors / output and errors together │
+│ > /dev/null 2>&1       │ throw it all away                            │
+│ a && b  /  a || b      │ b only if a worked / only if a failed        │
+│ a ; b                  │ b whatever happened                          │
+│ x=5   echo "$x"        │ variable: no spaces around the =             │
+│ $(cmd)                 │ put the output of cmd here                   │
+│ "…$x…"  /  '…$x…'      │ double quotes expand $x, single do not       │
+│ $?                     │ exit code of the last command, 0 = OK        │
+│ export X=1             │ a variable that programs see too             │
+│ ~  .  ..  -            │ home / here / parent / previous (cd -)       │
+│ *  ?  {a,b}  {1..5}    │ anything / one char / a b / 1 2 3 4 5        │
+└────────────────────────┴──────────────────────────────────────────────┘
+
+  Searching
+    grep -rn "text" .              text in every file, with line number
+    find . -name "*.yaml"          files by name
+    cmd | less  /  cmd | tail -f   page by page / live
+    which x  /  type x  /  man x   where it is / what it is / help
+
+  One-liners
+    for f in *.log; do echo "$f"; done
+    while read -r l; do echo "$l"; done < file

@@ -1,0 +1,25 @@
+CONVENTIONAL COMMITS · what to know
+
+  Everything: commitRules | See also: semverconv, gitflowconv
+  Commit messages that machines can read too:
+  type(scope): description        feat(todo): add todo list page
+
+┌──────────┬────────────────────────┬───────────────────────────────────┐
+│ Type     │ When                   │ Example                           │
+├──────────┼────────────────────────┼───────────────────────────────────┤
+│ feat     │ a new feature          │ feat(todo): add list page         │
+│ fix      │ a bug fix              │ fix(todo): reject blank titles    │
+│ docs     │ documentation only     │ docs(readme): add exercise 5      │
+│ ci       │ pipeline, Jenkinsfile  │ ci: add image stage               │
+│ build    │ pom.xml, Dockerfile    │ build: add dockerfile             │
+│ chore    │ upkeep, .gitignore     │ chore(git): ignore .env file      │
+│ refactor │ same behavior          │ refactor(todo): simplify code     │
+│ perf     │ speed                  │ perf(todo): cache list            │
+│ test     │ tests                  │ test(todo): add service tests     │
+│ style    │ formatting, not CSS    │ style: fix indentation            │
+│ revert   │ undo a commit          │ revert: add image stage           │
+└──────────┴────────────────────────┴───────────────────────────────────┘
+
+  Breaking change   feat(config)!: require TODO_OWNER
+  Title + body      git commit -m "feat: add page" -m "Explain why."
+  Right shape       space after ":"  |  add, not added  |  no full stop

@@ -1,0 +1,162 @@
+ANSIBLE · everything
+Commands: ansibleref | See also: yamlRules, sshRules
+
+1. How it works
+═══════════════
+
+  laptop (ansible) ──SSH──▶ web1, web2, db1    (they need only ssh and python)
+
+┌──────────────┬────────────────────────────────────────────────────────┐
+│ Term         │ What it is                                             │
+├──────────────┼────────────────────────────────────────────────────────┤
+│ inventory    │ the servers, in groups: [web], [db]                    │
+│ module       │ one job: apt, copy, template, service, user            │
+│ task         │ a module with its parameters                           │
+│ play         │ tasks for a group of servers                           │
+│ playbook     │ a YAML file of plays                                   │
+│ role         │ a folder of tasks, templates, defaults for one topic   │
+│ handler      │ a task that runs only if something changed (restart)   │
+│ facts        │ what it collects from the server: OS, IP, memory       │
+│ idempotent   │ second run = no change (ok, not changed)               │
+└──────────────┴────────────────────────────────────────────────────────┘
+
+2. Inventory
+════════════
+
+  inventory.yml:
+    all:
+      vars:
+        ansible_user: deploy
+      children:
+        web:
+          hosts:
+            web1: { ansible_host: 10.0.1.15 }
+            web2: { ansible_host: 10.0.1.16 }
+        db:
+          hosts:
+            db1: { ansible_host: 10.0.2.10, ansible_port: 2222 }
+
+  group_vars/web.yml     variables for the whole web group
+  host_vars/web1.yml     only for web1
+  ansible.cfg:  [defaults] inventory = inventory.yml, so no -i needed
+
+3. Playbook
+═══════════
+
+  - name: Web servers
+    hosts: web
+    become: true                      # sudo
+    vars:
+      app_port: 8080
+    tasks:
+      - name: Install nginx
+        ansible.builtin.apt:
+          name: nginx
+          state: present
+          update_cache: true
+
+      - name: Site config
+        ansible.builtin.template:
+          src: site.conf.j2           # Jinja2, with {{ app_port }}
+          dest: /etc/nginx/sites-enabled/site.conf
+        notify: Reload nginx          # only if the file changed
+
+    handlers:
+      - name: Reload nginx
+        ansible.builtin.service:
+          name: nginx
+          state: reloaded
+
+4. Modules you need
+═══════════════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Module               │ What it does                                   │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ apt / dnf / package  │ packages                                       │
+│ copy / template      │ a file as it is / with variables (Jinja2)      │
+│ file                 │ folder, permissions, symlink, delete           │
+│ lineinfile           │ one line in a file                             │
+│ service / systemd    │ start, stop, enable                            │
+│ user / group         │ users                                          │
+│ authorized_key       │ an SSH key for a user                          │
+│ git                  │ clone / pull                                   │
+│ get_url / unarchive  │ download / extract                             │
+│ command / shell      │ anything else; not idempotent by themselves    │
+│ debug                │ print a variable: msg: "{{ x }}"               │
+│ docker_container     │ community.docker: containers                   │
+│ k8s                  │ kubernetes.core: YAML to the cluster           │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+  Write the full name: ansible.builtin.copy, not just copy.
+
+5. Variables, conditions, loops
+═══════════════════════════════
+
+  - ansible.builtin.apt:
+      name: "{{ item }}"
+    loop: [git, curl, jq]
+
+  - ansible.builtin.command: /opt/app/migrate
+    when: ansible_facts['os_family'] == "Debian"
+    register: out                     # keep the result
+    changed_when: "'applied' in out.stdout"
+
+  Precedence (a bit simplified, the last one wins):
+    role defaults < inventory / group_vars < host_vars < play vars
+    < role vars < set_fact / register < -e on the command line
+
+6. Roles
+════════
+
+  ansible-galaxy role init nginx
+    roles/nginx/
+      tasks/main.yml        the tasks
+      handlers/main.yml     the handlers
+      templates/            the .j2 files
+      files/                files for copy
+      defaults/main.yml     variables that are easy to change
+      vars/main.yml         variables that do not change
+      meta/main.yml         dependencies
+
+  - hosts: web
+    roles: [common, nginx]
+
+  ansible-galaxy collection install community.docker
+  requirements.yml + ansible-galaxy install -r requirements.yml
+
+7. Secrets with vault
+═════════════════════
+
+  ansible-vault create group_vars/all/vault.yml
+  ansible-vault edit / view / encrypt / decrypt  file
+  ansible-playbook site.yml --ask-vault-pass
+  ansible-playbook site.yml --vault-password-file ~/.vault_pass
+  Habit:  vault_db_password in vault.yml, and db_password:
+  "{{ vault_db_password }}" in a plain file, so you can see what exists.
+
+8. Debug
+════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ ansible-playbook … -v / -vvv     │ more detail                        │
+│ … --check --diff                 │ what would change, no changes      │
+│ … --syntax-check                 │ errors in the YAML                 │
+│ … --list-tasks / --list-hosts    │ what will run, on which hosts      │
+│ … --start-at-task "Site config"  │ start from there                   │
+│ … --step                         │ ask before every task              │
+│ ansible web1 -m setup            │ all the facts of a server          │
+│ ansible-lint                     │ good practices (pipx install)      │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  UNREACHABLE = an SSH problem (sshRules §8).  FAILED = the task failed.
+  changed on every run = the task is not idempotent.
+
+9. More
+═══════
+
+  ansible-doc <module> | docs.ansible.com
+  Collections: galaxy.ansible.com
+  Book: Ansible for DevOps, Jeff Geerling

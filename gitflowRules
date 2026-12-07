@@ -1,0 +1,117 @@
+GITFLOW · everything
+Knowledge: gitflowconv | See also: gitRules, ghRules
+
+1. How it works
+═══════════════
+
+  The longer a branch lives, the further it drifts from main and the
+  harder the merge. Small branches, frequent merges.
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ main / trunk     │ the shared branch, always green and deployable     │
+│ feature branch   │ one change, from main, back to main                │
+│ PR / MR          │ a merge request, with review and CI (MR: GitLab)   │
+│ protected branch │ no direct push, only through a PR                  │
+│ release tag      │ v1.5.0 on a commit of main (semverconv)            │
+│ hotfix           │ a quick fix for what runs in prod                  │
+│ feature flag     │ the code goes in, the feature stays switched off   │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+2. The three models
+═══════════════════
+
+  GitHub flow
+    main ──●───────●──────●──▶ deploy after every merge
+            \     /\     /
+             ●──●    ●──●       feature/x, fix/y
+
+  Trunk-based
+    main ──●─●─●─●─●─●─●──▶    small commits, many times a day
+                                branches 1-2 days at most
+
+  Git Flow
+    main     ──●─────────────●──▶          only releases, with a tag
+    develop  ──●──●──●──●──●─┼──▶          the features gather here
+    release/1.5        ●──●──┘              stabilizing
+    hotfix/1.5.1  from main, back to main AND develop
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Choose           │ When                                               │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ GitHub flow      │ web app, continuous deploy, small team             │
+│ Trunk-based      │ mature CI, many tests, feature flags               │
+│ Git Flow         │ numbered, scheduled releases, several versions     │
+│                  │ supported at the same time                         │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+3. Branch names
+═══════════════
+
+  feature/login-page    fix/null-cart    docs/readme    chore/deps
+  the same types as the commits (commitconv), lowercase, with dashes
+  With a ticket:  feature/SHOP-142-login
+
+4. The life of a PR
+═══════════════════
+
+  git switch main && git pull
+  git switch -c feature/login
+  … commits …
+  git fetch && git rebase origin/main     or:  git merge origin/main
+  git push -u origin feature/login
+  gh pr create --fill --reviewer alice
+  gh pr checks --watch                    wait for CI
+  gh pr merge --squash --delete-branch
+  git switch main && git pull && git branch -d feature/login
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Merge            │ What main gets                                     │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ merge commit     │ all the commits + a merge commit. Full history,    │
+│                  │ noisy                                              │
+│ squash           │ one commit for the whole PR. A clean main, the     │
+│                  │ PR's message becomes the commit's message          │
+│ rebase           │ the commits one by one, no merge commit            │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+5. Review
+═════════
+
+  The writer:    a small PR (< 400 lines), a description of why, how I
+                 tested it, screenshots if it is UI
+  The reviewer:  correct? safe? tests? will I understand it in 6 months?
+                 comments on the code, not on the person
+  Draft PR:      gh pr create --draft: feedback early
+
+6. Protecting main
+══════════════════
+
+  Settings ──▶ Branches (or Rules) on GitHub:
+    [ ] Require a pull request before merging, 1+ approvals
+    [ ] Require status checks to pass (the CI)
+    [ ] Require branches to be up to date
+    [ ] Block force pushes
+  CODEOWNERS:  who reviews which folder
+
+7. When it goes wrong
+═════════════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Problem                          │ Fix                                │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ conflicts in the PR              │ rebase on origin/main, resolve,    │
+│                                  │ push --force-with-lease (gitRules) │
+│ I committed to main by mistake   │ git switch -c feature/x, then      │
+│                                  │ git branch -f main origin/main     │
+│ something bad got into main      │ git revert <sha> in a new PR, not  │
+│                                  │ reset: everyone has main           │
+│ the branch fell weeks behind     │ smaller PRs next time              │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+8. More
+═══════
+
+  docs.github.com/get-started/using-github/github-flow
+  trunkbaseddevelopment.com | nvie.com/posts/a-successful-git-branching-model

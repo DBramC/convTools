@@ -1,0 +1,146 @@
+DOCKER · everything
+Commands: dockerref
+
+1. How it works
+═══════════════
+
+  Dockerfile ──build──▶ image ──run──▶ container
+                          │
+                          └──push──▶ registry (Docker Hub, ghcr.io)
+
+┌─────────────┬─────────────────────────────────────────────────────────┐
+│ Term        │ What it is                                              │
+├─────────────┼─────────────────────────────────────────────────────────┤
+│ image       │ files + settings, read-only, in layers                  │
+│ container   │ a running image, with its own process and network       │
+│ tag         │ name:version, e.g. app:1.0; no tag = :latest            │
+│ volume      │ data that stays when the container is deleted           │
+│ network     │ containers on the same network find each other by name  │
+│ registry    │ a store for images                                      │
+└─────────────┴─────────────────────────────────────────────────────────┘
+
+2. docker run options
+═════════════════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Option               │ What it does                                   │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -d                   │ in the background                              │
+│ -it                  │ interactive with a terminal, for a shell       │
+│ --rm                 │ delete the container when it stops             │
+│ --name web           │ a name, otherwise it gets a random one         │
+│ -p 8080:80           │ port of the host : port of the container       │
+│ -e KEY=val           │ environment variable                           │
+│ --env-file .env      │ variables from a file                          │
+│ -v ./data:/data      │ a folder of the host inside the container      │
+│ -v vol:/data         │ named volume, managed by docker                │
+│ --network net        │ on a network made with docker network create   │
+│ --restart always     │ up again after a crash or a reboot             │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+3. Dockerfile
+═════════════
+
+  FROM eclipse-temurin:21-jre          # the image I start from
+  WORKDIR /app                         # cd, creates it if missing
+  COPY target/app.jar app.jar          # from the host into the image
+  RUN apt-get update && apt-get install -y curl   # runs at build
+  ENV SPRING_PROFILES_ACTIVE=prod      # environment variable
+  EXPOSE 8080                          # a note, opens no port
+  USER 1000                            # not root
+  CMD ["java", "-jar", "app.jar"]      # runs at docker run
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Habit                │ Why                                            │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ COPY first what      │ e.g. pom.xml before the code: the cache does   │
+│ rarely changes       │ not rebuild the dependencies on every change   │
+│ .dockerignore        │ keep out .git, target, node_modules, .env      │
+│ multi-stage build    │ build in one FROM, only the result in the      │
+│                      │ final image: smaller and safer                 │
+│ CMD with [ ]         │ the process gets Ctrl+c / stop properly        │
+│ ENTRYPOINT vs CMD    │ ENTRYPOINT fixed, CMD arguments that change    │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+  Multi-stage:
+    FROM maven:3-eclipse-temurin-21 AS build
+    WORKDIR /src
+    COPY . .
+    RUN mvn -q package -DskipTests
+    FROM eclipse-temurin:21-jre
+    COPY --from=build /src/target/*.jar app.jar
+    CMD ["java", "-jar", "app.jar"]
+
+4. Debug
+════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it shows                      │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ docker logs --tail 50 web        │ the last 50 lines                  │
+│ docker exec -it web sh           │ a shell inside (bash if it exists) │
+│ docker ps -a                     │ Exited (1) = it crashed, see logs  │
+│ docker inspect web               │ IP, mounts, env, why it stopped    │
+│ docker stats                     │ CPU and memory, live               │
+│ docker port web                  │ which ports are open               │
+│ docker cp web:/app/log.txt .     │ a file from the container          │
+│ docker history app:1.0           │ the layers and their size          │
+│ docker build --no-cache .        │ build from scratch                 │
+│ docker run -it --entrypoint sh x │ get into an image that won't start │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+5. Images and registry
+══════════════════════
+
+  docker tag app:1.0 alice/app:1.0     the same image, a name for the registry
+  docker login                         once
+  docker push alice/app:1.0            upload
+  docker pull nginx:1.27               download
+
+6. Compose
+══════════
+
+  compose.yaml:
+    services:
+      web:
+        build: .
+        ports: ["8080:8080"]
+        environment:
+          DB_URL: jdbc:postgresql://db:5432/app   # db = the service's name
+        depends_on: [db]
+      db:
+        image: postgres:17
+        environment:
+          POSTGRES_PASSWORD: secret
+        volumes: [dbdata:/var/lib/postgresql/data]
+    volumes:
+      dbdata:
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ docker compose up -d             │ start everything in the background │
+│ docker compose up -d --build     │ rebuild the images first           │
+│ docker compose ps                │ what is running                    │
+│ docker compose logs -f web       │ the logs of one service            │
+│ docker compose exec web sh       │ a shell in a service               │
+│ docker compose restart web       │ restart one service                │
+│ docker compose down              │ stop and delete the containers     │
+│ docker compose down -v           │ and the volumes: the data is lost! │
+│ docker compose config            │ the final yaml, to check it        │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+7. Cleaning up
+══════════════
+
+  docker system df                 how much space they take
+  docker container prune           stopped containers
+  docker image prune -a            images not in use
+  docker volume prune              volumes without a container: data lost!
+  docker system prune -a           all of the above except volumes
+
+8. More
+═══════
+
+  docs.docker.com | Dockerfile: docs.docker.com/reference/dockerfile
+  Good practices: docs.docker.com/build/building/best-practices

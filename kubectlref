@@ -1,0 +1,33 @@
+KUBECTL · commands
+
+  Everything: kubectlRules | See also: k8sconv
+  Shape:  kubectl <verb> <kind> [name] [-n namespace] [-o yaml|wide]
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ kubectl get pods  /  get all     │ the pods / all in the namespace    │
+│ kubectl get pods -A -o wide      │ in all namespaces, with node, IP   │
+│ kubectl describe pod web-x       │ details + Events at the end        │
+│ kubectl logs -f web-x            │ logs live (-p: the previous one)   │
+│ kubectl exec -it web-x -- sh     │ a shell inside the pod             │
+│ kubectl apply -f app.yaml        │ create or update from a file       │
+│ kubectl delete -f app.yaml       │ delete what the file defines       │
+│ kubectl port-forward \           │ localhost:8080 → service           │
+│   svc/web 8080:80                │                                    │
+│ kubectl scale deploy/web \       │ how many pods                      │
+│   --replicas=3                   │                                    │
+│ kubectl rollout restart \        │ new pods with the new settings     │
+│   deploy/web                     │                                    │
+│ kubectl rollout undo deploy/web  │ back to the previous version       │
+│ kubectl get events -w            │ what happens in the cluster, live  │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ kubectl config get-contexts      │ which clusters I can reach         │
+│ kubectl config use-context dev   │ switch cluster (context)           │
+│ kubectl config set-context \     │ the namespace used without -n      │
+│   --current --namespace=dev      │                                    │
+│ kubectl explain deploy.spec      │ what fields the YAML has           │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  Short names: po svc deploy rs ns cm secret ing pv pvc no sa
+  A pod in CrashLoopBackOff:  describe (Events) → logs -p → exec

@@ -1,0 +1,119 @@
+REGEX · everything
+Knowledge: regexconv | See also: bashRules
+
+1. Basics
+═════════
+
+┌──────────────┬────────────────────────────────────────────────────────┐
+│ Symbol       │ Matches                                                │
+├──────────────┼────────────────────────────────────────────────────────┤
+│ abc          │ the text abc, anywhere in the line                     │
+│ .            │ any one character                                      │
+│ ^abc  abc$   │ at the start / at the end of the line                  │
+│ ^$           │ an empty line                                          │
+│ [abc]        │ one of a, b, c                                         │
+│ [a-z0-9_]    │ one from these ranges                                  │
+│ [^ ]         │ anything but a space                                   │
+│ a|b          │ a or b                                                 │
+│ \.           │ a dot; \ makes any special character plain             │
+└──────────────┴────────────────────────────────────────────────────────┘
+
+  Special characters:  . ^ $ * + ? ( ) [ ] { } | \
+
+2. How many times
+═════════════════
+
+┌──────────────┬────────────────────────────────────────────────────────┐
+│ Symbol       │ How many times the previous thing                      │
+├──────────────┼────────────────────────────────────────────────────────┤
+│ *            │ 0 or more                                              │
+│ +            │ 1 or more                                              │
+│ ?            │ 0 or 1: colou?r = color, colour                        │
+│ {3}          │ exactly 3                                              │
+│ {2,}         │ 2 or more                                              │
+│ {2,5}        │ from 2 to 5                                            │
+│ *?  +?       │ as few as possible (lazy, PCRE only)                   │
+└──────────────┴────────────────────────────────────────────────────────┘
+
+  Greedy:  <.*>  on <a><b> takes the whole <a><b>.
+  Lazy:    <.*?> takes only <a>.  Without PCRE:  <[^>]*>
+
+3. Classes
+══════════
+
+┌──────────────┬──────────────┬─────────────────────────────────────────┐
+│ PCRE         │ POSIX        │ What                                    │
+├──────────────┼──────────────┼─────────────────────────────────────────┤
+│ \d           │ [[:digit:]]  │ a digit                                 │
+│ \w           │ [[:alnum:]_] │ a letter, a digit, _                    │
+│ \s           │ [[:space:]]  │ space, tab, new line                    │
+│ \D \W \S     │ [^[:digit:]] │ the opposite                            │
+│ \b           │ \b (GNU)     │ word boundary: \bcat\b not in category  │
+│              │ [[:upper:]]  │ a capital letter                        │
+└──────────────┴──────────────┴─────────────────────────────────────────┘
+
+4. Groups
+═════════
+
+  (abc)+            a group, repeated as a whole
+  (a|b)c            ac or bc
+  \1                what the 1st group took (in sed: in the replacement)
+  (?:abc)           a group that is not kept (PCRE)
+  (?<ver>\d+)       a named group (PCRE, Python)
+  (?=x)  (?!x)      followed / not followed by x, not taking it (PCRE)
+
+  sed -E 's/(\w+)@(\w+)/\2 at \1/'        swaps two pieces
+  sed -E 's/^([^=]+)=.*/\1=***/' .env     hide the values
+
+5. Every tool, another flavor
+═════════════════════════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Tool             │ What it takes                                      │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ grep  /  sed     │ BRE: + ? | ( ) { } need a \ in front. Avoid it     │
+│ grep -E / sed -E │ ERE: + ? | ( ) { } as they are. No \d: [0-9]       │
+│ grep -P          │ PCRE: \d \w \s, lazy, lookahead                    │
+│ awk              │ ERE:  awk '/ERROR/ {print $1}'                     │
+│ bash [[ =~ ]]    │ ERE, no quotes around the pattern. Groups in       │
+│                  │ ${BASH_REMATCH[1]}                                 │
+│ Python, JS, Go,  │ almost PCRE                                        │
+│ Java             │                                                    │
+│ vim  /pattern    │ its own: \v at the start = almost ERE              │
+│ globs  *.log     │ NOT regex: * = anything, ? = one character         │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+6. The grep you use
+═══════════════════
+
+  grep -E 'a|b'      ERE                  grep -i    any case
+  grep -v            what does NOT match  grep -o    only the matched piece
+  grep -c            how many lines       grep -n    with the line number
+  grep -w            a whole word         grep -F    plain text, not regex
+  grep -r --include='*.yaml' image: .     in a folder, only in .yaml
+  grep -A 3 -B 1 ERROR                    3 lines after, 1 before
+
+7. Ready patterns
+═════════════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ For                  │ ERE                                            │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ IPv4 (roughly)       │ ([0-9]{1,3}\.){3}[0-9]{1,3}                    │
+│ semver               │ ^v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$   │
+│ email (roughly)      │ [^@ ]+@[^@ ]+\.[a-z]{2,}                       │
+│ ISO date             │ [0-9]{4}-[0-9]{2}-[0-9]{2}                     │
+│ HTTP 5xx in a log    │ [[:space:]]5[0-9]{2}[[:space:]]                │
+│ trailing spaces      │ [[:space:]]+$                                  │
+│ conventional commit  │ ^(feat|fix|docs|ci|build|chore|refactor|perf|  │
+│                      │ test|style|revert)(\([a-z0-9-]+\))?!?: .+      │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+  "Roughly" matters: a one-line regex for email or IP without mistakes
+  does not exist. To check real data, use a library.
+
+8. More
+═══════
+
+  regex101.com (tries it, with an explanation) | man 7 regex | man grep
+  regular-expressions.info

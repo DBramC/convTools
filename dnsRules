@@ -1,0 +1,109 @@
+DNS · everything
+Commands: dnsref | Knowledge: dnsconv | See also: netRules
+
+1. How a name is resolved
+═════════════════════════
+
+  program ──▶ /etc/hosts ──▶ resolver (router, 1.1.1.1, ISP)
+                                 │  not in its cache?
+                                 ├──▶ root:   who has .com?
+                                 ├──▶ .com:   who has example.com?
+                                 └──▶ authoritative:
+                                        shop.example.com = 203.0.113.10
+
+┌───────────────┬───────────────────────────────────────────────────────┐
+│ Term          │ What it is                                            │
+├───────────────┼───────────────────────────────────────────────────────┤
+│ resolver      │ asks on my behalf and keeps a cache                   │
+│ authoritative │ the server that defines the records of a domain       │
+│ zone          │ all the records of a domain, at one DNS provider      │
+│ registrar     │ where I bought the domain; I set the NS there         │
+│ TTL           │ how long an answer stays in the caches                │
+│ apex          │ the bare domain, example.com, without www             │
+└───────────────┴───────────────────────────────────────────────────────┘
+
+2. Records in detail
+════════════════════
+
+┌────────┬──────────────────────────────────────────────────────────────┐
+│ Record │ What, and what to watch                                      │
+├────────┼──────────────────────────────────────────────────────────────┤
+│ A      │ name → IPv4. Several A = simple load spreading               │
+│ AAAA   │ name → IPv6                                                  │
+│ CNAME  │ name → another name. Not at the apex, nor with other         │
+│        │ records on the same name. For a cloud load balancer:         │
+│        │ ALIAS / ANAME                                                │
+│ MX     │ email, with priority: 10 mail1, 20 mail2                     │
+│ TXT    │ verification (Google, Let's Encrypt DNS-01), SPF, DKIM       │
+│        │ DMARC                                                        │
+│ NS     │ the authoritative servers of the domain                      │
+│ SOA    │ zone details: serial, how long an NXDOMAIN is kept           │
+│ PTR    │ IP → name. Set by the owner of the IP (ISP, cloud)           │
+│ SRV    │ service → host:port, e.g. _sip._tcp                          │
+│ CAA    │ which authorities may issue a certificate for the domain     │
+└────────┴──────────────────────────────────────────────────────────────┘
+
+3. Changes and TTL
+══════════════════
+
+  There is no "propagation": the caches simply keep the old value
+  until the TTL runs out.
+    1. Days before: TTL at 300.
+    2. Change the IP.
+    3. A little later: TTL high again (3600 or 86400).
+  Check without a cache:  dig @<authoritative NS> shop.example.com
+
+4. On Linux
+═══════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ File / command       │ What it does                                   │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ /etc/hosts           │ names resolved locally, before DNS             │
+│ /etc/resolv.conf     │ nameserver = whom I ask, search = what I add   │
+│                      │ to bare names                                  │
+│ /etc/nsswitch.conf   │ hosts: in which order (files, dns, mdns…)      │
+│ getent hosts x       │ as every program resolves it                   │
+│ dig / host           │ ask DNS directly, without /etc/hosts           │
+│ resolvectl           │ with systemd-resolved: status, flush-caches    │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+5. Docker and Kubernetes
+════════════════════════
+
+  Docker:  on a network of your own (not the default bridge), the DNS
+  at 127.0.0.11 resolves the names of the containers and of the
+  compose services.
+
+  Kubernetes:  CoreDNS resolves:
+    web                                  inside the same namespace
+    web.shop                             from another namespace
+    web.shop.svc.cluster.local           the full name (FQDN)
+    10-1-2-3.shop.pod.cluster.local      a pod with IP 10.1.2.3
+  A pod's resolv.conf has search domains and ndots:5: names with fewer
+  than 5 dots are tried with the search domains first. Write external
+  names you ask for often with a dot at the end: api.example.com.
+
+6. Errors
+═════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ I see                │ Usually                                        │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ NXDOMAIN             │ wrong name, or the record is not made yet      │
+│ SERVFAIL             │ the server failed: DNSSEC, NS that do not      │
+│                      │ answer                                         │
+│ timeout              │ the DNS server is unreachable: firewall, 53    │
+│ old IP               │ cache: wait for the TTL, or ask the NS         │
+│ works with dig,      │ /etc/hosts or the search domain changes the    │
+│ not in the program   │ answer: getent hosts                           │
+│ yes on the host,     │ the pod uses CoreDNS: try from a pod           │
+│ not in the pod       │                                                │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+7. More
+═══════
+
+  man dig | man resolv.conf
+  Kubernetes: kubernetes.io/docs/concepts/services-networking/dns-pod-service
+  Free reading: "How DNS works" (howdns.works), jvns.ca on DNS

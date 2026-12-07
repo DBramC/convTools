@@ -1,0 +1,40 @@
+JENKINS · what to know
+
+  Everything: jenkinsRules | See also: cronconv, secretsconv
+  Jenkins runs the repo's Jenkinsfile on every change: build, test,
+  image, deploy.
+
+  pipeline {
+      agent any                               // where it runs
+      environment {
+          IMAGE = 'ghcr.io/alice/app'
+          GHCR  = credentials('ghcr-token')   // → GHCR_USR, GHCR_PSW
+      }
+      triggers { pollSCM('H/5 * * * *') }     // checks git every 5'
+      stages {
+          stage('Build') {
+              steps { sh './mvnw -B clean package' }
+          }
+          stage('Image') {
+              steps { sh 'docker build -t $IMAGE:$GIT_COMMIT .' }
+          }
+      }
+      post {
+          failure { echo 'Broken' }           // always, success, failure
+      }
+  }
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ job / pipeline   │ one job, with its Jenkinsfile                      │
+│ multibranch      │ one pipeline per branch and PR, automatically      │
+│ build            │ one run: #42, with logs and a result               │
+│ agent / node     │ the machine or container where the steps run       │
+│ workspace        │ the folder with the checkout, in every build       │
+│ credentials      │ passwords and tokens, never in the Jenkinsfile     │
+│ artifact         │ a file kept after the build (.jar)                 │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  'single' = the shell expands $X (safe for secrets)
+  "double" = Groovy expands ${X} before the shell

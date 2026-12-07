@@ -1,0 +1,29 @@
+TLS · commands
+
+  Everything: tlsRules | Knowledge: tlsconv
+  Certificates with openssl: look, check, make.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ openssl s_client -connect \      │ TLS connection: chain, version,    │
+│   x.com:443 -servername x.com    │ Verify return code                 │
+│ … </dev/null | openssl x509 \    │ the certificate's expiry and names │
+│   -noout -dates \                │                                    │
+│   -ext subjectAltName            │                                    │
+│ openssl x509 -in c.pem -noout \  │ every detail of a file             │
+│   -text                          │                                    │
+│ openssl x509 -in c.pem -noout \  │ expires in the next 30 days?       │
+│   -checkend 2592000              │ (0 = no)                           │
+│ openssl req -x509 -newkey \      │ self-signed for tests, 1 year      │
+│   rsa:2048 -nodes -days 365 \    │                                    │
+│   -keyout k.pem -out c.pem \     │                                    │
+│   -subj /CN=shop.test \          │                                    │
+│   -addext \                      │                                    │
+│   subjectAltName=DNS:shop.test   │                                    │
+│ curl -v https://x.com 2>&1 \     │ what curl says about the cert      │
+│   | grep -iE 'expire|subject'    │                                    │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ kubectl create secret tls web \  │ a certificate in Kubernetes, for   │
+│   --cert=c.pem --key=k.pem       │ the ingress                        │
+└──────────────────────────────────┴────────────────────────────────────┘

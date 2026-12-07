@@ -1,0 +1,126 @@
+DATABASES · everything
+Knowledge: dbconv
+
+1. How it works
+═══════════════
+
+  app ──▶ connection pool ──▶ database ──▶ disk (volume / PVC)
+                                 └──▶ backup elsewhere, on another machine
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ schema           │ the tables and their columns                       │
+│ primary key      │ the unique id of every row                         │
+│ foreign key      │ points to a row of another table                   │
+│ index            │ fast search on a column, slower writes             │
+│ transaction      │ all or nothing: BEGIN … COMMIT / ROLLBACK          │
+│ migration        │ a file with a schema change, in git, in order      │
+│ connection pool  │ open connections that are reused                   │
+│ replica          │ a copy for reading or for failover                 │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+2. The SQL you need
+═══════════════════
+
+  SELECT id, email FROM users WHERE active = true ORDER BY id LIMIT 10;
+  SELECT status, count(*) FROM orders GROUP BY status;
+  SELECT o.id, u.email FROM orders o JOIN users u ON u.id = o.user_id;
+  INSERT INTO users (email) VALUES ('alice@example.com');
+  UPDATE users SET active = false WHERE id = 7;
+  DELETE FROM sessions WHERE created < now() - interval '30 days';
+
+  CREATE TABLE users (id serial PRIMARY KEY, email text UNIQUE NOT NULL);
+  CREATE INDEX ON orders (user_id);
+  ALTER TABLE users ADD COLUMN name text;
+
+  Before UPDATE / DELETE: run the same WHERE with SELECT, or
+  BEGIN; … check … COMMIT;   (or ROLLBACK; if it went wrong)
+
+3. psql and mysql
+═════════════════
+
+  psql -h localhost -U app -d shop       mysql -h 127.0.0.1 -u app -p shop
+  psql "postgresql://app:pass@db:5432/shop"
+
+┌──────────────────┬──────────────────┬─────────────────────────────────┐
+│ psql             │ mysql            │ What                            │
+├──────────────────┼──────────────────┼─────────────────────────────────┤
+│ \l               │ SHOW DATABASES;  │ databases                       │
+│ \c shop          │ USE shop;        │ switch database                 │
+│ \dt              │ SHOW TABLES;     │ tables                          │
+│ \d users         │ DESCRIBE users;  │ the columns of a table          │
+│ \du              │ SELECT user FROM │ users                           │
+│                  │   mysql.user;    │                                 │
+│ \x               │ \G at the end    │ rows shown vertically           │
+│ \q               │ exit             │ quit                            │
+└──────────────────┴──────────────────┴─────────────────────────────────┘
+
+  In a container:  docker exec -it db psql -U postgres
+                   kubectl exec -it db-0 -- psql -U postgres
+
+4. Users and permissions
+════════════════════════
+
+  CREATE USER app WITH PASSWORD '…';
+  GRANT CONNECT ON DATABASE shop TO app;
+  GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app;
+
+  The application does NOT connect as postgres / root. Its own user,
+  only the permissions it needs. The password from a Secret (secretsconv).
+
+5. Backup and restore
+═════════════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ pg_dump -Fc shop > shop.dump     │ backup of one database, compressed │
+│ pg_restore -d shop shop.dump     │ restore                            │
+│ pg_dumpall > all.sql             │ all the databases and the users    │
+│ mysqldump shop > shop.sql        │ MySQL backup                       │
+│ mysql shop < shop.sql            │ MySQL restore                      │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  3-2-1:  3 copies, on 2 different media, 1 off site.
+  Automatic (cron, CronJob), with a check that they happened, and a
+  restore that is tested regularly. A disk snapshot while the database
+  writes may not hold up. For point-in-time: WAL archiving (pgBackRest).
+
+6. In containers and Kubernetes
+═══════════════════════════════
+
+  compose:
+    db:
+      image: postgres:17
+      environment: { POSTGRES_DB: shop, POSTGRES_PASSWORD: "${DB_PASSWORD}" }
+      volumes: [pgdata:/var/lib/postgresql/data]
+      healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres"] }
+    app:
+      depends_on: { db: { condition: service_healthy } }
+
+  Kubernetes:  a StatefulSet with volumeClaimTemplates, or an operator
+  (CloudNativePG, Zalando) that does replicas and backups.
+  In prod often: a managed database in the cloud, and only the
+  application in the cluster.
+
+7. When something goes wrong
+════════════════════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ I see                            │ Look at                            │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ connection refused               │ is it running? right host/port?    │
+│                                  │ listen_addresses; firewall         │
+│ password authentication failed   │ user, password, pg_hba.conf        │
+│ too many connections             │ a smaller pool, max_connections    │
+│ slow queries                     │ EXPLAIN ANALYZE, a missing index   │
+│ the disk is full                 │ df -h, volume size, old logs       │
+│ data gone after a restart        │ there was no volume / PVC          │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+8. More
+═══════
+
+  postgresql.org/docs | dev.mysql.com/doc | use-the-index-luke.com
+  Designing Data-Intensive Applications (Kleppmann)

@@ -1,0 +1,27 @@
+REGEX · what to know
+
+  Everything: regexRules | See also: bashref
+  Patterns for text: grep, sed, awk, logs, validation.
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Symbol           │ Matches                                            │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ .                │ any one character                                  │
+│ ^  /  $          │ start / end of the line                            │
+│ *  +  ?          │ 0 or more / 1 or more / 0 or 1                     │
+│ {3}  {2,5}       │ exactly 3 / from 2 to 5                            │
+│ [abc] [a-z]      │ one of these | [^0-9] = not a digit                │
+│ \d \w \s         │ digit / letter-digit-_ / space (not in plain       │
+│                  │ grep -E)                                           │
+│ a|b              │ a or b                                             │
+│ ( )              │ group: (ab)+ , and keeps the piece for \1          │
+│ \.  \*           │ the character itself                               │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  grep -E 'ERROR|WARN' app.log              one of the two
+  grep -Eo '[0-9]{1,3}(\.[0-9]{1,3}){3}' f  only the IPs
+  grep -P '\d+ms' f                         with \d (Perl regex)
+  sed -E 's/v([0-9]+)/version \1/' f        replace, with a group
+  [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]   a check in bash
+
+  Always -E (grep, sed) and single quotes.  Try it:  regex101.com

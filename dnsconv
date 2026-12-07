@@ -1,0 +1,26 @@
+DNS · what to know
+
+  Everything: dnsRules | Commands: dnsref | See also: netconv
+  DNS turns names into IPs. "It's always DNS": when something cannot
+  find something else, start here.
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Record           │ What it does                                       │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ A                │ name → IPv4  shop.example.com → 203.0.113.10       │
+│ AAAA             │ name → IPv6                                        │
+│ CNAME            │ name → another name  www → shop.example.com        │
+│ MX               │ who receives the email of the domain               │
+│ TXT              │ free text: domain verification, SPF for email      │
+│ NS               │ which servers are in charge of the domain          │
+│ PTR              │ IP → name (reverse)                                │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  TTL      how many seconds others keep the answer in their cache.
+           Lower it before a change (e.g. 300), or the change takes
+           long to show.
+  Order    /etc/hosts first, then the DNS server of /etc/resolv.conf
+  Kubernetes   <service>.<namespace>.svc.cluster.local
+  Docker       the container's name, on a network of your own
+
+  NXDOMAIN = the name does not exist    SERVFAIL = the server failed

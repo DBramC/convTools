@@ -1,0 +1,24 @@
+TLS · what to know
+
+  Everything: tlsRules | Commands: tlsref | See also: netconv, httpconv
+  The S of HTTPS: it encrypts the connection, and proves that the
+  server is who it says.
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ certificate      │ public key + names + expiry, signed                │
+│ private key      │ stays only on the server; never in git             │
+│ SAN              │ the names it covers: shop.example.com,             │
+│                  │ *.example.com                                      │
+│ CA               │ an authority that signs certs (Let's Encrypt)      │
+│ chain            │ my cert → intermediate → root CA                   │
+│ self-signed      │ signed by itself: others do not trust it           │
+│ Let's Encrypt    │ free, expires in 90 days: renew automatically      │
+│ cert-manager     │ issues and renews certificates in Kubernetes       │
+│ mTLS             │ the client shows a certificate too                 │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  Common errors:  expired | a name not in the SAN | missing intermediate
+                  | self-signed | wrong time on the machine
+  Quick check:  curl -v https://site  or  tlsref

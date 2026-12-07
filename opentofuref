@@ -1,0 +1,28 @@
+OPENTOFU · commands
+
+  Everything: opentofuRules
+  I write in .tf the infrastructure I want, tofu builds it and
+  remembers what it built in the state.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ tofu init                        │ download providers and modules     │
+│ tofu fmt -recursive              │ the right format in every .tf      │
+│ tofu validate                    │ syntax errors                      │
+│ tofu plan                        │ what will change, changing nothing │
+│ tofu plan -out=tf.plan           │ keep the plan                      │
+│ tofu apply tf.plan               │ do exactly this plan               │
+│ tofu apply                       │ plan, then ask yes                 │
+│ tofu destroy                     │ delete what it built               │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ tofu output                      │ the outputs, e.g. IP, URL          │
+│ tofu state list                  │ what is in the state               │
+│ tofu state show x.y              │ every field of a resource          │
+│ tofu console                     │ try expressions                    │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  -var 'env=dev' | -var-file=prod.tfvars | -target=x.y | -exclude=x.y
+  -replace=x.y | encrypted state: encryption { } (opentofuRules)
+
+  Plan:  + creates  ~ changes  - deletes  -/+ deletes and recreates

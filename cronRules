@@ -1,0 +1,94 @@
+CRON · everything
+Knowledge: cronconv
+
+1. The fields
+═════════════
+
+┌───────────────┬──────────┬────────────────────────────────────────────┐
+│ Field         │ Values   │ Note                                       │
+├───────────────┼──────────┼────────────────────────────────────────────┤
+│ minute        │ 0-59     │                                            │
+│ hour          │ 0-23     │                                            │
+│ day of month  │ 1-31     │                                            │
+│ month         │ 1-12     │ or jan-dec                                 │
+│ day of week   │ 0-7      │ 0 and 7 = Sunday, or sun-sat               │
+└───────────────┴──────────┴────────────────────────────────────────────┘
+
+┌──────────┬────────────────────────────────────────────────────────────┐
+│ Symbol   │ What it does                                               │
+├──────────┼────────────────────────────────────────────────────────────┤
+│ *        │ every value                                                │
+│ ,        │ list: 1,15 = on the 1st and on the 15th                    │
+│ -        │ range: 9-17                                                │
+│ /        │ step: */10 = 0, 10, 20…  |  9-17/2 = 9, 11, 13, 15, 17     │
+│ @daily   │ = 0 0 * * *  |  @hourly, @weekly, @monthly, @reboot        │
+└──────────┴────────────────────────────────────────────────────────────┘
+
+  Trap: give BOTH day of month AND day of week, and it runs when
+  either one is true:  0 0 13 * 5 = every 13th AND every Friday.
+
+2. crontab on Linux
+═══════════════════
+
+  crontab -e                     my own jobs
+  crontab -l                     see them
+  sudo crontab -e -u app         another user's
+  /etc/cron.d/backup             the system's: it has a user field too
+    30 2 * * *  root  /usr/local/bin/backup.sh
+  /etc/cron.daily/ …             scripts that run once a day
+
+  Inside the crontab:
+    SHELL=/bin/bash
+    PATH=/usr/local/bin:/usr/bin:/bin
+    MAILTO=""                      do not email the output
+    */5 * * * * /opt/app/check.sh >> /var/log/check.log 2>&1
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Does not run? Usually            │ Fix                                │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ another PATH than the terminal's │ full paths, or PATH= at the top    │
+│ no error shows anywhere          │ >> log 2>&1, or journalctl -u cron │
+│ the % in the command             │ \% : in crontab % = new line       │
+│ it is not executable             │ chmod +x, and #! at the top        │
+│ it runs twice at the same time   │ flock -n /tmp/x.lock cmd           │
+│ wrong time                       │ timedatectl: the server is in UTC  │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+3. systemd timers (the newer way)
+═════════════════════════════════
+
+  /etc/systemd/system/backup.timer:
+    [Timer]
+    OnCalendar=*-*-* 02:30:00      every day 02:30
+    Persistent=true                if it was off, run when it starts
+    [Install]
+    WantedBy=timers.target
+  + backup.service with the ExecStart= (linuxRules §5)
+
+  sudo systemctl enable --now backup.timer
+  systemctl list-timers                         when the next one runs
+  systemd-analyze calendar "Mon..Fri 09:00"     check the syntax
+  journalctl -u backup                          logs, without >> log
+
+4. In other tools
+═════════════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Tool             │ How                                                │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ Kubernetes       │ CronJob: schedule: "0 2 * * *", timeZone:          │
+│                  │ "Europe/Athens", concurrencyPolicy: Forbid         │
+│ GitHub Actions   │ on: schedule: - cron: "0 2 * * *" | always UTC,    │
+│                  │ may run late, at most every 5 minutes              │
+│ Jenkins          │ triggers { cron('H 2 * * *') } | H = a fixed       │
+│                  │ "random" value per job, so they do not all start   │
+│                  │ together. H/15 = every 15 minutes, fixed per job   │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  In YAML always in quotes: a * at the start breaks the YAML.
+
+5. More
+═══════
+
+  man 5 crontab | man systemd.time
+  crontab.guru: write an expression, it tells you when it runs

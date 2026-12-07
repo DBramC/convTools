@@ -1,0 +1,29 @@
+K9S · keys
+
+  Everything: k9sRules | See also: kubectlref
+  Kubernetes on a terminal screen, without typing kubectl.
+  On every screen, ? shows all of its keys.
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Keys             │ What it does                                       │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ :pod  :deploy    │ go to a kind: :svc :ns :ctx :no :events :pvc       │
+│ /                │ filter, Esc clears it                              │
+│ Esc              │ back                                               │
+│ 0                │ all namespaces                                     │
+│ Enter            │ go in: deploy → pods → containers                  │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ d  /  y          │ describe / YAML                                    │
+│ l  /  p          │ logs / logs of the previous container              │
+│ s                │ shell in the pod (on a deploy: scale)              │
+│ Shift+f          │ port-forward                                       │
+│ e                │ edit in $EDITOR                                    │
+│ Ctrl+d / Ctrl+k  │ delete / kill without waiting                      │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ Shift+c / m      │ sort by CPU / memory                               │
+│ Ctrl+a           │ all the kinds (resources) and their short names    │
+│ ?                │ the keys of this screen                            │
+│ :q  or  Ctrl+c   │ quit                                               │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  k9s --context kind-dev -n shop    k9s --readonly  (no changes)

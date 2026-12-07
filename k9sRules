@@ -1,0 +1,110 @@
+K9S · everything
+Keys: k9skeys | See also: kubectlRules
+
+  The keys change with the screen and the version: on every screen ?
+  shows the right ones. These are the most common.
+
+1. Starting
+═══════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ k9s                              │ with kubectl's current context     │
+│ k9s --context kind-dev           │ on another cluster                 │
+│ k9s -n shop  /  k9s -A           │ in a namespace / in all of them    │
+│ k9s -c deploy                    │ start at the deployments           │
+│ k9s --readonly                   │ read only, for production          │
+│ k9s info                         │ where the config, skins, logs are  │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+2. Moving
+═════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Keys             │ What it does                                       │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ :<kind>          │ :pod :deploy :svc :ing :cm :secret :pvc :no :ns    │
+│                  │ :events :ctx :crd | Tab completes                  │
+│ :pod shop        │ pods in a given namespace                          │
+│ :ctx             │ switch cluster                                     │
+│ Enter            │ in: ns → pods, deploy → pods, pod → containers     │
+│ Esc              │ back, or clear the filter                          │
+│ j / k, ↑ / ↓     │ up, down                                           │
+│ 0 / 1…9          │ all namespaces / the recent namespaces             │
+│ Ctrl+a           │ all the kinds and their short names                │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+3. Filters
+══════════
+
+  /shop          the ones that match (regex)
+  /!shop         the ones that do NOT match
+  /-l app=shop   by label
+  /-f shp        fuzzy
+  Ctrl+z         only the ones with a problem (not Running / Ready)
+
+4. Actions
+══════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Keys             │ What it does                                       │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ d                │ describe, with the Events                          │
+│ y                │ the YAML                                           │
+│ e                │ edit in $EDITOR, :wq = apply                       │
+│ l                │ logs                                               │
+│ p                │ logs of the previous container (after a crash)     │
+│ s                │ pod/container: shell | deploy: scale               │
+│ a                │ attach to the container                            │
+│ Shift+f          │ port-forward; :pf the active ones                  │
+│ r                │ deploy / sts / ds: rollout restart                 │
+│ x                │ secret: see the values decoded                     │
+│ Ctrl+d           │ delete (asks)                                      │
+│ Ctrl+k           │ kill: delete without waiting                       │
+│ Space            │ select several, to delete them together            │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+5. Logs
+═══════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Keys             │ What it does                                       │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ s                │ autoscroll on / off                                │
+│ w                │ wrap the long lines                                │
+│ t                │ timestamps                                         │
+│ f                │ full screen                                        │
+│ /                │ filter inside the logs                             │
+│ Ctrl+s           │ save to a file                                     │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+6. Sorting and display
+══════════════════════
+
+  Shift+c  CPU | Shift+m  memory | Shift+n  name | Shift+a  age
+  Ctrl+w   wide: more columns (node, IP)
+  Ctrl+e   header on / off
+  CPU and memory need metrics-server in the cluster.
+
+7. Useful screens
+═════════════════
+
+  :xray deploy      a deployment with everything that depends on it
+  :pulses           a summary of the cluster, live
+  :events           what happened lately
+  :helm             the helm releases
+
+8. Settings
+═══════════
+
+  ~/.config/k9s/config.yaml     general (e.g. readOnly, refreshRate)
+  ~/.config/k9s/aliases.yaml    my own short names: dp → deployments
+  ~/.config/k9s/hotkeys.yaml    my own keys for screens
+  ~/.config/k9s/plugins.yaml    my own commands on a resource
+  ~/.config/k9s/skins/          colors
+
+9. More
+═══════
+
+  k9scli.io | github.com/derailed/k9s

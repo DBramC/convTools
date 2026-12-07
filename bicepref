@@ -1,0 +1,26 @@
+BICEP · commands
+
+  Everything: bicepRules
+  Microsoft's language for infrastructure on Azure. It has no state:
+  Azure itself knows what exists.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ az login                         │ sign in to Azure                   │
+│ az account set -s <sub>          │ choose a subscription              │
+│ az group create -n rg-dev \      │ create a resource group            │
+│   -l westeurope                  │                                    │
+│ az deployment group what-if \    │ what will change, changing nothing │
+│   -g rg-dev -f main.bicep        │                                    │
+│ az deployment group create \     │ deploy it                          │
+│   -g rg-dev -f main.bicep \      │                                    │
+│   -p main.bicepparam             │                                    │
+│ az bicep build -f main.bicep     │ errors, and the ARM JSON it makes  │
+│ az bicep lint -f main.bicep      │ good practices                     │
+│ az group delete -n rg-dev        │ delete the group and all inside it │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  param name string           input         var x = 'a'     value
+  resource st 'Type@api' = { … }            output id string = st.id
+  Install:  az bicep install  (needs the Azure CLI, az)

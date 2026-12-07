@@ -1,0 +1,27 @@
+GITFLOW · what to know
+
+  Everything: gitflowRules | See also: gitref, commitconv
+  How a team works in the same repo.
+
+  main ──●────●──────●────●──▶   always ready to deploy
+          \       /     \
+           ●──●──●       ●──▶    feature/login: a few days, then a PR
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Model            │ How                                                │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ GitHub flow      │ main + small branches + PR. The most common        │
+│ Trunk-based      │ everyone on main, branches live a few hours, what  │
+│                  │ is not ready hides behind feature flags            │
+│ Git Flow         │ main, develop, feature/, release/, hotfix/.        │
+│                  │ For scheduled releases. Heavy for web apps         │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  git switch -c feature/login           a new branch from main
+  git push -u origin feature/login      upload it
+  gh pr create --fill                   open a PR
+  git fetch && git rebase origin/main   get what is new on main
+  git push --force-with-lease           after a rebase, safely
+
+  Small PRs, one change each. main is protected: only through a PR,
+  with CI passed and a review.

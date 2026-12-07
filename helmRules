@@ -1,0 +1,121 @@
+HELM · everything
+Commands: helmref | See also: kubectlRules
+
+1. How it works
+═══════════════
+
+  For Helm 4: where a flag was renamed, the old name is in parentheses.
+
+  chart (templates + values.yaml)
+        + my own values ──▶ YAML ──▶ cluster = release
+
+┌─────────────┬─────────────────────────────────────────────────────────┐
+│ Term        │ What it is                                              │
+├─────────────┼─────────────────────────────────────────────────────────┤
+│ chart       │ a folder or .tgz with Kubernetes templates and defaults │
+│ values      │ the settings that fill the blanks of the templates      │
+│ release     │ one install of the chart, with a name, in a namespace   │
+│ revision    │ every upgrade or rollback = a new revision              │
+│ repo        │ a chart store at a URL, or an OCI registry (oci://…)    │
+│ hook        │ a Job run before / after the install, e.g. a migration  │
+└─────────────┴─────────────────────────────────────────────────────────┘
+
+  helm works on the cluster and namespace of kubectl (~/.kube/config).
+
+2. Values: which one wins
+═════════════════════════
+
+  the chart's values.yaml  <  -f a.yaml  <  -f b.yaml  <  --set
+  (the last one wins)
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Way                              │ Example                            │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ a file                           │ -f values-prod.yaml                │
+│ one field                        │ --set image.tag=1.2                │
+│ a list                           │ --set 'ports[0]=80'                │
+│ always a string                  │ --set-string tag=0123              │
+│ from a file                      │ --set-file cfg=./app.conf          │
+│ keep the old ones on upgrade     │ --reset-then-reuse-values          │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  I keep the values in a file in git, not in a --set that is forgotten.
+
+3. Install, upgrade, rollback
+═════════════════════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Option                           │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ upgrade --install                │ install if missing, else upgrade   │
+│ -n dev --create-namespace        │ to a namespace, made if missing    │
+│ --version 18.2.0                 │ a given version of the chart       │
+│ --wait --timeout 5m              │ wait until the pods are Ready      │
+│ --rollback-on-failure            │ if it fails, roll back by itself   │
+│                                  │ (in v3 it was --atomic)            │
+│ --dry-run=server                 │ a test, changing nothing           │
+│ helm rollback web                │ to the previous revision           │
+│ helm uninstall web \             │ delete, keep the history           │
+│   --keep-history                 │                                    │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+4. Seeing what happened
+═══════════════════════
+
+  helm list -A -a                  everything, the failed ones too
+  helm status web                  state + the chart's NOTES
+  helm get values web --all        all the values, defaults too
+  helm get manifest web            the YAML that went to the cluster
+  helm history web                 revisions, with why they failed
+  helm show chart bitnami/nginx    the chart's version, description
+  helm pull bitnami/nginx --untar  download the chart to read it
+
+5. My own chart
+═══════════════
+
+  helm create mychart
+    mychart/
+      Chart.yaml          name, version (the chart's), appVersion (the app's)
+      values.yaml         the defaults
+      templates/          the YAML with blanks {{ }}
+        _helpers.tpl      shared pieces: names, labels
+        NOTES.txt         printed after the install
+      charts/             the dependencies
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Template                         │ What it puts                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ {{ .Values.image.tag }}          │ a value                            │
+│ {{ .Release.Name }}              │ the name of the release            │
+│ {{ .Chart.AppVersion }}          │ from Chart.yaml                    │
+│ {{ .Values.x | default "a" }}    │ x, or "a" if it is missing         │
+│ {{ .Values.x | quote }}          │ inside " "                         │
+│ {{- if .Values.tls.enabled }}    │ a piece only if true, up to the    │
+│   …  {{- end }}                  │ end | - trims the spaces next to it│
+│ {{- range .Values.ports }}       │ once for every item                │
+│ {{- toYaml .Values.res |         │ a whole YAML block, indented 12    │
+│       nindent 12 }}              │                                    │
+│ {{ include "mychart.labels" . }} │ a piece from _helpers.tpl          │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  helm lint ./mychart                    mistakes
+  helm template web ./mychart -f v.yaml  the YAML it makes
+  helm template … -s templates/svc.yaml  only one template
+  helm package ./mychart                 → mychart-0.1.0.tgz
+  helm dependency update ./mychart       download the dependencies
+
+6. Repos and OCI
+════════════════
+
+  helm repo add / list / update / remove
+  helm search repo postgres --versions      every version
+  helm search hub postgres                  on Artifact Hub
+  helm install db oci://registry-1.docker.io/bitnamicharts/postgresql
+  helm registry login ghcr.io
+  helm push mychart-0.1.0.tgz oci://ghcr.io/alice
+
+7. More
+═══════
+
+  helm.sh/docs | Templates: helm.sh/docs/chart_template_guide
+  Charts: artifacthub.io

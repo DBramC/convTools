@@ -1,0 +1,26 @@
+DATABASES · what to know
+
+  Everything: dbRules | See also: secretsconv
+  What must stay when the container is deleted.
+
+┌────────────────┬───────┬──────────────────────────────────────────────┐
+│ Database       │ Port  │ For                                          │
+├────────────────┼───────┼──────────────────────────────────────────────┤
+│ PostgreSQL     │ 5432  │ relational, the usual choice                 │
+│ MySQL, MariaDB │ 3306  │ relational                                   │
+│ Redis          │ 6379  │ key-value in memory: cache, sessions         │
+│ MongoDB        │ 27017 │ JSON documents                               │
+│ SQLite         │       │ one file, no server: tests                   │
+└────────────────┴───────┴──────────────────────────────────────────────┘
+
+  postgresql://user:pass@db:5432/shop        or JDBC:
+  jdbc:postgresql://db:5432/shop             (user, pass apart)
+
+  Docker:  without your own volume, a new container = an empty database
+    docker run -d --name db -e POSTGRES_PASSWORD=… \
+      -v pgdata:/var/lib/postgresql/data -p 5432:5432 postgres:17
+  Kubernetes:  StatefulSet + PVC, or a managed database (RDS, Azure DB)
+
+  A backup you never tried to restore is not a backup.
+  Schema changes with migrations (Flyway, Liquibase), never by hand.
+  UPDATE and DELETE without WHERE = the whole table!

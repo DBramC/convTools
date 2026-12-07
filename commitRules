@@ -1,0 +1,141 @@
+CONVENTIONAL COMMITS · everything
+Knowledge: commitconv | See also: semverRules
+
+1. The shape
+════════════
+
+  <type>[(scope)][!]: <description>
+  (empty line)
+  [body]
+  (empty line)
+  [footer]
+
+┌──────────────┬────────┬───────────────────────────────────────────────┐
+│ Part         │ Needed │ What it is                                    │
+├──────────────┼────────┼───────────────────────────────────────────────┤
+│ type         │ yes    │ the kind of change, e.g. feat                 │
+│ (scope)      │ no     │ the part of the project, e.g. (todo)          │
+│ !            │ no     │ marks a breaking change                       │
+│ :            │ yes    │ a colon AND a space                           │
+│ description  │ yes    │ a short summary on the same line              │
+│ body         │ no     │ details, mostly the why                       │
+│ footer       │ no     │ information, e.g. Refs: #123                  │
+└──────────────┴────────┴───────────────────────────────────────────────┘
+
+2. The 16 rules of the spec
+═══════════════════════════
+
+  MUST = required    MAY = optional
+
+┌────┬────────┬─────────────────────────────────────────────────────────┐
+│ #  │ Force  │ Rule                                                    │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 1  │ MUST   │ Every commit starts with a type, maybe a (scope) and    │
+│    │        │ !, and then ": ".                                       │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 2  │ MUST   │ A new feature = feat.                                   │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 3  │ MUST   │ A bug fix = fix.                                        │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 4  │ MAY    │ Have a scope. It is a noun in parentheses: fix(parser): │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 5  │ MUST   │ The description comes right after the ": ".             │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 6  │ MAY    │ Have a body. It starts after one empty line.            │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 7  │ MAY    │ The body is free text, any number of paragraphs.        │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 8  │ MAY    │ Have footers, one empty line after the body.            │
+│    │        │ Shape: "Token: value" or "Token #value".                │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 9  │ MUST   │ A token has - instead of spaces: Reviewed-by. Except:   │
+│    │        │ BREAKING CHANGE.                                        │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 10 │ MAY    │ A footer value has spaces and new lines. It ends at the │
+│    │        │ next footer.                                            │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 11 │ MUST   │ A breaking change is marked with ! or with a footer.    │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 12 │ MUST   │ As a footer it is in capitals: "BREAKING CHANGE:        │
+│    │        │ description".                                           │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 13 │ MUST   │ As ! it goes right before the ":". Then the footer may  │
+│    │        │ be left out, and the description explains the change.   │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 14 │ MAY    │ Use other types than feat and fix.                      │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 15 │ MUST   │ Tools ignore upper and lower case, except for           │
+│    │        │ BREAKING CHANGE, which is always in capitals.           │
+├────┼────────┼─────────────────────────────────────────────────────────┤
+│ 16 │ MUST   │ BREAKING-CHANGE as a footer means the same as           │
+│    │        │ BREAKING CHANGE.                                        │
+└────┴────────┴─────────────────────────────────────────────────────────┘
+
+  The spec defines only feat and fix. docs, ci, build, chore,
+  refactor, perf, test, style and revert are the usual list of
+  commitlint.
+
+3. Breaking change
+══════════════════
+
+  A change that breaks something that worked. Allowed with any type.
+
+  feat(config)!: require TODO_OWNER to start
+
+  The list page shows the name of the owner.
+
+  BREAKING CHANGE: the application does not start without TODO_OWNER.
+
+4. Versions (SemVer)
+════════════════════
+
+┌──────────────────────┬────────────┬───────────────────────────────────┐
+│ Commit               │ Goes up    │ Example                           │
+├──────────────────────┼────────────┼───────────────────────────────────┤
+│ fix                  │ PATCH      │ 1.4.2 → 1.4.3                     │
+│ feat                 │ MINOR      │ 1.4.2 → 1.5.0                     │
+│ breaking change      │ MAJOR      │ 1.4.2 → 2.0.0                     │
+│ the rest             │ nothing    │ 1.4.2                             │
+└──────────────────────┴────────────┴───────────────────────────────────┘
+
+5. Common mistakes in the shape
+═══════════════════════════════
+
+┌───────────────────┬───────────────────┬───────────────────────────────┐
+│ Wrong             │ Right             │ Why                           │
+├───────────────────┼───────────────────┼───────────────────────────────┤
+│ feat:add page     │ feat: add page    │ needs a space                 │
+│ feat (todo): add  │ feat(todo): add   │ no space before the scope     │
+│ feat!(todo): add  │ feat(todo)!: add  │ the ! after the scope         │
+│ add page          │ feat: add page    │ the type is missing           │
+└───────────────────┴───────────────────┴───────────────────────────────┘
+
+6. Good habits (not rules of the spec)
+══════════════════════════════════════
+
+┌─────────────────────┬───────────────────────┬─────────────────────────┐
+│ Right               │ Wrong                 │ Habit                   │
+├─────────────────────┼───────────────────────┼─────────────────────────┤
+│ feat: add page      │ feat: added page      │ what the commit does    │
+│ fix: handle error   │ fix: Handle error     │ lowercase at the start  │
+│ docs: update readme │ docs: update readme.  │ no full stop            │
+│ fix: reject blank   │ fix: bug              │ specific                │
+│ two commits         │ feat: add x and fix y │ one change at a time    │
+└─────────────────────┴───────────────────────┴─────────────────────────┘
+
+  Title up to about 72 characters.
+
+7. Commands
+═══════════
+
+  git commit -m "feat: add page"            title only
+  git commit -m "title" -m "body"           title and body
+  git commit --amend                        fix the last one, before push
+  git add -p                                split changes into commits
+  git diff --staged                         what goes into the commit
+
+8. More
+═══════
+
+  conventionalcommits.org/en/v1.0.0 | semver.org
+  commitlint.js.org: checks the messages in CI

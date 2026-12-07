@@ -1,0 +1,27 @@
+NETWORKING · commands
+
+  Everything: netRules | Knowledge: netconv
+  When something does not connect: IPs, ports, routes, who listens where.
+  Per protocol: dnsref, httpref, tlsref.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it shows                      │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ ip -br a                         │ my IPs, one line per interface     │
+│ ip r                             │ routes: default via = gateway      │
+│ ss -tulpn                        │ which ports listen, which process  │
+│ sudo lsof -i :8080               │ who holds port 8080                │
+│ ping -c 3 10.0.1.15              │ can I reach it? (some block ping)  │
+│ traceroute example.com           │ which routers I pass through       │
+│ nc -zv host 5432                 │ is the port open?                  │
+│ curl -v http://host:8080/health  │ the whole HTTP conversation        │
+│ dig +short example.com           │ which IP the name points to        │
+│ nmap -p 22,80,443 host           │ which ports are open               │
+│ nmcli dev show                   │ IP, gateway, DNS of each interface │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ cat /etc/hosts                   │ names resolved locally             │
+│ cat /etc/resolv.conf             │ which DNS server I ask             │
+│ sudo nft list ruleset            │ the firewall's rules               │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  A quick server to test:  python3 -m http.server 8000

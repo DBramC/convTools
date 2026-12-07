@@ -1,0 +1,28 @@
+CRON · what to know
+
+  Everything: cronRules
+  When something runs, in 5 fields. The same syntax in crontab,
+  Kubernetes CronJob, GitHub Actions, Jenkins.
+
+  ┌──────── minute       0-59
+  │ ┌────── hour         0-23
+  │ │ ┌──── day of month 1-31
+  │ │ │ ┌── month        1-12
+  │ │ │ │ ┌ day of week  0-6, 0 = Sunday
+  * * * * *  command
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ I write          │ When                                               │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ */5 * * * *      │ every 5 minutes                                    │
+│ 0 * * * *        │ every hour, at :00                                 │
+│ 30 2 * * *       │ every day at 02:30                                 │
+│ 0 9 * * 1-5      │ Monday - Friday at 09:00                           │
+│ 0 0 1 * *        │ on the 1st of every month                          │
+│ 0 3 * * 0        │ every Sunday at 03:00                              │
+│ 0 8,20 * * *     │ at 08:00 and at 20:00                              │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  *  every   ,  list   -  range   /  step
+  crontab -e  edit   |   crontab -l  mine
+  The time is the server's, usually UTC. Check:  crontab.guru

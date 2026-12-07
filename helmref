@@ -1,0 +1,30 @@
+HELM · commands
+
+  Everything: helmRules | See also: kubectlref
+  chart = a package of YAML with blanks   release = one install of it
+  values = what fills the blanks.   Helm 4.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ helm repo add bitnami <url>      │ add a chart repository             │
+│ helm repo update                 │ get the new versions               │
+│ helm search repo nginx           │ search for a chart                 │
+│ helm show values bitnami/nginx   │ every value you can change         │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ helm upgrade --install web \     │ install or upgrade, as needed      │
+│   bitnami/nginx -f values.yaml   │                                    │
+│ helm list -A                     │ the releases in all namespaces     │
+│ helm status web                  │ the state and the chart's notes    │
+│ helm get values web              │ the values I gave                  │
+│ helm history web                 │ the revisions of the release       │
+│ helm rollback web 2              │ back to revision 2                 │
+│ helm uninstall web               │ delete the release                 │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ helm create mychart              │ a new chart with ready templates   │
+│ helm template web ./mychart      │ see the YAML it makes              │
+│ helm lint ./mychart              │ check for mistakes                 │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  --set image.tag=1.2 | -n dev --create-namespace | --dry-run=server
+  helm works on the cluster and namespace of kubectl.

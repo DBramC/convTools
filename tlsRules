@@ -1,0 +1,122 @@
+TLS · everything
+Commands: tlsref | Knowledge: tlsconv | See also: httpRules
+
+1. What it does
+═══════════════
+
+  1. Encryption: nobody in between can read.
+  2. Integrity: nobody in between can change.
+  3. Identity: the server proves it is shop.example.com.
+
+  Two keys:  what the public one locks, only the private one opens.
+  The certificate is the public key, with the names, and the signature
+  of a CA that says "I checked this".
+
+2. The connection (TLS 1.3, simply)
+═══════════════════════════════════
+
+  client ──ClientHello: versions, SNI = shop.example.com──▶ server
+  client ◀──ServerHello + certificate + chain─────────────  server
+  client:  checks the signature, the name (SAN), expiry, chain to a root
+  then:    a shared key, and everything encrypted
+
+  SNI: the name goes before the encryption, so that one IP can have
+  many sites. That is why openssl needs -servername.
+
+3. Certificate
+══════════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Field            │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ Subject / CN     │ an old name field; browsers look at the SAN        │
+│ SAN              │ all the names: shop.example.com, *.example.com     │
+│ Issuer           │ which CA signed it                                 │
+│ Not Before/After │ from when until when it is valid                   │
+│ Key Usage        │ what it may do: server, client, sign as a CA       │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  *.example.com covers shop.example.com, not example.com, nor
+  a.b.example.com.
+
+  Chain:  the server sends its own AND the intermediates. The client
+  already has the root (/etc/ssl/certs). Without the intermediate, the
+  browser may work and curl not.
+
+4. Files
+════════
+
+┌──────────────┬────────────────────────────────────────────────────────┐
+│ Format       │ What it is                                             │
+├──────────────┼────────────────────────────────────────────────────────┤
+│ .pem / .crt  │ text with -----BEGIN CERTIFICATE-----                  │
+│ .key         │ the private key, PEM. chmod 600                        │
+│ fullchain    │ cert + intermediates together: give this to the server │
+│ .csr         │ a request to a CA: public key + names                  │
+│ .der         │ the same in binary form                                │
+│ .pfx / .p12  │ cert + key in one file with a password (Windows, Java) │
+│ .jks         │ Java's keystore                                        │
+└──────────────┴────────────────────────────────────────────────────────┘
+
+  openssl x509 -in c.der -inform der -out c.pem          DER → PEM
+  openssl pkcs12 -in c.pfx -out all.pem -nodes           PFX → PEM
+
+5. How a certificate is issued
+══════════════════════════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Way              │ When                                               │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ Let's Encrypt    │ a public site. ACME: you prove you control the     │
+│ (certbot)        │ domain: HTTP-01 (a file on :80) or DNS-01 (TXT)    │
+│ cert-manager     │ Kubernetes: an Issuer + an annotation on the       │
+│                  │ Ingress, and it renews by itself                   │
+│ cloud            │ AWS ACM, Azure Key Vault: on the load balancer     │
+│ my own CA        │ internal systems, mTLS between services            │
+│ self-signed      │ local tests only                                   │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  A wildcard (*.example.com) from Let's Encrypt needs DNS-01.
+
+6. Where TLS ends
+═════════════════
+
+  termination  at the load balancer / ingress; HTTP inside. The simplest.
+  re-encrypt   the ingress opens TLS again towards the pod.
+  passthrough  the ingress does not open it; the pod has the certificate.
+  mTLS         the client shows a certificate too. A service mesh (Istio,
+               Linkerd) does it automatically between pods.
+
+7. Versions
+═══════════
+
+  TLS 1.3   today's, faster
+  TLS 1.2   still accepted
+  ≤ 1.1, SSL   off: if something asks for them, it is very old
+  HSTS      a header that tells the browser "only https here"
+
+8. Errors
+═════════
+
+┌────────────────────────────┬──────────────────────────────────────────┐
+│ Message                    │ Usually                                  │
+├────────────────────────────┼──────────────────────────────────────────┤
+│ certificate has expired    │ not renewed: certbot / cert-manager      │
+│ hostname mismatch          │ the name is not in the SAN               │
+│ unable to get local issuer │ the intermediate is missing (fullchain), │
+│                            │ or an internal CA the client lacks       │
+│ self-signed certificate    │ a test cert, or TLS inspection           │
+│ not yet valid              │ wrong time on the machine: timedatectl   │
+│ wrong version number       │ TLS on a port without TLS: http on 443,  │
+│                            │ or https on 80                           │
+└────────────────────────────┴──────────────────────────────────────────┘
+
+  An internal CA on Debian:  cp ca.crt /usr/local/share/ca-certificates/
+  and  sudo update-ca-certificates
+
+9. More
+═══════
+
+  man openssl-s_client | man openssl-x509
+  letsencrypt.org/docs | cert-manager.io/docs
+  Test a public site: ssllabs.com/ssltest

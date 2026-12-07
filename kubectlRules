@@ -1,0 +1,155 @@
+KUBECTL · everything
+Commands: kubectlref | See also: k8sRules
+
+1. How it works
+═══════════════
+
+  Deployment ──▶ ReplicaSet ──▶ Pods ◀── Service ◀── Ingress ◀── user
+                                  ▲
+                          ConfigMap, Secret, PVC
+
+  I write in YAML what I want (spec), the cluster makes it true (status).
+  I delete a pod: the Deployment makes another one at once.
+
+┌─────────────┬────────┬────────────────────────────────────────────────┐
+│ Kind        │ Short  │ What it is                                     │
+├─────────────┼────────┼────────────────────────────────────────────────┤
+│ Pod         │ po     │ one or more containers together, temporary     │
+│ Deployment  │ deploy │ keeps N pods alive, does rolling updates       │
+│ ReplicaSet  │ rs     │ made by the Deployment, I leave it alone       │
+│ Service     │ svc    │ fixed name and IP for pods with same labels    │
+│ Ingress     │ ing    │ HTTP from outside, with domain and path        │
+│ ConfigMap   │ cm     │ settings as env or files                       │
+│ Secret      │ secret │ for passwords: base64, not encryption          │
+│ PVC         │ pvc    │ I ask for a disk that stays when the pod dies  │
+│ Namespace   │ ns     │ a separate space for names, e.g. dev, prod     │
+│ StatefulSet │ sts    │ for databases: a fixed name and disk per pod   │
+│ DaemonSet   │ ds     │ one pod on every node                          │
+│ Job/CronJob │ cj     │ runs once / on a schedule                      │
+│ Node        │ no     │ a machine of the cluster                       │
+└─────────────┴────────┴────────────────────────────────────────────────┘
+
+2. Looking
+══════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it shows                      │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ kubectl get po,svc,deploy        │ many kinds together                │
+│ kubectl get po -l app=shop       │ only with this label               │
+│ kubectl get po --show-labels     │ with their labels                  │
+│ kubectl get po -w                │ live, until Ctrl+c                 │
+│ kubectl get deploy web -o yaml   │ the whole YAML, as it is now       │
+│ kubectl get po -o jsonpath=\     │ one field, e.g. the IPs            │
+│   '{.items[*].status.podIP}'     │                                    │
+│ kubectl get endpoints web        │ which pods the service sends to    │
+│ kubectl top po  /  top no        │ CPU and memory (needs metrics)     │
+│ kubectl api-resources            │ all the kinds and the short names  │
+│ kubectl explain deploy.spec      │ the docs of every field            │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+3. Creating and changing
+════════════════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ kubectl apply -f app.yaml        │ create or update                   │
+│ kubectl apply -f ./k8s/          │ all the YAML of the folder         │
+│ kubectl diff -f app.yaml         │ what will change, before apply     │
+│ kubectl create deploy web \      │ quickly, without a file            │
+│   --image=nginx --replicas=2     │                                    │
+│ kubectl create deploy web \      │ write the YAML to a file, to start │
+│   --image=nginx \                │ without writing it from zero       │
+│   --dry-run=client -o yaml > d.y │                                    │
+│ kubectl expose deploy web \      │ make a service for the deployment  │
+│   --port=80                      │                                    │
+│ kubectl set image deploy/web \   │ new image version, rolling update  │
+│   web=nginx:1.27                 │                                    │
+│ kubectl edit deploy web          │ change it in $EDITOR, save = apply │
+│ kubectl label po web-x env=dev   │ add a label                        │
+│ kubectl delete po web-x          │ delete; the deployment makes a new │
+│ kubectl delete deploy web        │ delete the deployment and its pods │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+4. Rollouts
+═══════════
+
+  kubectl rollout status deploy/web          wait until it finishes
+  kubectl rollout history deploy/web         the revisions
+  kubectl rollout undo deploy/web            back one
+  kubectl rollout undo deploy/web --to-revision=2
+  kubectl rollout restart deploy/web         new pods, e.g. after a cm change
+
+5. Debug: why it does not work
+══════════════════════════════
+
+  Order:  get po → describe po (Events) → logs → logs -p → exec
+
+┌────────────────────────┬──────────────────────────────────────────────┐
+│ STATUS                 │ Usually means                                │
+├────────────────────────┼──────────────────────────────────────────────┤
+│ Pending                │ fits nowhere (requests) or a PVC is missing  │
+│ ImagePullBackOff       │ wrong image name/tag, or a private registry  │
+│ CrashLoopBackOff       │ starts and dies: logs -p                     │
+│ CreateContainerConfig… │ a ConfigMap or Secret is missing             │
+│ OOMKilled              │ went over limits.memory                      │
+│ Running, 0/1 Ready     │ the readinessProbe fails                     │
+│ Service, no endpoints  │ the selector does not match the labels       │
+└────────────────────────┴──────────────────────────────────────────────┘
+
+  kubectl logs web-x -c sidecar             one container of a pod with many
+  kubectl logs deploy/web --all-containers  logs from the deployment
+  kubectl run tmp --rm -it --image=busybox -- sh
+                                            a temporary pod for wget, nslookup
+  kubectl debug -it web-x --image=busybox   a debug container next to the pod
+  kubectl port-forward po/web-x 8080:80     try the pod without a service
+
+6. The YAML
+═══════════
+
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    name: web
+  spec:
+    replicas: 2
+    selector:
+      matchLabels: {app: web}         # the same as the template's labels
+    template:
+      metadata:
+        labels: {app: web}
+      spec:
+        containers:
+          - name: web
+            image: nginx:1.27
+            ports: [{containerPort: 80}]
+            envFrom: [{configMapRef: {name: web-cfg}}]
+            resources:
+              requests: {cpu: 100m, memory: 128Mi}   # 100m = 0.1 CPU
+              limits: {memory: 256Mi}
+  ---
+  apiVersion: v1
+  kind: Service
+  metadata:
+    name: web
+  spec:
+    selector: {app: web}              # finds the pods with this label
+    ports: [{port: 80, targetPort: 80}]
+
+  Inside the cluster:  http://web  or  http://web.<namespace>.svc
+
+7. Contexts and namespaces
+══════════════════════════
+
+  kubectl config get-contexts                   which clusters I know
+  kubectl config current-context                which one I am on
+  kubectl config use-context kind-x             switch cluster
+  kubectl config set-context --current --namespace=dev
+  kubectl create ns dev                         a new namespace
+
+8. More
+═══════
+
+  kubernetes.io/docs | kubectl explain <field>
+  Cheat sheet: kubernetes.io/docs/reference/kubectl/quick-reference

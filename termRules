@@ -1,0 +1,86 @@
+TERMINAL · everything
+Keys: termkeys
+
+  Emacs mode: the same keys work in zsh, bash, python, psql, mysql,
+  and in every program with readline.
+
+1. Moving
+═════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Keys                 │ Where                                          │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ Ctrl+a / Ctrl+e      │ start / end of the line (and Home / End)       │
+│ Ctrl+b / Ctrl+f      │ one character back / forward                   │
+│ Alt+b / Alt+f        │ one word back / forward                        │
+│ Ctrl+← / Ctrl+→      │ the same, with the arrows                      │
+│ Ctrl+x Ctrl+x        │ go where you were, and back                    │
+│ Ctrl+x Ctrl+b        │ to the matching bracket                        │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+2. Deleting and changing
+════════════════════════
+
+  What Ctrl+w/u/k or Alt+d deletes goes to the kill ring: Ctrl+y puts
+  it back, and right after it Alt+y brings the previous one.
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Keys                 │ What it does                                   │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ Ctrl+h / Ctrl+d      │ delete a character back / forward              │
+│ Ctrl+w / Alt+⌫       │ delete a word back (/ splits words)            │
+│ Alt+d / Ctrl+Delete  │ delete a word forward                          │
+│ Ctrl+u / Ctrl+k      │ delete to the start / to the end               │
+│ Ctrl+x Ctrl+k        │ delete the whole line                          │
+│ Ctrl+y / Alt+y       │ paste / the previous deleted text              │
+│ Ctrl+t               │ swap the two characters                        │
+│ Alt+u / Alt+c        │ word in CAPITALS / Capitalized                 │
+│ Ctrl+_               │ undo                                           │
+│ Ctrl+x Ctrl+e        │ in $EDITOR, save = it runs (bash, Oh My Zsh)   │
+│ Alt+q                │ put the line aside, write another one first,   │
+│                      │ then it comes back by itself                   │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+3. History
+══════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Keys / command       │ What it does                                   │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ ↑ / ↓                │ previous / next command                        │
+│ Ctrl+r               │ search backwards, Ctrl+r again = older         │
+│ Ctrl+s               │ search forwards                                │
+│ Ctrl+g               │ cancel the search                              │
+│ Alt+.                │ the last argument, Alt+. again = older         │
+│ !!                   │ the last command again (sudo !!)               │
+│ !$  /  !*            │ the last argument / all the arguments          │
+│ !42  /  !git         │ command 42 / the last one that began with git  │
+│ ^old^new             │ the last command with old → new                │
+│ history | grep x     │ find an old command                            │
+│  command (a space)   │ with a space in front it stays out of history  │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+  With Space, !! and !$ turn into the real command before the Enter.
+
+4. Running commands (jobs)
+══════════════════════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Keys / command       │ What it does                                   │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ Ctrl+c               │ stop (SIGINT)                                  │
+│ Ctrl+\               │ stop by force (SIGQUIT)                        │
+│ Ctrl+z               │ freeze, and back to the prompt                 │
+│ fg / bg              │ go on in front / in the background             │
+│ command &            │ run in the background right away               │
+│ jobs / kill %1       │ what runs / stop job 1                         │
+│ disown               │ so it does not stop when the terminal closes   │
+│ Ctrl+d               │ end of input / exit on an empty line           │
+│ Ctrl+l               │ clear the screen                               │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+5. More
+═══════
+
+  man zshzle (zsh's keys) | man readline (bash's)
+  bindkey (zsh) | bind -P (bash): all the keys that work right now

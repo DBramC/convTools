@@ -1,0 +1,166 @@
+JENKINS · everything
+Knowledge: jenkinsconv | See also: cronRules
+
+1. How it works
+═══════════════
+
+  git push ──▶ Jenkins (webhook or poll) ──▶ agent: checkout ──▶ stages
+                                                         │
+                             result, logs, artifacts ◀───┘
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ controller       │ the Jenkins server: UI, settings, build queue      │
+│ agent            │ runs the builds; the controller ideally none       │
+│ executor         │ how many builds at once on one agent               │
+│ pipeline job     │ one Jenkinsfile, from SCM or written in the UI     │
+│ multibranch      │ finds branches and PRs with a Jenkinsfile itself   │
+│ declarative      │ pipeline { … }: the structured syntax, use this    │
+│ scripted         │ node { … }: plain Groovy, for special cases        │
+│ shared library   │ shared Groovy code for many Jenkinsfiles           │
+│ plugin           │ almost everything is a plugin: git, docker, creds  │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+2. The structure
+════════════════
+
+  pipeline {
+      agent any
+      options {
+          timeout(time: 30, unit: 'MINUTES')
+          buildDiscarder(logRotator(numToKeepStr: '20'))
+          disableConcurrentBuilds()
+      }
+      parameters {
+          choice(name: 'ENV', choices: ['dev', 'prod'])
+          booleanParam(name: 'SKIP_TESTS', defaultValue: false)
+      }
+      environment { APP = 'shop' }
+      triggers { pollSCM('H/5 * * * *') }
+      stages {
+          stage('Test') {
+              when { expression { !params.SKIP_TESTS } }
+              steps { sh './mvnw -B test' }
+              post { always { junit 'target/surefire-reports/*.xml' } }
+          }
+      }
+      post {
+          success { archiveArtifacts 'target/*.jar' }
+          always  { cleanWs() }
+      }
+  }
+
+3. agent
+════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ I write                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ agent any                        │ any agent that is free             │
+│ agent { label 'linux' }          │ an agent with this label           │
+│ agent { docker {                 │ the steps in a container: the same │
+│   image 'eclipse-temurin:21' } } │ tools on every agent (Docker       │
+│                                  │ Pipeline plugin)                   │
+│ agent none + agent in a stage    │ a different agent per stage        │
+│ agent { kubernetes { … } }       │ one pod per build (k8s plugin)     │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+4. when: when a stage runs
+══════════════════════════
+
+  when { branch 'main' }                       only on main
+  when { changeRequest() }                     only in a PR
+  when { tag 'v*' }                            only on a tag
+  when { changeset 'frontend/**' }             if these files changed
+  when { environment name: 'ENV', value: 'prod' }
+  when { expression { params.DEPLOY } }
+  when { allOf { branch 'main'; not { changeRequest() } } }
+  when { beforeAgent true; branch 'main' }     check before taking an agent
+
+5. Credentials
+══════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Type                             │ How I get it                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ username + password              │ X = credentials('id') →            │
+│                                  │ X_USR, X_PSW (and X = user:pass)   │
+│ secret text (token)              │ X = credentials('id') → $X         │
+│ secret file (kubeconfig)         │ X = credentials('id') → a path     │
+│ SSH key                          │ sshagent(['id']) { sh 'ssh …' }    │
+│ in one place only                │ withCredentials([string(           │
+│                                  │   credentialsId: 'id',             │
+│                                  │   variable: 'T')]) { sh '…$T' }    │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  sh 'echo $GHCR_PSW | docker login ghcr.io -u $GHCR_USR --password-stdin'
+  Single quotes: the secret does not pass through Groovy, and Jenkins
+  hides it in the logs (****). With double quotes you get a warning.
+
+6. Variables that always exist
+══════════════════════════════
+
+  BUILD_NUMBER | BUILD_URL | JOB_NAME | WORKSPACE
+  GIT_COMMIT | GIT_BRANCH | BRANCH_NAME (multibranch) | CHANGE_ID (PR)
+  All of them:  <jenkins>/env-vars.html    or    sh 'printenv | sort'
+
+7. Useful steps
+═══════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Step                             │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ sh 'cmd'  /  sh '''…'''          │ shell, one line / many lines       │
+│ script { … }                     │ Groovy inside declarative          │
+│ parallel { stage … stage … }     │ stages together, inside one stage  │
+│ input 'Deploy to prod?'          │ wait for a person to approve       │
+│ retry(3) { … }                   │ try again                          │
+│ timeout(5) { … }                 │ a limit in minutes                 │
+│ dir('app') { … }                 │ cd for the steps inside            │
+│ stash / unstash                  │ files from one stage to another    │
+│ archiveArtifacts 'target/*.jar'  │ keep files with the build          │
+│ junit '**/TEST-*.xml'            │ test results in the UI             │
+│ cleanWs()                        │ delete the workspace               │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+8. post
+═══════
+
+  always | success | failure | unstable (tests failed) | changed
+  (different from the previous build) | fixed | regression | cleanup
+  (the last one, always). Goes at the end of the pipeline or in a stage.
+
+9. Triggers
+═══════════
+
+  webhook (GitHub → Jenkins)    the best: runs at once
+  pollSCM('H/5 * * * *')        checks git every 5 minutes
+  cron('H 2 * * *')             every night, whatever changed
+  H = a fixed random number per job, so that they do not all start
+  together (cronRules).
+
+10. Common mistakes
+═══════════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ I see                            │ Usually                            │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ docker: permission denied        │ the jenkins user is not in the     │
+│                                  │ docker group                       │
+│ ./mvnw: Permission denied        │ git update-index --chmod=+x mvnw   │
+│ No such DSL method               │ a missing plugin, or wrong syntax  │
+│ $X is empty                      │ double quotes in Groovy: \$X       │
+│ the build hangs forever          │ an unanswered input: timeout       │
+│ the disk is full                 │ buildDiscarder, cleanWs, docker    │
+│                                  │ system prune                       │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  Check the syntax before the push:  Pipeline Syntax and Replay in the
+  UI, or at <jenkins>/pipeline-model-converter/validate
+
+11. More
+════════
+
+  jenkins.io/doc/book/pipeline/syntax
+  <jenkins>/pipeline-syntax  (the Snippet Generator makes steps)

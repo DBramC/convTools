@@ -1,0 +1,140 @@
+VIM · everything
+Keys: vimkeys
+
+1. Modes
+════════
+
+┌───────────┬──────────────────┬────────────────────────────────────────┐
+│ Mode      │ You enter with   │ What you do                            │
+├───────────┼──────────────────┼────────────────────────────────────────┤
+│ Normal    │ Esc              │ move and give commands                 │
+│ Insert    │ i a o / I A O    │ write text                             │
+│ Visual    │ v / V / Ctrl+v   │ select characters / lines / a column   │
+│ Command   │ :                │ :w, :q, :%s/.../.../g                  │
+└───────────┴──────────────────┴────────────────────────────────────────┘
+
+  i before the cursor | a after | o a new line below
+  I start of the line | A end   | O a new line above
+
+2. The logic: verb + object
+═══════════════════════════
+
+  [count] verb object
+    dw     delete up to the next word
+    d3w    delete 3 words
+    ci(    change what is inside the ( )
+    yap    copy the whole paragraph
+  A doubled verb = the whole line:  dd  yy  cc  >>
+
+┌───────────┬───────────────────────────────────────────────────────────┐
+│ Verb      │ What it does                                              │
+├───────────┼───────────────────────────────────────────────────────────┤
+│ d         │ delete (and keep it for p)                                │
+│ c         │ delete and go into insert                                 │
+│ y         │ copy (yank)                                               │
+│ > / <     │ indent in / out                                           │
+│ gU / gu   │ uppercase / lowercase                                     │
+│ =         │ the right indentation                                     │
+└───────────┴───────────────────────────────────────────────────────────┘
+
+3. Moving
+═════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Keys             │ Where                                              │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ h j k l          │ left, down, up, right                              │
+│ w / b / e        │ start of next word / previous / end of word        │
+│ 0 / ^ / $        │ start of line / first character / end              │
+│ gg / G / 42G     │ start of file / end / line 42                      │
+│ f x / t x        │ to the next x on the line / just before it         │
+│ ; / ,            │ next / previous f or t                             │
+│ %                │ to the matching bracket                            │
+│ { / }            │ previous / next paragraph                          │
+│ Ctrl+d / Ctrl+u  │ half a screen down / up                            │
+│ zz               │ bring the line to the middle of the screen         │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+4. Text objects (after a verb, or in visual)
+════════════════════════════════════════════
+
+  i = inside     a = with the edges (around)
+
+┌──────────────┬────────────────┬───────────────────────────────────────┐
+│ Object       │ What it takes  │ Example                               │
+├──────────────┼────────────────┼───────────────────────────────────────┤
+│ iw / aw      │ a word         │ ciw  change the word                  │
+│ i" / a"      │ inside " "     │ ci"  change the string                │
+│ i( / a(      │ inside ( )     │ di(  delete the arguments             │
+│ i{ / a{      │ inside { }     │ yi{  copy the block                   │
+│ it / at      │ inside <tag>   │ cit  change the text                  │
+│ ip / ap      │ a paragraph    │ dap  delete the paragraph             │
+└──────────────┴────────────────┴───────────────────────────────────────┘
+
+5. Quick changes
+════════════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Keys             │ What it does                                       │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ x                │ delete a character                                 │
+│ r x              │ change the character to x                          │
+│ J                │ join the next line to this one                     │
+│ ~                │ upper ↔ lower case                                 │
+│ p / P            │ paste after / before                               │
+│ u / Ctrl+r       │ undo / redo                                        │
+│ .                │ repeat the last change                             │
+│ Ctrl+a / Ctrl+x  │ number +1 / -1                                     │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+6. Search and replace
+═════════════════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Keys             │ What it does                                       │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ /word  ?word     │ search down / up                                   │
+│ n / N            │ next / previous                                    │
+│ * / #            │ the word under the cursor, down / up               │
+│ :%s/old/new/g    │ replace in the whole file                          │
+│ :%s/old/new/gc   │ the same, asking for each one                      │
+│ :s/old/new/g     │ only on the line, or in the visual selection       │
+│ :noh             │ clear the search highlight                         │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+7. Registers, macros, marks
+═══════════════════════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Keys             │ What it does                                       │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ "ayy / "ap       │ copy the line into register a / paste from a       │
+│ :reg             │ see all the registers                              │
+│ "+y / "+p        │ the system clipboard, e.g. to the browser          │
+│ qa ... q         │ record a macro into a                              │
+│ @a / @@ / 10@a   │ run the macro / again / 10 times                   │
+│ ma / 'a          │ set mark a / go to its line                        │
+│ Ctrl+o / Ctrl+i  │ back / forward where you were                      │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+8. Files, windows, tabs
+═══════════════════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Command              │ What it does                                   │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ :w / :q / :wq / :q!  │ save / quit / both / quit without saving       │
+│ :e file              │ open a file                                    │
+│ :sp / :vs            │ split the screen across / down                 │
+│ Ctrl+w h/j/k/l       │ to the window in that direction                │
+│ Ctrl+w q / Ctrl+w o  │ close this one / keep only this one            │
+│ :bn / :bp            │ next / previous open file                      │
+│ :tabnew / gt / gT    │ a new tab / next / previous                    │
+│ :help word           │ the help, e.g. :help ciw                       │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+9. More
+═══════
+
+  :help <topic> | vimtutor | nvim +Tutor
+  Practical Vim, Drew Neil | vim-adventures.com (a game)

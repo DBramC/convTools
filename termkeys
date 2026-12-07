@@ -1,0 +1,30 @@
+TERMINAL · keys
+
+  Everything: termRules | See also: bashref
+  The keys of the command line (emacs mode). The same in zsh, bash,
+  ssh to a server, a container.
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Keys             │ What it does                                       │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ Ctrl+a / Ctrl+e  │ start / end of the line                            │
+│ Alt+b / Alt+f    │ one word back / forward (and Ctrl+← / Ctrl+→)      │
+│ Ctrl+w / Alt+d   │ delete a word back / forward                       │
+│ Ctrl+u / Ctrl+k  │ delete to the start / to the end                   │
+│ Ctrl+y           │ paste what was deleted last                        │
+│ Ctrl+_           │ undo                                               │
+│ Ctrl+r           │ search the history, Ctrl+r again = older           │
+│ Alt+.            │ insert the last argument of the previous command   │
+│ Ctrl+x Ctrl+e    │ the long command in $EDITOR (bash, Oh My Zsh)      │
+│ Tab Tab          │ completion: commands, files, flags                 │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ Ctrl+c           │ stop the running command                           │
+│ Ctrl+z / fg      │ freeze the command / go on with it                 │
+│ Ctrl+l           │ clear the screen                                   │
+│ Ctrl+d           │ exit (on an empty line)                            │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ Ctrl+Shift+c / v │ copy / paste (in most terminals)                   │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  !!  the last command again       sudo !!  the same with sudo
+  !$  the last argument            cd -     back to the previous folder

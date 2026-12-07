@@ -1,0 +1,147 @@
+NETWORKING · everything
+Commands: netref | Knowledge: netconv
+
+  Per protocol: dnsRules, httpRules, tlsRules.
+
+1. The layers
+═════════════
+
+  Every layer stands on the one below. When something does not work,
+  you search from the bottom up.
+
+┌────────┬───────────────┬──────────────────┬───────────────────────────┐
+│ Layer  │ What          │ Example          │ Breaks when               │
+├────────┼───────────────┼──────────────────┼───────────────────────────┤
+│ 2 link │ MAC, switch   │ Ethernet, Wi-Fi  │ cable, Wi-Fi, VLAN        │
+│ 3 net  │ IP, router    │ 10.0.1.15        │ wrong IP, route, gateway  │
+│ 4 tcp  │ ports         │ TCP 443, UDP 53  │ firewall, closed port     │
+│ 7 app  │ protocol      │ HTTP, DNS, SSH   │ wrong config, certificate │
+└────────┴───────────────┴──────────────────┴───────────────────────────┘
+
+2. IP and CIDR
+══════════════
+
+  10.0.1.15/24:  the first 24 bits (10.0.1) are the network, the other
+  8 the machine. The same network = they talk directly.
+
+┌────────┬──────────┬───────────────────────────────────────────────────┐
+│ CIDR   │ IPs      │ Usually                                           │
+├────────┼──────────┼───────────────────────────────────────────────────┤
+│ /32    │ 1        │ one machine, e.g. in a firewall rule              │
+│ /28    │ 16       │ a small subnet                                    │
+│ /24    │ 256      │ one subnet, e.g. 10.0.1.0 - 10.0.1.255            │
+│ /16    │ 65536    │ a whole VPC                                       │
+│ /8     │ 16 mil.  │ 10.0.0.0/8, all of the private 10.x               │
+│ /0     │ all      │ 0.0.0.0/0 = the whole internet                    │
+└────────┴──────────┴───────────────────────────────────────────────────┘
+
+  Every bit fewer doubles it: /23 = 512, /22 = 1024.
+  The first IP is the network and the last the broadcast. Clouds keep
+  more of them (AWS: 5 per subnet).
+  IPv6: 128 bits, e.g. 2001:db8::1, ::1 = localhost.
+
+3. Routing and NAT
+══════════════════
+
+  ip r
+    default via 192.168.1.1 dev wlan0     what I do not know → the router
+    192.168.1.0/24 dev wlan0              my own network, directly
+
+┌──────────────┬────────────────────────────────────────────────────────┐
+│ Term         │ What it is                                             │
+├──────────────┼────────────────────────────────────────────────────────┤
+│ SNAT / masq. │ I go out to the internet with the router's public IP   │
+│ DNAT         │ port forwarding: what comes to :80 → 10.0.1.15:8080    │
+│ docker -p    │ DNAT from the host's port to the container             │
+│ NAT gateway  │ in the cloud: private subnets go out to the            │
+│              │ internet, but nobody gets in from outside              │
+│ VPN          │ a private network over the internet                    │
+└──────────────┴────────────────────────────────────────────────────────┘
+
+4. TCP and UDP
+══════════════
+
+  TCP:  SYN → SYN-ACK → ACK, then the data. It knows if it arrived.
+  UDP:  sends and does not wait. DNS, video, metrics.
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ What I see           │ What it means                                  │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ connection refused   │ I reached the machine, nothing listens there   │
+│ timeout              │ lost on the way: firewall, route, wrong IP     │
+│ no route to host     │ I do not know how to get there                 │
+│ LISTEN               │ (ss) waits for connections                     │
+│ ESTABLISHED          │ (ss) an open connection                        │
+│ TIME_WAIT            │ (ss) closed lately, normal                     │
+│ 127.0.0.1:8080       │ (ss) listens only locally: no way from outside │
+│ 0.0.0.0:8080         │ (ss) listens on every interface                │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+  The most common mistake in containers: the app listens on 127.0.0.1
+  inside the container, so -p does not reach it. It must be 0.0.0.0.
+
+5. Commands
+═══════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ ip -br a  /  ip -br l            │ IPs / interfaces, short            │
+│ ip r get 8.8.8.8                 │ where this packet will go out      │
+│ ss -tulpn                        │ t TCP, u UDP, l listen, p process, │
+│                                  │ n numbers instead of names         │
+│ ss -tn state established         │ the open connections               │
+│ ping -c 3  /  traceroute         │ can I reach it? / which way        │
+│ nc -zv host 22                   │ an open port, no protocol          │
+│ nc -l 9000                       │ listen on 9000, to test            │
+│ curl -v telnet://host:5432       │ the same, if nc is missing         │
+│ nmap -sT -p- host                │ all TCP ports, only on your hosts  │
+│ sudo tcpdump -i any port 53      │ the packets live (apt install)     │
+│ nmcli dev show  /  nmtui         │ NetworkManager settings            │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+6. Firewall
+═══════════
+
+  Linux:  nftables (iptables is the same thing underneath now).
+    sudo nft list ruleset           all the rules
+    ufw allow 22/tcp                simpler, if it is installed
+  Cloud:  security groups / NSG: rules per VM, everything closed except
+  what you open. Docker writes its own rules and bypasses ufw for the
+  ports with -p.
+
+7. Docker and Kubernetes
+════════════════════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ bridge (docker0) │ the containers' private network, 172.17.0.0/16     │
+│ my own network   │ containers find each other by name (127.0.0.11)    │
+│ --network host   │ the container uses the host's network              │
+│ Pod IP           │ every pod has an IP; it changes when remade        │
+│ ClusterIP        │ the Service's fixed IP, only inside the cluster    │
+│ NodePort         │ port 30000-32767 on every node                     │
+│ LoadBalancer     │ a cloud load balancer to the Service               │
+│ Ingress          │ HTTP from outside, by domain and path              │
+│ NetworkPolicy    │ a firewall between pods                            │
+│ CNI              │ the plugin that makes the network: Calico, Cilium  │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+8. No connection: in order
+══════════════════════════
+
+  1. Does the name resolve?       dig +short host
+  2. Do I reach the IP?           ping, ip r get <ip>, traceroute
+  3. Does the port listen?        nc -zv host port  |  on the server: ss -tlpn
+  4. On the right IP?             0.0.0.0, not 127.0.0.1
+  5. Firewall / security group?   refused or timeout?
+  6. Does it answer right?        curl -v, the application's logs
+
+9. More
+═══════
+
+  man ip | man ss | man nc
+  Kubernetes: kubernetes.io/docs/concepts/services-networking
+  Docker: docs.docker.com/engine/network
+  Book: Kurose & Ross, Computer Networking: A Top-Down Approach

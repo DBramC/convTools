@@ -1,0 +1,32 @@
+NETWORKING · what to know
+
+  Everything: netRules | Commands: netref
+  Networking for DevOps: start here, then dnsconv, httpconv, tlsconv.
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Concept          │ What to know                                       │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ IP               │ the address of a machine: 10.0.1.15                │
+│ CIDR  /24        │ how many bits are the network: /24 = 256 IPs       │
+│ private IPs      │ 10.0.0.0/8 | 172.16.0.0/12 | 192.168.0.0/16        │
+│ 127.0.0.1        │ localhost: only the same machine                   │
+│ 0.0.0.0          │ I listen on every IP of the machine                │
+│ gateway          │ the router: what is not local goes out there       │
+│ NAT              │ many private IPs go out with one public IP         │
+│ port             │ which program of the machine: IP:port              │
+│ TCP / UDP        │ with a connection and acks / without, faster       │
+│ firewall         │ which IPs and ports are allowed                    │
+│ load balancer    │ spreads the traffic over many backends             │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ DNS              │ name → IP                              dnsconv     │
+│ HTTP             │ the web's request and response       httpconv      │
+│ TLS              │ encryption and certificates (the S)   tlsconv      │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  Ports:  22 ssh | 53 dns | 80 http | 443 https | 5432 postgres | 3306 mysql
+          6379 redis | 6443 kubernetes API | 8080 apps, Jenkins
+
+  connection refused = I got there, but nothing listens on that port
+  timeout            = I did not get there: firewall, route, wrong IP
+
+  No connection?  DNS → route / ping → port open? → firewall → logs

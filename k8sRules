@@ -1,0 +1,148 @@
+KUBERNETES · everything
+Knowledge: k8sconv | See also: kubectlRules
+
+1. How it works
+═══════════════
+
+  kubectl apply ──▶ API server ──▶ etcd (the desired state)
+                        │
+         controllers: make reality the same as etcd
+         scheduler:   choose a node for every new pod
+                        │
+                        ▼
+         node: kubelet starts the containers (containerd)
+
+┌────────────────────┬──────────────────────────────────────────────────┐
+│ Part               │ What it does                                     │
+├────────────────────┼──────────────────────────────────────────────────┤
+│ control plane      │ API server, etcd, scheduler, controller manager  │
+│ node               │ runs the pods: kubelet, kube-proxy, runtime      │
+│ kubelet            │ starts the containers, runs the probes           │
+│ kube-proxy         │ makes Services work (iptables / ipvs)            │
+│ CoreDNS            │ names for Services: web.shop.svc.cluster.local   │
+│ CNI                │ the pods' network: Calico, Flannel, Cilium       │
+└────────────────────┴──────────────────────────────────────────────────┘
+
+2. A full example
+═════════════════
+
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata: { name: web, namespace: shop }
+  spec:
+    replicas: 3
+    selector: { matchLabels: { app: web } }     # which pods are mine
+    template:
+      metadata: { labels: { app: web } }        # the same as the selector!
+      spec:
+        containers:
+          - name: web
+            image: ghcr.io/alice/web:1.4.2      # never :latest in prod
+            ports: [{ containerPort: 8080 }]
+            envFrom: [{ configMapRef: { name: web-config } }]
+            resources:
+              requests: { cpu: 100m, memory: 256Mi }
+              limits:   { memory: 512Mi }
+            readinessProbe: { httpGet: { path: /ready, port: 8080 } }
+            livenessProbe:  { httpGet: { path: /health, port: 8080 } }
+  ---
+  apiVersion: v1
+  kind: Service
+  metadata: { name: web, namespace: shop }
+  spec:
+    selector: { app: web }
+    ports: [{ port: 80, targetPort: 8080 }]
+
+  Labels: the Service and the Deployment find the pods only by these.
+  A wrong label = a Service without endpoints.
+
+3. Probes
+═════════
+
+┌────────────────┬──────────────────────────────────────────────────────┐
+│ Probe          │ If it fails                                          │
+├────────────────┼──────────────────────────────────────────────────────┤
+│ readiness      │ the pod leaves the Service, gets no traffic          │
+│ liveness       │ the container restarts. Do not check the database    │
+│                │ here: if it goes down, they all restart together     │
+│ startup        │ for a slow start (Java): until it passes, the        │
+│                │ other two wait                                       │
+└────────────────┴──────────────────────────────────────────────────────┘
+
+  Kinds: httpGet (2xx-3xx = ok), tcpSocket, exec (exit 0 = ok)
+  Settings: initialDelaySeconds, periodSeconds, failureThreshold
+
+4. Resources
+════════════
+
+┌────────────────┬──────────────────────────────────────────────────────┐
+│ Field          │ What it does                                         │
+├────────────────┼──────────────────────────────────────────────────────┤
+│ requests       │ what the scheduler reserves for the pod on the node  │
+│ limits cpu     │ above it: throttling, the pod slows down             │
+│ limits memory  │ above it: OOMKilled, restart                         │
+└────────────────┴──────────────────────────────────────────────────────┘
+
+  cpu: 1 = one core, 100m = 0.1   memory: Mi, Gi (not M, G)
+  Without requests the scheduler does not know where the pod fits.
+  HPA: more pods when the CPU goes up. Needs requests and
+  metrics-server:  kubectl autoscale deploy web --min=2 --max=10 --cpu=70%
+
+5. Settings and storage
+═══════════════════════
+
+┌────────────────────────┬──────────────────────────────────────────────┐
+│ Object                 │ When                                         │
+├────────────────────────┼──────────────────────────────────────────────┤
+│ ConfigMap              │ settings that are not secret                 │
+│ Secret                 │ passwords, tokens, certs (secretsRules)      │
+│ emptyDir               │ a temporary folder, deleted with the pod     │
+│ PersistentVolumeClaim  │ "I want 10Gi": stays after the pod           │
+│ PersistentVolume       │ the disk itself, usually made by the         │
+│                        │ StorageClass automatically                   │
+│ StatefulSet            │ web-0, web-1: a fixed name, its own PVC      │
+│ DaemonSet              │ one pod on every node: logs, monitoring      │
+└────────────────────────┴──────────────────────────────────────────────┘
+
+  A change to a ConfigMap does not restart the pods:
+  kubectl rollout restart deploy/web
+
+6. Security and network
+═══════════════════════
+
+┌────────────────────┬──────────────────────────────────────────────────┐
+│ What               │ For                                              │
+├────────────────────┼──────────────────────────────────────────────────┤
+│ ServiceAccount     │ the pod's identity towards the API               │
+│ Role, RoleBinding  │ what is allowed, to whom, in one namespace       │
+│ ClusterRole        │ the same, in the whole cluster                   │
+│ NetworkPolicy      │ which pods talk to which. Without one: all to    │
+│                    │ all. Needs a CNI that supports it                │
+│ securityContext    │ runAsNonRoot: true, readOnlyRootFilesystem       │
+└────────────────────┴──────────────────────────────────────────────────┘
+
+  kubectl auth can-i create pods --as=system:serviceaccount:shop:web
+
+7. States you will see
+══════════════════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Status               │ Usually                                        │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ Pending              │ fits on no node, or waits for a PVC            │
+│ ContainerCreating    │ pulling the image, or a Secret/ConfigMap is    │
+│                      │ missing                                        │
+│ ImagePullBackOff     │ wrong name or tag, or a private registry       │
+│                      │ without imagePullSecrets                       │
+│ CrashLoopBackOff     │ the application crashes: kubectl logs -p       │
+│ OOMKilled            │ went over the memory limit                     │
+│ Running, 0/1 Ready   │ the readinessProbe fails                       │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+  Debug step by step:  kubectlRules §5
+
+8. More
+═══════
+
+  kubernetes.io/docs/concepts | kubectl explain deploy.spec
+  Kubernetes Up & Running (Burns, Beda, Hightower)

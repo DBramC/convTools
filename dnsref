@@ -1,0 +1,25 @@
+DNS · commands
+
+  Everything: dnsRules | Knowledge: dnsconv | See also: netref
+  Ask the DNS servers: which IP a name has, and who knows it.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it shows                      │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ dig +short example.com           │ only the IPs                       │
+│ dig example.com                  │ the whole answer, with TTL, status │
+│ dig example.com MX               │ other records: MX, TXT, NS, CNAME  │
+│ dig @1.1.1.1 example.com         │ ask a given DNS server             │
+│ dig +trace example.com           │ the whole path, from the roots     │
+│ dig -x 8.8.8.8                   │ reverse: IP → name                 │
+│ dig +short NS example.com        │ which servers are in charge        │
+│ host example.com                 │ short answer, all the records      │
+│ getent hosts example.com         │ as programs resolve it, with       │
+│                                  │ /etc/hosts                         │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ cat /etc/resolv.conf             │ which DNS server I ask             │
+│ nmcli dev show | grep DNS        │ the DNS of each connection         │
+│ sudoedit /etc/hosts              │ my own: 127.0.0.1 shop.test        │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  Inside a pod:  kubectl run tmp --rm -it --image=busybox -- nslookup web

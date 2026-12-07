@@ -1,0 +1,44 @@
+REFS · catalog                                  ~/.convTools | AGENTS.md
+SYNOPSIS
+  [<topic><kind>]…         print here
+  refs [keys|ref|conv]     the catalog, or only one kind
+  refs <topic><kind>…      print in a new terminal, with less  (:n :p, q)
+  kind: keys keys | ref commands | conv knowledge | and Rules: all, always
+
+  Topic     │ Kind             │ For
+  ──────────┼──────────────────┼─────────────────────────────────────────
+  term      │ keys             │ terminal: zsh, bash
+  vim       │ keys             │ the language of vim
+  k9s       │ keys             │ Kubernetes on a screen
+  linux     │       ref        │ permissions, processes, systemd, disks
+  bash      │       ref        │ pipes, variables, scripts
+  ssh       │       ref        │ keys, config, tunnels, rsync
+  git       │       ref        │ undo, rebase, conflicts
+  gh        │       ref        │ GitHub CLI: PRs, Actions, secrets
+  docker    │       ref        │ Dockerfile, compose, debug
+  kubectl   │       ref        │ Kubernetes, YAML, debug pods
+  kind      │       ref        │ Kubernetes in docker
+  helm      │       ref        │ values, my own charts
+  ansible   │       ref        │ inventory, playbooks, roles, vault
+  vagrant   │       ref        │ VMs with a Vagrantfile and libvirt
+  terraform │       ref        │ state, modules
+  opentofu  │       ref        │ tofu, state encryption
+  bicep     │       ref        │ Azure Bicep, az deployment
+  net       │       ref  conv  │ networking for DevOps: start here
+  dns       │       ref  conv  │ records, dig
+  http      │       ref  conv  │ status codes, headers, curl
+  tls       │       ref  conv  │ certificates, openssl
+  commit    │            conv  │ conventional commits
+  semver    │            conv  │ versions: MAJOR.MINOR.PATCH, tags
+  gitflow   │            conv  │ branches, PR, review, merge
+  yaml      │            conv  │ syntax and traps
+  jenkins   │            conv  │ Jenkinsfile: stages, when, credentials
+  deploy    │            conv  │ rolling, blue/green, canary, rollback
+  k8s       │            conv  │ the concepts: pod, service, probes
+  secrets   │            conv  │ passwords: where they go, where never
+  observ    │            conv  │ logs, metrics, traces, alerts
+  db        │            conv  │ databases: SQL, psql, backups
+  cron      │            conv  │ cron, systemd timers
+  regex     │            conv  │ patterns in grep, sed, bash
+  ──────────┴──────────────────┴─────────────────────────────────────────
+  → knowledge (conv) on these and other topics:  refs conv

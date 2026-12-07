@@ -1,0 +1,151 @@
+BICEP · everything
+Commands: bicepref
+
+1. How it works
+═══════════════
+
+  main.bicep ──az deployment──▶ ARM JSON ──▶ Azure Resource Manager
+       ▲                                            │
+       └──── what-if: the difference with what exists ┘
+
+┌─────────────┬─────────────────────────────────────────────────────────┐
+│ Term        │ What it is                                              │
+├─────────────┼─────────────────────────────────────────────────────────┤
+│ param       │ input, from a .bicepparam or the command line           │
+│ var         │ a computed value                                        │
+│ resource    │ something in Azure: type + API version                  │
+│ module      │ another .bicep, called like a function                  │
+│ output      │ output, e.g. an id or a URL                             │
+│ scope       │ where the deploy goes: resource group, subscription,    │
+│             │ management group, tenant                                │
+│ existing    │ something that exists already: I read it, not create it │
+└─────────────┴─────────────────────────────────────────────────────────┘
+
+  There is no state file. What I delete from the code STAYS in Azure,
+  unless I use deployment stacks (§7).
+
+2. One file
+═══════════
+
+  targetScope = 'resourceGroup'               // the default
+
+  @description('Prefix for the names')
+  @minLength(3)
+  @maxLength(11)
+  param prefix string
+
+  @allowed(['dev', 'prod'])
+  param env string = 'dev'
+
+  @secure()                                   // not shown in logs
+  param dbPassword string
+
+  param location string = resourceGroup().location
+
+  var tags = { app: 'shop', env: env }
+
+  resource st 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+    name: '${prefix}${uniqueString(resourceGroup().id)}'
+    location: location
+    sku: { name: env == 'prod' ? 'Standard_GRS' : 'Standard_LRS' }
+    kind: 'StorageV2'
+    tags: tags
+  }
+
+  output storageId string = st.id
+
+  Reference:  st.id   st.name   st.properties.primaryEndpoints.blob
+
+3. Parameters: the .bicepparam
+══════════════════════════════
+
+  using 'main.bicep'
+  param prefix = 'shop'
+  param env = 'prod'
+  param dbPassword = readEnvironmentVariable('DB_PASSWORD')
+
+  One .bicepparam per environment: dev.bicepparam, prod.bicepparam
+  From the command line:  -p dev.bicepparam  or  -p env=prod
+
+4. Conditions, loops, dependencies
+══════════════════════════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ I write                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ resource x '…' = if (env ==      │ exists only if it is true          │
+│   'prod') { … }                  │                                    │
+│ resource x '…' = [for n in       │ one for every item                 │
+│   names: { name: n … }]          │                                    │
+│ [for (n, i) in names: …]         │ with the index i                   │
+│ x[0].id                          │ the first one of the loop          │
+│ parent: st                       │ child resource, e.g. a container   │
+│                                  │ inside a storage account           │
+│ dependsOn: [ x ]                 │ an order not visible otherwise     │
+│ a.?b  /  a ?? 'def'              │ safe field / default when null     │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  Dependencies come by themselves when I use st.id somewhere.
+
+  resource kv 'Microsoft.KeyVault/vaults@2023-07-01' existing = {
+    name: 'kv-shop'
+  }
+
+5. Modules
+══════════
+
+  module net 'modules/network.bicep' = {
+    params: { prefix: prefix, location: location }
+  }
+  … = net.outputs.vnetId
+
+  From the registry:
+    module st 'br/public:avm/res/storage/storage-account:0.9.0' = { … }
+  In another scope:    scope: resourceGroup('rg-shared')
+  A Key Vault secret as a param:  dbPassword: kv.getSecret('db-pass')
+
+6. Deploy commands
+══════════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ az deployment group create       │ to a resource group (-g)           │
+│ az deployment sub create \       │ to a subscription, e.g. to create  │
+│   -l westeurope                  │ the resource groups                │
+│ … what-if                        │ what will change                   │
+│ … create --confirm-with-what-if  │ what-if, then a question           │
+│ … create --mode Complete         │ deletes what is in the group but   │
+│                                  │ not in the file: careful!          │
+│ az deployment group list -g rg \ │ the earlier deploys                │
+│   -o table                       │                                    │
+│ az deployment group show -g rg \ │ outputs and errors of a deploy     │
+│   -n main                        │                                    │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  what-if:  + Create   ~ Modify   - Delete   = NoChange   * Ignore
+
+7. Deployment stacks: deleting as with state
+════════════════════════════════════════════
+
+  az stack group create -n shop -g rg-dev -f main.bicep \
+    --action-on-unmanage deleteResources --deny-settings-mode none
+  az stack group delete -n shop -g rg-dev --action-on-unmanage deleteAll
+
+  The stack remembers what it made: what leaves the code is deleted.
+
+8. Tools
+════════
+
+  az bicep install / upgrade / version
+  az bicep build -f main.bicep            → main.json (ARM)
+  az bicep decompile -f old.json          ARM JSON → Bicep
+  az bicep lint -f main.bicep
+  bicepconfig.json                        the linter's settings
+  VS Code: the Bicep extension, completes Azure's types
+
+9. More
+═══════
+
+  learn.microsoft.com/azure/azure-resource-manager/bicep
+  Types and api versions: learn.microsoft.com/azure/templates

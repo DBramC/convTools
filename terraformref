@@ -1,0 +1,27 @@
+TERRAFORM · commands
+
+  Everything: terraformRules
+  I write in .tf the infrastructure I want, terraform builds it and
+  remembers what it built in the state.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ terraform init                   │ download providers and modules     │
+│ terraform fmt -recursive         │ the right format in every .tf      │
+│ terraform validate               │ syntax errors                      │
+│ terraform plan                   │ what will change, changing nothing │
+│ terraform plan -out=tf.plan      │ keep the plan                      │
+│ terraform apply tf.plan          │ do exactly this plan               │
+│ terraform apply                  │ plan, then ask yes                 │
+│ terraform destroy                │ delete what it built               │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ terraform output                 │ the outputs, e.g. IP, URL          │
+│ terraform state list             │ what is in the state               │
+│ terraform state show x.y         │ every field of a resource          │
+│ terraform console                │ try expressions                    │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  -var 'env=dev' | -var-file=prod.tfvars | -target=x.y | -replace=x.y
+
+  Plan:  + creates  ~ changes  - deletes  -/+ deletes and recreates

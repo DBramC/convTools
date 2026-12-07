@@ -1,0 +1,132 @@
+OBSERVABILITY · everything
+Knowledge: observconv
+
+1. How it works
+═══════════════
+
+  app ──▶ /metrics ◀── Prometheus ──▶ Grafana (dashboards)
+   │                       └────────▶ Alertmanager ──▶ email, Slack
+   └──▶ stdout (logs) ──▶ Alloy / Fluent Bit ──▶ Loki / Elastic
+   └──▶ traces (OpenTelemetry) ──▶ Tempo / Jaeger
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ monitoring       │ I know that something broke                        │
+│ observability    │ I understand WHY, from what the system emits       │
+│ scrape           │ Prometheus asks the application, every 15-60s      │
+│ exporter         │ emits metrics for something without its own:       │
+│                  │ node_exporter (machine), postgres_exporter         │
+│ label            │ a dimension of a metric: {status="500", path="/"}  │
+│ cardinality      │ how many label combinations. user_id as a label =  │
+│                  │ millions of series, Prometheus falls over          │
+│ OpenTelemetry    │ the standard for traces, metrics, logs             │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+2. Kinds of metrics
+═══════════════════
+
+┌────────────┬──────────────────────────────────────────────────────────┐
+│ Kind       │ How                                                      │
+├────────────┼──────────────────────────────────────────────────────────┤
+│ counter    │ only goes up: http_requests_total. Look at it with       │
+│            │ rate(); the bare number says nothing                     │
+│ gauge      │ goes up and down: memory, queue, connections             │
+│ histogram  │ a distribution in buckets: latency. p95 comes from here  │
+│ summary    │ like a histogram, but does not add up over many pods     │
+└────────────┴──────────────────────────────────────────────────────────┘
+
+3. PromQL
+═════════
+
+  http_requests_total{job="web"}                 the series, now
+  rate(http_requests_total[5m])                  requests/s, 5-minute average
+  sum by (status) (rate(http_requests_total[5m]))       per status
+  sum(rate(http_requests_total{status=~"5.."}[5m]))
+    / sum(rate(http_requests_total[5m]))         the error rate
+  histogram_quantile(0.95,
+    sum by (le) (rate(http_request_duration_seconds_bucket[5m])))  p95
+  up == 0                                        which target is down
+  increase(app_restarts_total[1h])               how many in one hour
+
+  In Kubernetes (kube-state-metrics, cAdvisor):
+  sum by (pod) (rate(container_cpu_usage_seconds_total[5m]))
+  kube_pod_container_status_restarts_total > 3
+
+4. Logs
+═══════
+
+  To stdout/stderr, not to files inside the container.
+  One event, one line, as JSON:
+    {"ts":"…","level":"error","msg":"payment failed","order":42,
+     "trace_id":"4bf9…"}
+
+┌──────────┬────────────────────────────────────────────────────────────┐
+│ Level    │ For                                                        │
+├──────────┼────────────────────────────────────────────────────────────┤
+│ ERROR    │ something failed and needs attention                       │
+│ WARN     │ odd but it goes on: retry, fallback                        │
+│ INFO     │ important events: started, order completed                 │
+│ DEBUG    │ details, off in prod                                       │
+└──────────┴────────────────────────────────────────────────────────────┘
+
+  Never in the logs: passwords, tokens, cards, personal data.
+  The trace_id joins the logs and the trace of the same request.
+
+5. Methods: what to measure
+═══════════════════════════
+
+  RED, for services:   Rate, Errors, Duration
+  USE, for resources:  Utilization, Saturation, Errors
+  Golden signals:      latency, traffic, errors, saturation
+
+  p50 = half the people   p99 = 1 in 100: the one who complains
+  The average hides the slow ones.
+
+6. SLOs and alerts
+══════════════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ SLI              │ the measure: % of requests without 5xx and < 300ms │
+│ SLO              │ the goal: 99.9% over 30 days                       │
+│ SLA              │ a promise to a customer, with consequences         │
+│ error budget     │ 0.1% = ~43 minutes a month. Used up? fewer         │
+│                  │ releases, more stability                           │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  A good alert: the user feels it, someone must act NOW, and it links
+  to a runbook. The rest: a dashboard or a ticket.
+
+  groups:
+    - name: web
+      rules:
+        - alert: HighErrorRate
+          expr: sum(rate(http_requests_total{status=~"5.."}[5m]))
+                / sum(rate(http_requests_total[5m])) > 0.05
+          for: 10m
+          labels: { severity: page }
+          annotations: { summary: "web: >5% errors for 10 minutes" }
+
+7. In the application
+═════════════════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Stack                │ Metrics                                        │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ Spring Boot          │ actuator + micrometer-registry-prometheus      │
+│                      │ ──▶ /actuator/prometheus, /actuator/health     │
+│ Node.js              │ prom-client                                    │
+│ Python               │ prometheus_client                              │
+│ Go                   │ prometheus/client_golang                       │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+  Kubernetes:  kube-prometheus-stack (Helm) = Prometheus, Grafana,
+  Alertmanager, exporters. A ServiceMonitor says what to scrape.
+
+8. More
+═══════
+
+  prometheus.io/docs | grafana.com/docs | opentelemetry.io/docs
+  sre.google/books (Site Reliability Engineering, free)

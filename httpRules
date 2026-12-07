@@ -1,0 +1,145 @@
+HTTP · everything
+Commands: httpref | Knowledge: httpconv | See also: tlsRules
+
+1. A request
+════════════
+
+  curl -v http://shop.test/api/items?page=2
+    > GET /api/items?page=2 HTTP/1.1       method, path, query, version
+    > Host: shop.test                      which site (one server, many)
+    > Accept: application/json
+    >
+    < HTTP/1.1 200 OK                      status
+    < Content-Type: application/json
+    < Cache-Control: max-age=60
+    <
+    [{"id":1,"name":"x"}]                  body
+
+  URL:  https://user@shop.test:8443/api/items?page=2#top
+        scheme   userinfo host  port path      query  fragment
+  The fragment (#) never reaches the server.
+
+2. Methods
+══════════
+
+┌──────────┬────────┬────────────┬──────────────────────────────────────┐
+│ Method   │ Body   │ Idempotent │ What it does                         │
+├──────────┼────────┼────────────┼──────────────────────────────────────┤
+│ GET      │ no     │ yes        │ read                                 │
+│ HEAD     │ no     │ yes        │ like GET, only headers               │
+│ POST     │ yes    │ no         │ create / an action                   │
+│ PUT      │ yes    │ yes        │ replace it all                       │
+│ PATCH    │ yes    │ no         │ change part of it                    │
+│ DELETE   │ no     │ yes        │ delete                               │
+│ OPTIONS  │ no     │ yes        │ what is allowed (CORS preflight)     │
+└──────────┴────────┴────────────┴──────────────────────────────────────┘
+
+  Idempotent: twice = the same result as once. A proxy or a retry may
+  send these again by itself.
+
+3. Status codes
+═══════════════
+
+┌──────┬────────────────────────────────────────────────────────────────┐
+│ Code │ What it means                                                  │
+├──────┼────────────────────────────────────────────────────────────────┤
+│ 1xx  │ information: 101 switch to WebSocket                           │
+│ 200  │ OK                                                             │
+│ 201  │ created, usually with Location                                 │
+│ 204  │ OK, without a body                                             │
+│ 301  │ moved for good | 308 the same, keeping the method              │
+│ 302  │ moved for now | 307 the same, keeping the method               │
+│ 304  │ not modified (with ETag / If-None-Match)                       │
+│ 400  │ bad request                                                    │
+│ 401  │ no identity or a wrong one (authentication)                    │
+│ 403  │ you have no permission (authorization)                         │
+│ 404  │ not found                                                      │
+│ 405  │ this method is not allowed here                                │
+│ 409  │ conflict, e.g. it exists already                               │
+│ 413  │ body too large: a limit of the proxy or the ingress            │
+│ 422  │ valid JSON, wrong values                                       │
+│ 429  │ rate limit: see the Retry-After header                         │
+│ 500  │ an error of the application                                    │
+│ 502  │ bad gateway: the backend closed the connection or is not HTTP  │
+│ 503  │ service unavailable: no backend ready                          │
+│ 504  │ gateway timeout: the backend was too slow                      │
+└──────┴────────────────────────────────────────────────────────────────┘
+
+4. Headers you meet
+═══════════════════
+
+┌───────────────────────┬───────────────────────────────────────────────┐
+│ Header                │ What it does                                  │
+├───────────────────────┼───────────────────────────────────────────────┤
+│ Host                  │ which site: how an ingress tells sites apart  │
+│ Content-Type          │ what the body is: application/json, text/html │
+│ Authorization         │ Bearer <token>, or Basic <base64 user:pass>   │
+│ Cookie / Set-Cookie   │ the browser's session                         │
+│ Cache-Control         │ how long it is kept: max-age=60, no-store     │
+│ Location              │ where the redirect or the new object is       │
+│ X-Forwarded-For       │ the user's IP, behind a proxy                 │
+│ X-Forwarded-Proto     │ http or https, as it reached the proxy        │
+│ Access-Control-Allow- │ CORS: which other sites may call the API      │
+│   Origin              │ from a browser                                │
+│ Strict-Transport-     │ HSTS: the browser always goes with https      │
+│   Security            │                                               │
+└───────────────────────┴───────────────────────────────────────────────┘
+
+5. Versions
+═══════════
+
+  HTTP/1.1   text, one request at a time per connection
+  HTTP/2     binary, many requests at once on one connection, over TLS
+  HTTP/3     over QUIC (UDP), faster on bad networks
+
+6. Proxies, ingress, health checks
+══════════════════════════════════
+
+  user ──▶ load balancer / ingress ──▶ service ──▶ pod
+           (TLS usually ends here)          (plain HTTP here, usually)
+
+  The proxy changes the connection: the application sees the proxy's IP
+  and http. The real ones are in X-Forwarded-For and X-Forwarded-Proto.
+
+  Health checks:
+    /healthz, /livez    am I alive?  if not, restart     (livenessProbe)
+    /readyz             can I take traffic?               (readinessProbe)
+  Readiness does not check other services' databases: if the database
+  goes down, everything goes down.
+
+7. Authentication
+═════════════════
+
+┌──────────────┬────────────────────────────────────────────────────────┐
+│ Way          │ What it is                                             │
+├──────────────┼────────────────────────────────────────────────────────┤
+│ Basic        │ user:pass in base64: only over HTTPS                   │
+│ API key      │ a fixed key in a header, e.g. X-API-Key                │
+│ Bearer / JWT │ a token that expires; a JWT carries the data, base64   │
+│ OAuth / OIDC │ login through another (Google, GitHub, Keycloak)       │
+│ mTLS         │ the client has a certificate too (tlsRules)            │
+└──────────────┴────────────────────────────────────────────────────────┘
+
+  Anyone can read a JWT (base64, not encryption): never secrets in it.
+
+8. Debug
+════════
+
+┌────────────────────────┬──────────────────────────────────────────────┐
+│ I see                  │ Look at                                      │
+├────────────────────────┼──────────────────────────────────────────────┤
+│ 404 only from outside  │ the ingress's host and path, the Host header │
+│ 502 / 503 at ingress   │ the service's endpoints, the pods' readiness │
+│ 504                    │ the proxy's timeouts, slow queries           │
+│ redirect loop          │ the proxy sends http, the app https again:   │
+│                        │ X-Forwarded-Proto                            │
+│ CORS in the browser    │ Access-Control-Allow-Origin is missing; curl │
+│                        │ does not show it                             │
+│ 413                    │ body size in the ingress / nginx             │
+└────────────────────────┴──────────────────────────────────────────────┘
+
+9. More
+═══════
+
+  MDN: developer.mozilla.org/docs/Web/HTTP
+  Status codes: httpstatuses.io | man curl | everything.curl.dev

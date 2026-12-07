@@ -1,0 +1,139 @@
+BASH · everything
+Commands: bashref | See also: regexRules
+
+Check for mistakes:  shellcheck script.sh   (sudo apt install shellcheck)
+
+1. The start of every script
+════════════════════════════
+
+  #!/usr/bin/env bash
+  set -euo pipefail
+
+┌──────────────┬────────────────────────────────────────────────────────┐
+│ Setting      │ What it does                                           │
+├──────────────┼────────────────────────────────────────────────────────┤
+│ -e           │ stop at the first error                                │
+│ -u           │ error when a variable that does not exist is used      │
+│ -o pipefail  │ a | b fails if a fails                                 │
+│ -x           │ print every command before it runs (for debug)         │
+└──────────────┴────────────────────────────────────────────────────────┘
+
+  chmod +x script.sh  and  ./script.sh      or   bash script.sh
+
+2. Variables and arguments
+══════════════════════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ I write              │ What it is                                     │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ $1 $2 …              │ the arguments of the script or function        │
+│ $#  /  "$@"          │ how many arguments / all, each one apart       │
+│ $0  /  $$            │ the name of the script / its PID               │
+│ ${x:-def}            │ x, or def if it is empty                       │
+│ ${x:?message}        │ stop with a message if x is empty              │
+│ ${#x}                │ the length of x                                │
+│ ${x%.txt}            │ cut .txt from the end                          │
+│ ${x#*/}              │ cut up to the first / from the start           │
+│ ${x/old/new}         │ replace, //old/new for all                     │
+│ $(( a + b * 2 ))     │ arithmetic                                     │
+│ arr=(a b c)          │ array: ${arr[0]}  "${arr[@]}"  ${#arr[@]}      │
+│ local x=1            │ a variable only inside the function            │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+  Always "$x" in double quotes: otherwise it breaks on spaces and *.
+
+3. if and tests
+═══════════════
+
+  if [[ -f "$f" && $n -gt 3 ]]; then
+      echo yes
+  elif grep -q x "$f"; then          # every command is a test: 0 = true
+      echo maybe
+  else
+      echo no
+  fi
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Test                 │ True when                                      │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -f x  /  -d x        │ a file / folder x exists                       │
+│ -e x  /  -x x        │ something named x exists / is executable       │
+│ -z "$s"  /  -n "$s"  │ empty string / not empty                       │
+│ "$a" == "$b"  !=     │ same strings / different                       │
+│ $s == *.yaml         │ matches a pattern (only in [[ ]])              │
+│ $s =~ ^v[0-9]+$      │ matches a regex (only in [[ ]])                │
+│ -eq -ne -lt -le -gt  │ numbers: = ≠ < ≤ >    or  (( n > 3 ))          │
+│ ! test               │ the opposite                                   │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+4. Loops and case
+═════════════════
+
+  for f in *.yaml; do kubectl apply -f "$f"; done
+  for i in {1..5}; do echo "$i"; done
+  for (( i = 0; i < 5; i++ )); do echo "$i"; done
+  while read -r line; do echo "$line"; done < file.txt
+  until curl -sf localhost:8080; do sleep 2; done     # wait until it is up
+
+  case "$1" in
+      start|up) echo starting ;;
+      stop)     echo stopping ;;
+      *)        echo "usage: $0 start|stop" >&2; exit 1 ;;
+  esac
+
+  break = leave the loop     continue = to the next round
+
+5. Functions and exit codes
+═══════════════════════════
+
+  greet() {
+      local name=${1:-world}
+      echo "hello $name"
+      return 0                       # 0 = OK, 1-255 = error
+  }
+  greet DevOps
+  out=$(greet)                       # the output into a variable
+
+  exit 1          end the script with an error
+  echo x >&2      a message to the errors, not to the output
+  cmd || exit 1   stop if it fails
+
+6. Input, output, files
+═══════════════════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ I write              │ What it does                                   │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ read -rp "Name: " n  │ ask the user                                   │
+│ cmd <<'EOF'          │ heredoc: many lines as input; with 'EOF'       │
+│ …                    │ the $x do not expand                           │
+│ EOF                  │                                                │
+│ cmd <<< "$x"         │ one string as input                            │
+│ diff <(a) <(b)       │ the output of commands as if it were files     │
+│ cmd | tee f          │ both on the screen and to a file               │
+│ xargs                │ lines → arguments: ls *.log | xargs rm         │
+│ trap 'rm -f t' EXIT  │ run something when the script ends             │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+7. Text tools
+═════════════
+
+┌──────────────────────────┬────────────────────────────────────────────┐
+│ Command                  │ What it does                               │
+├──────────────────────────┼────────────────────────────────────────────┤
+│ grep -rni x .            │ search everywhere, any case, with line     │
+│ grep -v x  /  grep -c x  │ lines without x / how many have x          │
+│ cut -d: -f1 /etc/passwd  │ the 1st column, split by :                 │
+│ awk '{print $2}'         │ the 2nd column, split by spaces            │
+│ sed 's/old/new/g' f      │ replace, -i to change the file             │
+│ sort | uniq -c | sort -n │ count how often each line appears          │
+│ wc -l                    │ how many lines                             │
+│ head -n 5  /  tail -n 5  │ first / last 5 lines                       │
+│ jq '.items[].name'       │ fields from JSON                           │
+└──────────────────────────┴────────────────────────────────────────────┘
+
+8. More
+═══════
+
+  man bash | shellcheck.net (explains every warning)
+  Bash Guide: mywiki.wooledge.org/BashGuide | BashPitfalls on the same site

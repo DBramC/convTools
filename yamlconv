@@ -1,0 +1,34 @@
+YAML · what to know
+
+  Everything: yamlRules
+  The language of Kubernetes, compose, Ansible, GitHub Actions, Helm.
+
+  app:                       # map: key: value
+    name: shop               # indent with spaces, NEVER tabs
+    replicas: 2              # a number
+    debug: false             # a boolean
+    ports:                   # a list: every item with -
+      - 80
+      - 443
+    env:                     # a list of maps
+      - name: DB_HOST
+        value: db
+    tags: [web, prod]        # a list on one line
+    labels: {app: shop}      # a map on one line
+    script: |                # text over many lines, as it is
+      echo one
+      echo two
+  ---                        # a new document in the same file
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Trap             │ Write                                              │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ version: 1.10    │ "1.10", or it becomes the number 1.1               │
+│ zip: 01234       │ "01234", or it becomes the octal number 668        │
+│ port: "8080"     │ Kubernetes ports want a number, env a string       │
+│ pass: abc #1     │ "abc #1": ' #' starts a comment                    │
+│ msg: a: b        │ "a: b": ': ' confuses it                           │
+│ country: NO      │ "NO" becomes false in old parsers                  │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  Check:  yamllint f.yaml  (apt install yamllint)

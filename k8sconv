@@ -1,0 +1,29 @@
+KUBERNETES · what to know
+
+  Everything: k8sRules | See also: kubectlref, deployconv
+  You write what you want (YAML), the cluster makes it true and fixes
+  it when it breaks.   Deployment ──▶ ReplicaSet ──▶ Pods
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Object           │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ Pod              │ one or a few containers together, with one IP. It  │
+│                  │ dies and is not revived: a new one comes, new IP   │
+│ Deployment       │ keeps N equal pods, does rolling updates and       │
+│                  │ rollbacks                                          │
+│ Service          │ a fixed name and IP in front of pods, finds the    │
+│                  │ pods by their labels (selector)                    │
+│ Ingress          │ HTTP from outside: host / path ──▶ service         │
+│ ConfigMap        │ settings, as env or files                          │
+│ Secret           │ passwords. Only base64, not encryption!            │
+│                  │ (secretsconv)                                      │
+│ Namespace        │ a folder for objects: dev, prod, monitoring        │
+│ PVC              │ a disk that stays when the pod dies                │
+│ StatefulSet      │ pods with fixed name and disk: databases (dbconv)  │
+│ Job, CronJob     │ run until done / on a schedule (cronconv)          │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  Service types:  ClusterIP inside only | NodePort a port on every node |
+                  LoadBalancer an IP from the cloud provider
+  Inside the cluster:  http://web (same namespace)  http://web.shop
+  Probes:  readiness = take traffic | liveness = alive? else restart

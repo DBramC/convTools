@@ -1,0 +1,116 @@
+GIT · everything
+Commands: gitref | See also: commitRules
+
+1. How it works
+═══════════════
+
+  working dir ──add──▶ staging ──commit──▶ local repo ──push──▶ remote
+       ◀──────── restore ───────┘              ◀──── pull / fetch ───┘
+
+┌─────────────┬─────────────────────────────────────────────────────────┐
+│ Term        │ What it is                                              │
+├─────────────┼─────────────────────────────────────────────────────────┤
+│ commit      │ a snapshot of the whole project, with id and parent     │
+│ branch      │ a name that points to a commit and moves forward        │
+│ HEAD        │ where I am now | HEAD~1 = one commit back               │
+│ origin      │ the remote, e.g. GitHub | origin/main = main there      │
+│ staging     │ what I added; it goes into the next commit              │
+│ tag         │ a fixed name on a commit, e.g. v1.2.0                   │
+└─────────────┴─────────────────────────────────────────────────────────┘
+
+2. Looking
+══════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it shows                      │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ git log --oneline --graph --all  │ all the branches as a tree         │
+│ git log -p f                     │ every change of the file f         │
+│ git log --since=1.week           │ filters: also --author=alice       │
+│ git log -S "text"                │ commits that added / removed the   │
+│                                  │ text                               │
+│ git show abc123                  │ a commit with its changes          │
+│ git diff main..feat/x            │ the difference of two branches     │
+│ git blame f                      │ who changed every line             │
+│ git branch -vv                   │ branches, and if behind / ahead    │
+│ git remote -v                    │ where it pushes                    │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+3. Undo: what I want to undo
+════════════════════════════
+
+┌───────────────────────────┬───────────────────────────────────────────┐
+│ I want                    │ Command                                   │
+├───────────────────────────┼───────────────────────────────────────────┤
+│ changes before the add    │ git restore f                             │
+│ out of staging            │ git restore --staged f                    │
+│ change the last commit    │ git commit --amend   (only before push)   │
+│ un-commit, changes staged │ git reset --soft HEAD~1                   │
+│ un-commit, changes out    │ git reset HEAD~1                          │
+│ drop commit AND changes   │ git reset --hard HEAD~1   (lost!)         │
+│ undo after the push       │ git revert abc123   (a new commit, safe)  │
+│ drop new files            │ git clean -n  to see, then  git clean -fd │
+│ back to an old state      │ git reflog,  git reset --hard HEAD@{n}    │
+└───────────────────────────┴───────────────────────────────────────────┘
+
+  What was pushed: revert, not reset. reset rewrites history.
+
+4. Branches, merge, rebase
+══════════════════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ git switch -c feat/x             │ a new branch from here             │
+│ git push -u origin feat/x        │ the branch's first push            │
+│ git merge feat/x                 │ joins, merge commit if needed      │
+│ git rebase main                  │ puts my commits on top of main     │
+│ git rebase --continue / --abort  │ after a conflict / cancel          │
+│ git cherry-pick abc123           │ copy one commit here               │
+│ git push --force-with-lease      │ push after a rebase, safely        │
+│ git branch -D feat/x             │ delete an unmerged branch          │
+│ git push origin --delete feat/x  │ delete the branch on the remote    │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  merge: keeps the history as it happened.  rebase: a straight line,
+  but never on a branch others work on too.
+
+5. Conflicts
+════════════
+
+  <<<<<<< HEAD          mine
+  =======
+  >>>>>>> feat/x        what comes in
+
+  1. git status             which files
+  2. open the file, keep what you want, delete the <<< === >>>
+     (VS Code: Accept Current / Incoming | or:  git mergetool)
+  3. git add f
+  4. git commit  or  git rebase --continue
+  Cancel:  git merge --abort  /  git rebase --abort
+
+6. Stash, tags, remote
+══════════════════════
+
+  git stash -u                 keep the new files too
+  git stash list / pop / drop  see / bring back / delete
+  git tag v1.2.0 && git push origin v1.2.0
+  git fetch --prune            update, drop what was deleted on the remote
+  git clone git@github.com:alice/repo.git
+  git remote add origin git@github.com:alice/repo.git
+
+7. .gitignore
+═════════════
+
+  target/          a folder
+  *.log            every .log
+  .env             never passwords in the repo
+  !keep.log        an exception
+
+  Already in the repo?  git rm --cached f  and then commit
+
+8. More
+═══════
+
+  git help <command> | git-scm.com/book (Pro Git, free)
+  Lost something: ohshitgit.com

@@ -1,0 +1,105 @@
+DEPLOY · everything
+Knowledge: deployconv | See also: semverRules
+
+1. How it works
+═══════════════
+
+  commit ──▶ CI: build, test, scan ──▶ image:1.4.2 in the registry
+                                             │
+              CD: dev ──▶ staging ──▶ prod ◀─┘   (the same image)
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ CI               │ every commit: build and test, automatically        │
+│ CD delivery      │ every commit can go to prod, with one button       │
+│ CD deployment    │ every commit goes to prod by itself                │
+│ artifact         │ what the build makes: image, jar                   │
+│ promote          │ the same artifact to the next environment          │
+│ environment      │ dev, staging, prod: the same image, other config   │
+│ rollback         │ back to the previous artifact                      │
+│ zero downtime    │ the user notices nothing                           │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  Build once: never build again for prod. What was tested is what
+  goes up. The config comes from env, ConfigMap, Secret.
+
+2. Rolling update in Kubernetes
+═══════════════════════════════
+
+  spec:
+    strategy:
+      type: RollingUpdate
+      rollingUpdate:
+        maxSurge: 1           # how many pods above replicas
+        maxUnavailable: 0     # never one fewer: no downtime
+    minReadySeconds: 10       # ready this long before the next one
+
+  kubectl set image deploy/web web=ghcr.io/alice/web:1.4.3
+  kubectl rollout status deploy/web        wait, exit ≠ 0 if it fails
+  kubectl rollout undo deploy/web          back
+
+  So that no request is lost when a pod is deleted: the application
+  finishes its work on SIGTERM (graceful shutdown), with
+  terminationGracePeriodSeconds long enough for it.
+
+3. Blue/green and canary
+════════════════════════
+
+  Blue/green with two Deployments and one Service:
+    web-blue  (version: blue)    web-green (version: green)
+    Service selector: { app: web, version: blue }
+    green ready? switch the selector to green. Rollback: blue again.
+
+  Canary:
+    a second Deployment with 1 replica next to the 9 old ones: ~10%
+    exact percentages: ingress-nginx canary annotations, Istio,
+    Argo Rollouts, Flagger
+
+┌────────────────┬──────────────────────────────────────────────────────┐
+│ Before 100%    │ Look at                                              │
+├────────────────┼──────────────────────────────────────────────────────┤
+│ errors         │ the 5xx rate, compared with the old version          │
+│ latency        │ p95, p99 (observconv)                                │
+│ logs           │ new exceptions                                       │
+│ business       │ do the orders go through?                            │
+└────────────────┴──────────────────────────────────────────────────────┘
+
+4. Databases and migrations
+═══════════════════════════
+
+  For a while the old and the new version run together. The database
+  must work with both: expand / contract.
+
+    1. expand:    add the new column (nullable). Deploy.
+    2. migrate:   the code writes to both, fill in the old rows.
+    3. contract:  drop the old column, in a later deploy.
+
+  Never rename or drop a column in the same deploy as the code.
+  Migrations with a tool: Flyway, Liquibase (Java), Alembic (Python).
+
+5. GitOps
+═════════
+
+  Push:  CI runs kubectl/helm apply against the cluster
+  Pull:  a tool inside the cluster watches a git repo and makes
+         the cluster the same as it (Argo CD, Flux)
+
+  With GitOps a deploy is a commit that changes the image tag, and a
+  rollback is a git revert. CI needs no access to the cluster.
+
+6. Checklist before prod
+════════════════════════
+
+  [ ] image with a version tag or a digest, not :latest
+  [ ] readinessProbe, resources, more than 1 replica
+  [ ] migrations compatible with the previous version
+  [ ] I know how to roll back, and I have tried it
+  [ ] dashboards and alerts for the new version (observconv)
+  [ ] not on a Friday afternoon
+
+7. More
+═══════
+
+  Continuous Delivery (Humble, Farley) | Accelerate (Forsgren)
+  argo-rollouts.readthedocs.io | kubernetes.io: Deployments

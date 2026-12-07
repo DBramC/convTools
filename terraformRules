@@ -1,0 +1,169 @@
+TERRAFORM · everything
+Commands: terraformref
+
+1. How it works
+═══════════════
+
+  .tf files ──plan──▶ difference with the state ──apply──▶ cloud / API
+                                 ▲                         │
+                                 └────── updated ──────────┘
+
+┌─────────────┬─────────────────────────────────────────────────────────┐
+│ Term        │ What it is                                              │
+├─────────────┼─────────────────────────────────────────────────────────┤
+│ provider    │ a plugin that talks to an API: aws, azurerm, kubernetes │
+│ resource    │ something it creates and manages: VM, bucket, DNS       │
+│ data        │ something it only reads, e.g. an existing VPC           │
+│ variable    │ input, set from outside                                 │
+│ local       │ a computed value, only inside the module                │
+│ output      │ output, e.g. the IP, or a value for another module      │
+│ module      │ a folder of .tf, called like a function                 │
+│ state       │ terraform.tfstate: what it built, and with which id     │
+│ backend     │ where the state lives: local, S3, Azure Blob, HCP       │
+└─────────────┴─────────────────────────────────────────────────────────┘
+
+2. A project
+════════════
+
+  main.tf  variables.tf  outputs.tf  versions.tf  terraform.tfvars
+
+  terraform {
+    required_version = ">= 1.9"
+    required_providers {
+      aws = { source = "hashicorp/aws", version = "~> 5.0" }
+    }
+    backend "s3" {                       # a state shared by the team
+      bucket       = "my-tfstate"
+      key          = "app/terraform.tfstate"
+      region       = "eu-central-1"
+      use_lockfile = true                # one apply at a time
+    }
+  }
+
+  provider "aws" { region = var.region }
+
+  variable "region" {
+    type    = string
+    default = "eu-central-1"
+  }
+
+  locals { tags = { app = "shop" } }
+
+  resource "aws_s3_bucket" "logs" {      # type + name in the code
+    bucket = "shop-logs-${terraform.workspace}"
+    tags   = local.tags
+  }
+
+  output "bucket_arn" { value = aws_s3_bucket.logs.arn }
+
+  Reference:  type.name.field   var.x   local.x   module.m.out   data.t.n.x
+
+3. Variables: which one wins
+════════════════════════════
+
+  default  <  TF_VAR_x  <  terraform.tfvars  <  *.auto.tfvars
+           <  -var-file=  <  -var        (the last one wins)
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ In the variable                  │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ type = list(string)              │ string number bool list map object │
+│ default = "dev"                  │ if none is given                   │
+│ sensitive = true                 │ not printed in the plan            │
+│ validation { condition = …       │ my own check, with a message       │
+│   error_message = "…" }          │                                    │
+│ nullable = false                 │ does not take null                 │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+4. Many alike, conditions, dependencies
+═══════════════════════════════════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ I write                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ count = 3                        │ 3 alike, with count.index | x[0]   │
+│ count = var.on ? 1 : 0           │ exists only if it is true          │
+│ for_each = toset(["a", "b"])     │ one per key, each.key              │
+│ for_each = var.users             │ from a map: each.key, each.value   │
+│ dynamic "ingress" { for_each …   │ a repeated block inside a          │
+│   content { … } }                │ resource                           │
+│ [for u in var.users : upper(u)]  │ a new list                         │
+│ depends_on = [aws_iam_role.r]    │ an order not visible otherwise     │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  for_each instead of count when the items change: with count, if you
+  delete the first one, all the next ones are rebuilt.
+
+  lifecycle {
+    prevent_destroy       = true     # an error if the plan deletes it
+    create_before_destroy = true     # the new one before the old goes
+    ignore_changes        = [tags]   # changes from outside are left alone
+  }
+
+5. Modules
+══════════
+
+  module "vpc" {
+    source  = "./modules/vpc"                  # or from the registry:
+    # source = "terraform-aws-modules/vpc/aws"  version = "~> 5.0"
+    cidr    = "10.0.0.0/16"
+  }
+  … = module.vpc.vpc_id                        # the module's output
+
+  terraform init       after every new module or source change
+  terraform get        only the modules
+
+6. State
+════════
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ terraform state list             │ all the resources                  │
+│ terraform state show x.y         │ the fields of one                  │
+│ terraform state mv x.a x.b       │ rename without rebuilding          │
+│ terraform state rm x.y           │ forget it; it stays in the cloud   │
+│ terraform import x.y <id>        │ take over something that exists    │
+│ terraform plan -refresh-only     │ what changed outside (drift)       │
+│ terraform apply -replace=x.y     │ rebuild this resource              │
+│ terraform force-unlock <id>      │ unlock a stuck lock                │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  The same work inside the code, seen in the plan and in git:
+    moved   { from = aws_s3_bucket.a   to = aws_s3_bucket.b }
+    import  { to = aws_s3_bucket.b     id = "app-logs" }
+    removed { from = aws_s3_bucket.old  lifecycle { destroy = false } }
+  terraform plan -generate-config-out=gen.tf   writes the code of the import
+
+7. Workspaces and environments
+══════════════════════════════
+
+  terraform workspace new dev       a separate state, the same code
+  terraform workspace select prod
+  terraform.workspace               the name inside the code
+
+  For dev / prod with differences: one folder per environment that
+  calls the same modules, with its own backend and .tfvars.
+
+8. Never in git
+═══════════════
+
+  .terraform/   *.tfstate   *.tfstate.backup   *.tfplan   passwords
+  In git YES:  .terraform.lock.hcl  (the providers' versions)
+
+  The state holds passwords in plain text: a backend with encryption
+  and limited access.
+
+9. Debug
+════════
+
+  TF_LOG=DEBUG terraform plan       all the talk with the API
+  terraform graph | dot -Tpng > g.png
+  terraform providers               which providers, and from where
+  terraform test                    the tests in *.tftest.hcl
+
+10. More
+════════
+
+  developer.hashicorp.com/terraform/docs | registry.terraform.io
+  Book: Terraform: Up & Running, Yevgeniy Brikman

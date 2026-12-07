@@ -1,0 +1,27 @@
+KIND · commands
+
+  Everything: kindRules | See also: kubectlref
+  Kubernetes inside docker containers: every node is a container.
+  For tests on the laptop.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ kind create cluster              │ a cluster named kind, one node     │
+│ kind create cluster -n dev \     │ with a name and a config (many     │
+│   --config kind-config.yaml      │ nodes, ports)                      │
+│ kind get clusters                │ which clusters exist               │
+│ kind get nodes -n dev            │ the nodes (= containers)           │
+│ kind load docker-image app:1.0 \ │ put my own image on the nodes,     │
+│   -n dev                         │ without a registry                 │
+│ kind delete cluster -n dev       │ delete the cluster                 │
+│ kind export kubeconfig -n dev    │ write ~/.kube/config again         │
+│ kind export logs -n dev ./logs   │ all the logs, for debug            │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ kubectl config use-context \     │ go to the cluster dev              │
+│   kind-dev                       │                                    │
+│ kubectl get nodes                │ are they Ready?                    │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  An image with :latest or no tag? Set imagePullPolicy: IfNotPresent,
+  or it looks on the internet and does not find the image you loaded.

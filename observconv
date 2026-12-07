@@ -1,0 +1,28 @@
+OBSERVABILITY · what to know
+
+  Everything: observRules | See also: deployconv
+  Know what the system does, and why, without getting inside.
+
+┌──────────┬────────────────────────────────────────────────────────────┐
+│ Kind     │ What it tells                                              │
+├──────────┼────────────────────────────────────────────────────────────┤
+│ logs     │ what happened, event by event: "order 42 failed: timeout"  │
+│ metrics  │ numbers over time: requests/s, errors, latency, CPU        │
+│ traces   │ the path of one request from service to service            │
+└──────────┴────────────────────────────────────────────────────────────┘
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Look first at    │ (the 4 golden signals)                             │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ latency          │ how slow: p95, p99, not the average                │
+│ traffic          │ how many requests/s                                │
+│ errors           │ how many fail: the 5xx rate                        │
+│ saturation       │ how full: CPU, memory, disk, connections           │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  Prometheus pulls (scrapes) every application's /metrics ──▶
+  Grafana shows dashboards ──▶ Alertmanager sends alerts
+  Logs: to stdout, as JSON. Loki, ELK or the cloud collect them.
+
+  SLI = what you measure (99.2% without error)   SLO = the goal (99.9%)
+  Alert on what the user feels, not on every CPU spike.

@@ -1,0 +1,26 @@
+DOCKER · commands
+
+  Everything: dockerRules
+  image = the mold (build)    container = one that runs (run)
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ docker build -t app:1.0 .        │ build an image from ./Dockerfile   │
+│ docker run -d -p 8080:80 \       │ run in the background, port        │
+│   --name web app:1.0             │ host:container, with a name        │
+│ docker run --rm -it ubuntu bash  │ shell in a throwaway container     │
+│ docker ps  /  docker ps -a       │ running / also the stopped ones    │
+│ docker logs -f web               │ the logs, live                     │
+│ docker exec -it web sh           │ shell inside a running container   │
+│ docker stop web  /  rm web       │ stop / delete the container        │
+│ docker images  /  rmi app:1.0    │ the images / delete one            │
+│ docker inspect web               │ every detail, as JSON              │
+│ docker system prune              │ delete what is not in use          │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ docker compose up -d --build     │ start everything in compose.yaml   │
+│ docker compose logs -f web       │ the logs of one service            │
+│ docker compose down              │ stop it all (-v: volumes too)      │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  -e KEY=val   environment variable        -v ./data:/data   folder
