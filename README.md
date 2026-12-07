@@ -94,6 +94,8 @@ rm -rf ~/.convTools          # deletes the sheets, and the backups in it
 | `catalog.awk` | Sorts and filters the catalog for `refs`. |
 | `check.py` | Checks every sheet against `convRules.md`. Needs Python 3, only if you write sheets. |
 
+**Backups:** before they change your `~/.zshrc` or `~/.bashrc`, `install.sh` and `uninstall.sh` save a copy of it in `~/.convTools/backup/`, e.g. `zshrc-before-install-20261207-210100`. Git ignores that folder, so `git pull` never touches it. To undo a change by hand, copy that file back over your rc.
+
 ## Your own sheets
 
 Put them in `~/.convTools/local/`, which git ignores: they become aliases like the others, a sheet there wins over one of the repo with the same name, and `git pull` never touches them. Rows in `local/refs` join the catalog.
