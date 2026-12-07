@@ -39,7 +39,7 @@ KIND · όλα
 
   kind create cluster -n dev --config kind-config.yaml
   Άλλη έκδοση Kubernetes:  --image kindest/node:v1.33.1
-  (οι εκδόσεις: στα releases του kind στο GitHub)
+  (οι εκδόσεις αλλάζουν: δες τα releases του kind στο GitHub)
 
 3. Δικά σου images
 ══════════════════

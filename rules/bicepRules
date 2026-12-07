@@ -101,6 +101,7 @@ BICEP · όλα
 
   Από το registry:
     module st 'br/public:avm/res/storage/storage-account:0.9.0' = { … }
+  Οι εκδόσεις των API (@2023-05-01) και των modules αλλάζουν: δες online.
   Σε άλλο scope:    scope: resourceGroup('rg-shared')
   Secret από Key Vault ως param:  dbPassword: kv.getSecret('db-pass')
 

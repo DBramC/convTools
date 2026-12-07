@@ -111,6 +111,7 @@ HELM · όλα
   helm search repo postgres --versions      όλες οι εκδόσεις
   helm search hub postgres                  στο Artifact Hub
   helm install db oci://registry-1.docker.io/bitnamicharts/postgresql
+  (οι πηγές των charts και οι όροι τους αλλάζουν: δες online)
   helm registry login ghcr.io
   helm push mychart-0.1.0.tgz oci://ghcr.io/alice
 
