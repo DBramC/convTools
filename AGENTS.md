@@ -24,13 +24,14 @@ Read this whole file, and `convRules.md`, before you change or add anything. **`
 
 ## 1. Branches
 
-| Branch | Sheets and `refs` | Everything else |
+| Branch | Sheets, `refs`, `README.md` | Everything else |
 |---|---|---|
 | `main` | English | English |
 | `greek` | Greek, technical terms in English | the same files as `main` |
 
-- The two branches differ **only in the sheets and `refs`**. `AGENTS.md`, `convRules.md`, `README.md`, `LICENSE.md`, the scripts, `convtools.zsh`, `convtools.bash`, `catalog.awk` and `check.py` are the same in both, in English.
+- The two branches differ **only in the sheets, `refs` and `README.md`**: they are in the branch's language. `AGENTS.md`, `convRules.md`, `LICENSE.md`, the scripts, `convtools.zsh`, `convtools.bash`, `catalog.awk` and `check.py` are the same in both, in English.
 - A change to a shared file is made on `main` and merged into `greek` (`git checkout greek && git merge main`). It merges cleanly because the shared files never differ.
+- `README.md` says the same in both languages. Change it on `main`, then write the same change in Greek on `greek`: the merge stops at a conflict in `README.md`, resolve it with the Greek text. Keep the kinds (`keys`, `ref`, `conv`, `Rules`), commands, file names and technical terms in English.
 - A new or changed sheet goes into both branches, each in its language, with the same layout, the same tables and the same lines where possible. If you can write only one language, write it and tell the user that the other branch still needs it.
 - Find the branch of this machine with `git -C ~/.convTools branch --show-current`, and write in its language.
 
