@@ -82,7 +82,7 @@ rm -rf ~/.convTools          # deletes the sheets, and the backups in it
 | `main` | English |
 | `greek` | Greek, with the technical terms in English |
 
-**Why `~/.convTools`, with a dot?** A folder whose name starts with a dot is hidden, so your home folder stays uncluttered: `ls ~` does not show it. Everything of the tool is in it, the backups too: it adds no other file to your home.
+**Why `~/.convTools`, with a dot?** The tool adds one folder to your home, and the dot makes it hidden: it is there, but `ls ~` and file managers do not show it unless you ask for hidden files (`ls -a ~`), like `.ssh` or `.config`. So the home folder you look at every day stays uncluttered. Besides that folder, the tool changes only the block in your rc; its backups go inside the folder, not next to the rc.
 
 ## Scripts
 
