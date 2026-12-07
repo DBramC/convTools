@@ -1,85 +1,85 @@
 # convTools
 
-Cheat sheets for the terminal, for DevOps work: Docker, Kubernetes, git, networking, Terraform, Ansible and more. Each sheet is a plain text file, and each file is a command that prints it. You forget a flag, you type `dockerref`, and the answer is on the screen, next to your work.
+Cheat sheets για το terminal, για δουλειά DevOps: Docker, Kubernetes, git, δίκτυα, Terraform, Ansible και άλλα. Κάθε sheet είναι ένα αρχείο απλού κειμένου, και κάθε αρχείο είναι μια εντολή που το τυπώνει. Ξεχνάς ένα flag, γράφεις `dockerref`, και η απάντηση είναι στην οθόνη, δίπλα στη δουλειά σου.
 
 ```
 $ dockerref
-DOCKER · commands
+DOCKER · εντολές
 
-  Everything: dockerRules
-  Build images and run them as containers. Compose: many at once.
+  Όλα: dockerRules
+  image = το καλούπι (build)   container = ένα που τρέχει (run)
 
 ┌──────────────────────────────────┬────────────────────────────────────┐
-│ Command                          │ What it does                       │
+│ Εντολή                           │ Τι κάνει                           │
 ├──────────────────────────────────┼────────────────────────────────────┤
-│ docker build -t app:1.0 .        │ build an image from ./Dockerfile   │
-│ docker logs -f web               │ the logs, live                     │
+│ docker build -t app:1.0 .        │ φτιάξε image από το Dockerfile εδώ │
+│ docker logs -f web               │ τα logs, ζωντανά                   │
 …
 ```
 
-The sheets are a help to learn and to remember, not the only source: every long sheet ends with where to read more.
+Τα sheets βοηθούν να μάθεις και να θυμηθείς, δεν είναι η μόνη πηγή: κάθε μεγάλο sheet τελειώνει με το πού θα διαβάσεις περισσότερα.
 
-It works on any Linux with zsh or bash, and needs only `cat`, `awk` and `less`. With [kitty](https://sw.kovidgoyal.net/kitty/), `refs <sheet>` opens a new window.
+Δουλεύει σε κάθε Linux με zsh ή bash, και θέλει μόνο `cat`, `awk` και `less`. Με [kitty](https://sw.kovidgoyal.net/kitty/), το `refs <sheet>` ανοίγει νέο παράθυρο.
 
-## Commands
+## Εντολές
 
 ```
-<topic><kind> [<topic><kind>]…   print sheets here:        dockerref gitRules
-refs                             the catalog: every topic and its kinds
-refs keys | refs ref | refs conv only the topics of that kind
-refs <topic><kind>…              open sheets in a new terminal, in less (:n next, :p previous, q)
+<θέμα><είδος> [<θέμα><είδος>]…   τύπωσε sheets εδώ:          dockerref gitRules
+refs                             ο κατάλογος: κάθε θέμα και τα είδη του
+refs keys | refs ref | refs conv μόνο τα θέματα αυτού του είδους
+refs <θέμα><είδος>…              άνοιξε sheets σε νέο terminal, σε less (:n επόμενο, :p προηγούμενο, q)
 ```
 
-## Kinds
+## Είδη
 
-A sheet's name is a topic and a kind: `docker` + `ref` = `dockerref`.
+Το όνομα ενός sheet είναι θέμα και είδος: `docker` + `ref` = `dockerref`.
 
-| Kind | Folder | What it is | Examples |
+| Είδος | Φάκελος | Τι είναι | Παραδείγματα |
 |---|---|---|---|
-| `keys` | [`keys/`](keys) | short: the keys of a program | `termkeys`, `vimkeys`, `k9skeys` |
-| `ref` | [`ref/`](ref) | short: the commands of a tool | `dockerref`, `gitref`, `kubectlref` |
-| `conv` | [`conv/`](conv) | short: knowledge, the concepts and the errors to recognize | `netconv`, `yamlconv`, `commitconv` |
-| `Rules` | [`rules/`](rules) | long: everything about the topic | `dockerRules`, `k8sRules` |
+| `keys` | [`keys/`](keys) | σύντομο: τα πλήκτρα ενός προγράμματος | `termkeys`, `vimkeys`, `k9skeys` |
+| `ref` | [`ref/`](ref) | σύντομο: οι εντολές ενός εργαλείου | `dockerref`, `gitref`, `kubectlref` |
+| `conv` | [`conv/`](conv) | σύντομο: γνώση, οι έννοιες και τα λάθη που πρέπει να αναγνωρίζεις | `netconv`, `yamlconv`, `commitconv` |
+| `Rules` | [`rules/`](rules) | μεγάλο: όλα για το θέμα | `dockerRules`, `k8sRules` |
 
-The short ones fit on one screen. Every topic has a `Rules` sheet, and every sheet names the ones to read next. The catalog, `refs`, is at the root with the docs and the scripts.
+Τα σύντομα χωράνε σε μία οθόνη. Κάθε θέμα έχει ένα `Rules` sheet, και κάθε sheet λέει ποια να διαβάσεις μετά. Ο κατάλογος, `refs`, είναι στη ρίζα μαζί με τα docs και τα scripts.
 
-## Install
+## Εγκατάσταση
 
 ```bash
-git clone https://github.com/DBramC/convTools ~/.convTools               # English
-git clone -b greek https://github.com/DBramC/convTools ~/.convTools      # Greek
+git clone https://github.com/DBramC/convTools ~/.convTools               # αγγλικά
+git clone -b greek https://github.com/DBramC/convTools ~/.convTools      # ελληνικά
 ~/.convTools/install.sh
 ```
 
-Open a new terminal and type `refs`. Update with `git -C ~/.convTools pull`.
+Άνοιξε νέο terminal και γράψε `refs`. Ενημέρωση με `git -C ~/.convTools pull`.
 
-| Branch | Language |
+| Branch | Γλώσσα |
 |---|---|
-| `main` | English |
-| `greek` | Greek, with the technical terms in English |
+| `main` | αγγλικά |
+| `greek` | ελληνικά, με τους τεχνικούς όρους στα αγγλικά |
 
 ## Scripts
 
-| File | What it does |
+| Αρχείο | Τι κάνει |
 |---|---|
-| `install.sh` | Appends one marked block to `~/.zshrc` or `~/.bashrc` (`install.sh bash` to choose). The block only sources `convtools.zsh` or `convtools.bash`, so a `git pull` updates everything. It keeps a backup first, and does nothing if the block is already there. |
-| `uninstall.sh` | Deletes that block and nothing else, from its start line to its end line, after a backup. If the block looks broken it changes nothing and tells you. The sheets stay in `~/.convTools`. |
-| `convtools.zsh`, `convtools.bash` | Make an alias of every sheet, and the `refs` command. |
-| `catalog.awk` | Sorts and filters the catalog for `refs`. |
-| `check.py` | Checks every sheet against `convRules.md`. Needs Python 3, only if you write sheets. |
+| `install.sh` | Προσθέτει ένα σημαδεμένο block στο τέλος του `~/.zshrc` ή του `~/.bashrc` (`install.sh bash` για να διαλέξεις). Το block μόνο κάνει source το `convtools.zsh` ή το `convtools.bash`, οπότε ένα `git pull` ενημερώνει τα πάντα. Κρατάει πρώτα αντίγραφο, και δεν κάνει τίποτα αν το block είναι ήδη εκεί. |
+| `uninstall.sh` | Σβήνει αυτό το block και τίποτα άλλο, από τη γραμμή αρχής ως τη γραμμή τέλους, αφού κρατήσει αντίγραφο. Αν το block φαίνεται χαλασμένο, δεν αλλάζει τίποτα και σου το λέει. Τα sheets μένουν στο `~/.convTools`. |
+| `convtools.zsh`, `convtools.bash` | Κάνουν κάθε sheet alias, και ορίζουν την εντολή `refs`. |
+| `catalog.awk` | Ταξινομεί και φιλτράρει τον κατάλογο για το `refs`. |
+| `check.py` | Ελέγχει κάθε sheet με βάση το `convRules.md`. Θέλει Python 3, μόνο αν γράφεις sheets. |
 
-## Your own sheets
+## Τα δικά σου sheets
 
-Put them in `~/.convTools/local/`, which git ignores: they become aliases like the others, a sheet there wins over one of the repo with the same name, and `git pull` never touches them. Rows in `local/refs` join the catalog.
+Βάλ' τα στο `~/.convTools/local/`, που το αγνοεί το git: γίνονται aliases όπως τα άλλα, ένα sheet εκεί κερδίζει ένα του repo με το ίδιο όνομα, και το `git pull` δεν τα αγγίζει ποτέ. Οι γραμμές του `local/refs` μπαίνουν στον κατάλογο.
 
-## Contributing
+## Συνεισφορά
 
-Sheets follow **`convRules.md`**: names, the layout of each kind, tables, and the catalog. Agents read it too, so a sheet written by hand and one written by an agent look the same. Run `python3 check.py` before a pull request: it must print `OK`.
+Τα sheets ακολουθούν το **`convRules.md`**: ονόματα, το layout κάθε είδους, πίνακες, και τον κατάλογο. Το διαβάζουν και οι agents, οπότε ένα sheet γραμμένο με το χέρι και ένα γραμμένο από agent μοιάζουν ίδια. Τρέξε `python3 check.py` πριν από ένα pull request: πρέπει να τυπώσει `OK`.
 
-Want a different format for your own copy? Change `convRules.md`, and the same numbers or words in `check.py`.
+Θέλεις άλλη μορφή για το δικό σου αντίγραφο; Άλλαξε το `convRules.md`, και τους ίδιους αριθμούς ή λέξεις στο `check.py`.
 
-**Working with an AI agent?** [`AGENTS.md`](AGENTS.md) tells it how to add or remove a topic, how to check commands on the machine first, and how the two branches stay in step.
+**Δουλεύεις με AI agent;** Το [`AGENTS.md`](AGENTS.md) του λέει πώς να προσθέσει ή να αφαιρέσει ένα θέμα, πώς να ελέγξει πρώτα τις εντολές στο μηχάνημα, και πώς τα δύο branches μένουν συγχρονισμένα.
 
-## License
+## Άδεια
 
 [MIT](LICENSE.md)
