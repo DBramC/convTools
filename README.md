@@ -74,9 +74,11 @@ git clone -b greek https://github.com/DBramC/convTools ~/.convTools      # ελ�
 
 ## Συνεισφορά
 
-Τα sheets ακολουθούν το **`convRules.md`**: ονόματα, το layout κάθε είδους, πίνακες, και τον κατάλογο. Το διαβάζουν και οι agents, οπότε ένα sheet γραμμένο με το χέρι και ένα γραμμένο από agent μοιάζουν ίδια. Τρέξε `python3 check.py` πριν από ένα pull request: πρέπει να τυπώσει `OK`.
+Τα sheets ακολουθούν το **`convRules.md`** (στα ελληνικά: [`greekconvRules.md`](greekconvRules.md)): ονόματα, το layout κάθε είδους, πίνακες, και τον κατάλογο. Το διαβάζουν και οι agents, οπότε ένα sheet γραμμένο με το χέρι και ένα γραμμένο από agent μοιάζουν ίδια. Τρέξε `python3 check.py` πριν από ένα pull request: πρέπει να τυπώσει `OK`.
 
 Θέλεις άλλη μορφή για το δικό σου αντίγραφο; Άλλαξε το `convRules.md`, και τους ίδιους αριθμούς ή λέξεις στο `check.py`.
+
+Θέλεις τα sheets σε άλλη γλώσσα; Γίνεται νέο branch, με το δικό του `<language>convRules.md`: τα βήματα είναι στο [`AGENTS.md`](AGENTS.md).
 
 **Δουλεύεις με AI agent;** Το [`AGENTS.md`](AGENTS.md) του λέει πώς να προσθέσει ή να αφαιρέσει ένα θέμα, πώς να ελέγξει πρώτα τις εντολές στο μηχάνημα, και πώς τα δύο branches μένουν συγχρονισμένα.
 
