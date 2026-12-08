@@ -24,6 +24,7 @@ SYNOPSIS
   terraform │       ref        │ state, modules
   opentofu  │       ref        │ tofu, state encryption
   bicep     │       ref        │ Azure Bicep, az deployment
+  curl      │       ref        │ APIs: POST with JSON, flags, scripts
   net       │       ref  conv  │ networking for DevOps: start here
   dns       │       ref  conv  │ records, dig
   http      │       ref  conv  │ status codes, headers, curl

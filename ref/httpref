@@ -1,6 +1,6 @@
 HTTP · commands
 
-  Everything: httpRules | Knowledge: httpconv
+  Everything: httpRules | Knowledge: httpconv | See also: curlref
   HTTP from the terminal with curl: try APIs, see headers and timings.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐

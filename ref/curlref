@@ -1,0 +1,36 @@
+CURL · commands
+
+  Everything: curlRules | See also: httpref
+  curl sends a request to a URL and prints the response: try an API,
+  download a file, find out why a request fails.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Command                          │ What it does                       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ curl URL                         │ GET: the body to the terminal      │
+│ curl -G --data-urlencode \       │ GET with ?q=web+app in the URL     │
+│   'q=web app' URL                │                                    │
+│ curl --json '{"name":"web"}' URL │ POST JSON, with the right headers  │
+│ curl --json @item.json URL       │ the JSON from a file (@- = stdin)  │
+│ curl -X PATCH --json '{…}' URL   │ another method: PUT, PATCH         │
+│ curl -X DELETE URL               │ delete                             │
+│ curl -d 'name=web&n=2' URL       │ POST a form (urlencoded)           │
+│ curl -F file=@a.png URL          │ upload a file (multipart)          │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ curl -H 'X-Api-Key: …' URL       │ add a header                       │
+│ curl --oauth2-bearer "$TOKEN" \  │ Authorization: Bearer <token>      │
+│   URL                            │                                    │
+│ curl -u alice URL                │ Basic auth; asks for the password  │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ curl -i URL                      │ the headers, then the body         │
+│ curl -v URL                      │ all that is sent and received      │
+│ curl -sS -o /dev/null \          │ only the status code               │
+│   -w '%{http_code}\n' URL        │                                    │
+│ curl -fsS URL                    │ scripts: exit 22 on 4xx / 5xx      │
+│ curl -L URL                      │ follow the redirects               │
+│ curl -o out.json URL             │ save the body to a file            │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  -s no progress bar | -S errors anyway | -k no certificate check (tests!)
+  Read the JSON with jq:  curl -s URL | jq .name
+  What every flag means, and full API examples: curlRules

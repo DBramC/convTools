@@ -1,0 +1,162 @@
+CURL · everything
+Commands: curlref | See also: httpRules
+
+1. How it works
+═══════════════
+
+  curl ──request: method, URL, headers, body──▶ server
+       ◀──response: status code, headers, body──
+
+  The body goes to stdout; the progress bar, the errors and -v go to
+  stderr. So | jq and -o file get only the body.
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Term             │ What it is                                         │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ method           │ GET reads, POST creates, PUT / PATCH change,       │
+│                  │ DELETE deletes                                     │
+│ query            │ ?q=web&page=2 after the path: filters for a GET    │
+│ header           │ "Name: value" lines, e.g. Content-Type             │
+│ body             │ the data sent (POST, PUT, PATCH) or received       │
+│ Content-Type     │ what the body is: application/json, a form, a file │
+│ status code      │ 2xx ok, 4xx your mistake, 5xx the server's         │
+│ exit code        │ curl's own result: 0 = the transfer worked, even   │
+│                  │ for a 404 or a 500, unless you use -f              │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+2. A request to an API
+══════════════════════
+
+  API=https://api.example.com
+
+  Read, with a filter in the query:
+    curl -s "$API/items/7" | jq .
+    curl -sG "$API/items" --data-urlencode 'q=web app' -d page=2
+                                 → GET /items?q=web+app&page=2
+
+  Create: POST with JSON (curl 7.82 and later)
+    curl -s --json '{"name":"web","replicas":2}' "$API/items"
+  The same with an older curl (-d alone makes it a POST):
+    curl -s -H 'Content-Type: application/json' \
+         -d '{"name":"web","replicas":2}' "$API/items"
+
+  The JSON from a file, or built by jq when it holds variables:
+    curl -s --json @item.json "$API/items"
+    jq -n --arg n "$name" '{name: $n, replicas: 2}' \
+      | curl -s --json @- "$API/items"
+
+  Change and delete:
+    curl -s -X PATCH --json '{"replicas":3}' "$API/items/7"
+    curl -s -X DELETE "$API/items/7"
+
+  All together: a token, fail on an HTTP error, keep the error's body:
+    curl -sS --fail-with-body --oauth2-bearer "$TOKEN" \
+         --json @item.json "$API/items"
+
+3. The flags
+════════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Flag                 │ What it means                                  │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -X, --request PATCH  │ the method: GET POST PUT PATCH DELETE          │
+│ -H, --header         │ add a header; -H @file reads them from a file  │
+│ -G, --get            │ send -d / --data-urlencode in the URL, as GET  │
+│ -L, --location       │ follow the redirects (3xx)                     │
+│ -A, --user-agent     │ the User-Agent header                          │
+│ -b / -c file         │ send cookies / save those the server sets      │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -d, --data           │ a POST body, form type; @file drops newlines   │
+│ --data-binary @file  │ the body byte for byte                         │
+│ --data-urlencode     │ encodes it: 'q=web app' → q=web+app            │
+│ --json               │ POST JSON; sets Content-Type and Accept        │
+│ -F, --form           │ multipart form; name=@file uploads a file      │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -u, --user           │ Basic auth user:pass; only user → it asks      │
+│ --oauth2-bearer      │ the header Authorization: Bearer <token>       │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -i                   │ the response headers before the body           │
+│ -I, --head           │ a HEAD request: only the headers               │
+│ -D -                 │ the headers to stdout, -o for the body         │
+│ -v, --verbose        │ the request and the response, on stderr        │
+│ -o file / -O         │ save the body to file / with the URL's name    │
+│ -s / -S              │ no progress bar / still show the errors        │
+│ -w '%{http_code}'    │ print values at the end; %{json} = all         │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -f, --fail           │ exit 22 on 4xx / 5xx, without the body         │
+│ --fail-with-body     │ exit 22, and print the body (7.76 and later)   │
+│ --retry 5            │ on a timeout, 408, 429, 500, 502, 503, 504     │
+│ --retry-all-errors   │ on every error (with --retry)                  │
+│ --connect-timeout 5  │ at most 5 seconds to connect                   │
+│ -m, --max-time 30    │ at most 30 seconds for all of it               │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -k, --insecure       │ no certificate check: only for tests!          │
+│ --cacert ca.pem      │ trust this CA (e.g. an internal one)           │
+│ --resolve h:443:ip   │ send to this IP, without DNS                   │
+│ -x, --proxy URL      │ through a proxy                                │
+│ -4 / -6              │ IPv4 / IPv6 only                               │
+│ -K, --config file    │ read the flags from a file                     │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+4. In scripts
+═════════════
+
+  Without -f, curl exits 0 even for a 404 or a 500: check the status code.
+    code=$(curl -sS -o body.json -w '%{http_code}' "$API/health")
+    [ "$code" = 200 ] || { echo "HTTP $code"; cat body.json; exit 1; }
+
+  Or let curl fail, with retries and time limits:
+    curl -fsS --retry 5 --retry-delay 2 \
+         --connect-timeout 5 -m 30 "$API/health"
+
+  Where the time goes (DNS, TCP, TLS, first byte, total):
+    curl -s -o /dev/null -w '%{json}' "$API" | jq '{time_namelookup,
+      time_connect, time_appconnect, time_starttransfer, time_total}'
+
+┌────────┬──────────────────────────────────────────────────────────────┐
+│ Exit   │ What it means                                                │
+├────────┼──────────────────────────────────────────────────────────────┤
+│ 6      │ could not resolve the host: DNS (dnsRules)                   │
+│ 7      │ could not connect: nothing listens, or a firewall (netRules) │
+│ 22     │ HTTP 400 or above, only with -f / --fail-with-body           │
+│ 28     │ timeout: --connect-timeout or -m was reached                 │
+│ 35     │ the TLS handshake failed                                     │
+│ 60     │ certificate not trusted: --cacert ca.pem, not -k (tlsRules)  │
+└────────┴──────────────────────────────────────────────────────────────┘
+
+5. Tokens and passwords
+═══════════════════════
+
+  A token typed in the command stays in the shell history, and the
+  arguments of a command show in ps. -v prints the Authorization header.
+    curl -u alice "$API"            asks for the password
+    curl -H @auth.txt "$API"        the headers from a file (chmod 600)
+    curl -K api.conf "$API"         flags from a file, one per line:
+                                    header = "Authorization: Bearer …"
+  In CI the token comes from a secret variable, and you do not use -v.
+  These files never go into git (secretsRules).
+
+6. Common mistakes
+══════════════════
+
+┌──────────────────────────┬────────────────────────────────────────────┐
+│ You see                  │ Cause and fix                              │
+├──────────────────────────┼────────────────────────────────────────────┤
+│ 415 Unsupported Media    │ -d sends a form: use --json                │
+│ 400, invalid JSON        │ the shell removed the quotes: put '…'      │
+│                          │ around the JSON, or --json @file, or jq -n │
+│ $name sent as is         │ no expansion inside '…': jq -n --arg       │
+│ the URL stops at &       │ quote the URL: '…?a=1&b=2'                 │
+│ a body sent with GET     │ -X GET -d sends a body: use -G instead     │
+│ empty output, 301 / 302  │ a redirect: add -L                         │
+│ -L -X POST: no body      │ drop -X, use --post301 / 302 / 303         │
+│ exit 0 on a 500          │ the transfer worked: add -f                │
+│ exit 60                  │ an internal CA: --cacert ca.pem, not -k    │
+│ a progress bar in logs   │ -s, with -S to keep the errors             │
+└──────────────────────────┴────────────────────────────────────────────┘
+
+7. More
+═══════
+
+  man curl | everything.curl.dev | curl.se/docs/manpage.html
+  Older curl lacks --json (7.82) and --fail-with-body (7.76): curl --version
