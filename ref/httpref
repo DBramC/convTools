@@ -1,6 +1,6 @@
 HTTP · εντολές
 
-  Όλα: httpRules | Γνώση: httpconv
+  Όλα: httpRules | Γνώση: httpconv | Δες και: curlref
   HTTP από το terminal με curl: δοκίμασε APIs, δες headers και χρόνους.
 
 ┌──────────────────────────────────┬────────────────────────────────────┐

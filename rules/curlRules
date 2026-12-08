@@ -1,0 +1,164 @@
+CURL · όλα
+Εντολές: curlref | Δες και: httpRules
+
+1. Πώς λειτουργεί
+═════════════════
+
+  curl ──request: method, URL, headers, body──▶ server
+       ◀──response: status code, headers, body──
+
+  Το body πηγαίνει στο stdout· το progress bar, τα λάθη και το -v στο
+  stderr. Έτσι το | jq και το -o αρχείο παίρνουν μόνο το body.
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Λέξη             │ Τι είναι                                           │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ method           │ GET διαβάζει, POST δημιουργεί, PUT / PATCH         │
+│                  │ αλλάζουν, DELETE διαγράφει                         │
+│ query            │ ?q=web&page=2 μετά το path: φίλτρα για ένα GET     │
+│ header           │ γραμμές "Όνομα: τιμή", π.χ. Content-Type           │
+│ body             │ ό,τι στέλνεις (POST, PUT, PATCH) ή λαμβάνεις       │
+│ Content-Type     │ τι είναι το body: application/json, φόρμα, αρχείο  │
+│ status code      │ 2xx εντάξει, 4xx λάθος σου, 5xx λάθος του server   │
+│ exit code        │ ο κωδικός του curl: 0 = η μεταφορά πέτυχε, ακόμα   │
+│                  │ και για 404 ή 500, εκτός αν βάλεις -f              │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+2. Ένα request σε API
+═════════════════════
+
+  API=https://api.example.com
+
+  Ανάγνωση, με φίλτρο στο query:
+    curl -s "$API/items/7" | jq .
+    curl -sG "$API/items" --data-urlencode 'q=web app' -d page=2
+                                 → GET /items?q=web+app&page=2
+
+  Δημιουργία: POST με JSON (curl 7.82 και νεότερο)
+    curl -s --json '{"name":"web","replicas":2}' "$API/items"
+  Το ίδιο με παλαιότερο curl (το -d μόνο του κάνει το request POST):
+    curl -s -H 'Content-Type: application/json' \
+         -d '{"name":"web","replicas":2}' "$API/items"
+
+  Το JSON από αρχείο, ή φτιαγμένο με jq όταν περιέχει μεταβλητές:
+    curl -s --json @item.json "$API/items"
+    jq -n --arg n "$name" '{name: $n, replicas: 2}' \
+      | curl -s --json @- "$API/items"
+
+  Αλλαγή και διαγραφή:
+    curl -s -X PATCH --json '{"replicas":3}' "$API/items/7"
+    curl -s -X DELETE "$API/items/7"
+
+  Όλα μαζί: token, αποτυχία σε HTTP λάθος, και το body του λάθους:
+    curl -sS --fail-with-body --oauth2-bearer "$TOKEN" \
+         --json @item.json "$API/items"
+
+3. Τα flags
+═══════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Flag                 │ Τι σημαίνει                                    │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -X, --request PATCH  │ η μέθοδος: GET POST PUT PATCH DELETE           │
+│ -H, --header         │ πρόσθεσε header· -H @αρχείο: από αρχείο        │
+│ -G, --get            │ τα -d / --data-urlencode πάνε στο URL, ως GET  │
+│ -L, --location       │ ακολουθεί τα redirects (3xx)                   │
+│ -A, --user-agent     │ το header User-Agent                           │
+│ -b / -c file         │ στέλνει cookies / σώζει όσα ορίζει ο server    │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -d, --data           │ body φόρμας για POST· @αρχείο: χωρίς newlines  │
+│ --data-binary @file  │ το body ακριβώς όπως είναι, byte προς byte     │
+│ --data-urlencode     │ κωδικοποιεί: 'q=web app' → q=web+app           │
+│ --json               │ POST με JSON· βάζει Content-Type και Accept    │
+│ -F, --form           │ φόρμα multipart· name=@αρχείο ανεβάζει αρχείο  │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -u, --user           │ Basic auth user:pass· μόνο user: ζητά κωδικό   │
+│ --oauth2-bearer      │ το header Authorization: Bearer <token>        │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -i                   │ τα headers της απάντησης πριν από το body      │
+│ -I, --head           │ ένα request HEAD: μόνο τα headers              │
+│ -D -                 │ τα headers στο stdout, το -o για το body       │
+│ -v, --verbose        │ το request και η απάντηση, στο stderr          │
+│ -o file / -O         │ σώζει το body στο αρχείο / με το όνομα του URL │
+│ -s / -S              │ χωρίς progress bar / αλλά με τα λάθη           │
+│ -w '%{http_code}'    │ τυπώνει τιμές στο τέλος· %{json} = όλες        │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -f, --fail           │ exit 22 σε 4xx / 5xx, χωρίς το body            │
+│ --fail-with-body     │ exit 22, και τυπώνει το body (από 7.76)        │
+│ --retry 5            │ σε timeout, 408, 429, 500, 502, 503, 504       │
+│ --retry-all-errors   │ σε κάθε λάθος (μαζί με --retry)                │
+│ --connect-timeout 5  │ το πολύ 5 δευτερόλεπτα για τη σύνδεση          │
+│ -m, --max-time 30    │ το πολύ 30 δευτερόλεπτα για όλο το request     │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ -k, --insecure       │ χωρίς έλεγχο certificate: μόνο για δοκιμές!    │
+│ --cacert ca.pem      │ εμπιστεύσου αυτή την CA (π.χ. εσωτερική)       │
+│ --resolve h:443:ip   │ στείλε σε αυτή την IP, χωρίς DNS               │
+│ -x, --proxy URL      │ μέσω proxy                                     │
+│ -4 / -6              │ μόνο IPv4 / IPv6                               │
+│ -K, --config file    │ διαβάζει τα flags από αρχείο                   │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+4. Σε scripts
+═════════════
+
+  Χωρίς -f, το curl επιστρέφει 0 ακόμα και σε 404 ή 500: έλεγξε το status.
+    code=$(curl -sS -o body.json -w '%{http_code}' "$API/health")
+    [ "$code" = 200 ] || { echo "HTTP $code"; cat body.json; exit 1; }
+
+  Ή άφησε το curl να αποτύχει, με επαναλήψεις και όρια χρόνου:
+    curl -fsS --retry 5 --retry-delay 2 \
+         --connect-timeout 5 -m 30 "$API/health"
+
+  Πού ξοδεύεται ο χρόνος (DNS, TCP, TLS, πρώτο byte, σύνολο):
+    curl -s -o /dev/null -w '%{json}' "$API" | jq '{time_namelookup,
+      time_connect, time_appconnect, time_starttransfer, time_total}'
+
+┌────────┬──────────────────────────────────────────────────────────────┐
+│ Exit   │ Τι σημαίνει                                                  │
+├────────┼──────────────────────────────────────────────────────────────┤
+│ 6      │ δεν βρέθηκε ο host: DNS (dnsRules)                           │
+│ 7      │ δεν έγινε σύνδεση: δεν ακούει τίποτα, ή firewall (netRules)  │
+│ 22     │ HTTP 400 ή μεγαλύτερο, μόνο με -f / --fail-with-body         │
+│ 28     │ timeout: έληξε το --connect-timeout ή το -m                  │
+│ 35     │ απέτυχε το TLS handshake                                     │
+│ 60     │ μη έμπιστο certificate: --cacert ca.pem, όχι -k (tlsRules)   │
+└────────┴──────────────────────────────────────────────────────────────┘
+
+5. Tokens και κωδικοί
+═════════════════════
+
+  Ένα token που γράφεις στην εντολή μένει στο history του shell, και τα
+  ορίσματα κάθε εντολής φαίνονται στο ps. Το -v τυπώνει και το token.
+    curl -u alice "$API"            ζητά τον κωδικό
+    curl -H @auth.txt "$API"        τα headers από αρχείο (chmod 600)
+    curl -K api.conf "$API"         flags από αρχείο, ένα ανά γραμμή:
+                                    header = "Authorization: Bearer …"
+  Στο CI το token έρχεται από secret μεταβλητή, και δεν χρησιμοποιείς -v.
+  Αυτά τα αρχεία δεν μπαίνουν ποτέ στο git (secretsRules).
+
+6. Συνηθισμένα λάθη
+═══════════════════
+
+┌──────────────────────────┬────────────────────────────────────────────┐
+│ Βλέπεις                  │ Αιτία και λύση                             │
+├──────────────────────────┼────────────────────────────────────────────┤
+│ 415 Unsupported Media    │ το -d στέλνει φόρμα: βάλε --json           │
+│ 400, invalid JSON        │ το shell αφαίρεσε τα εισαγωγικά: βάλε '…'  │
+│                          │ γύρω από το JSON, ή --json @file, ή jq -n  │
+│ το $name μένει ως έχει   │ μέσα σε '…' δεν γίνεται expansion:         │
+│                          │ jq -n --arg                                │
+│ το URL κόβεται στο &     │ βάλε το URL σε εισαγωγικά: '…?a=1&b=2'     │
+│ body σε GET              │ το -X GET -d στέλνει body: βάλε -G         │
+│ κενή έξοδος, 301 / 302   │ redirect: πρόσθεσε -L                      │
+│ -L -X POST: χωρίς body   │ βγάλε το -X, βάλε --post301 / 302 / 303    │
+│ exit 0 σε 500            │ η μεταφορά πέτυχε: πρόσθεσε -f             │
+│ exit 60                  │ εσωτερική CA: --cacert ca.pem, όχι -k      │
+│ progress bar στα logs    │ -s, και -S για να μένουν τα λάθη           │
+└──────────────────────────┴────────────────────────────────────────────┘
+
+7. Περισσότερα
+══════════════
+
+  man curl | everything.curl.dev | curl.se/docs/manpage.html
+  Παλαιότερο curl δεν έχει --json (7.82) και --fail-with-body (7.76):
+  curl --version

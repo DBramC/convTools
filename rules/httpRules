@@ -1,5 +1,5 @@
 HTTP · όλα
-Εντολές: httpref | Γνώση: httpconv | Δες και: tlsRules
+Εντολές: httpref | Γνώση: httpconv | Δες και: curlRules, tlsRules
 
 1. Ένα request
 ══════════════

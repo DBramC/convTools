@@ -1,0 +1,36 @@
+CURL · εντολές
+
+  Όλα: curlRules | Δες και: httpref
+  Το curl στέλνει ένα request σε ένα URL και τυπώνει την απάντηση: δοκίμασε
+  ένα API, κατέβασε ένα αρχείο, βρες γιατί αποτυγχάνει ένα request.
+
+┌──────────────────────────────────┬────────────────────────────────────┐
+│ Εντολή                           │ Τι κάνει                           │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ curl URL                         │ GET: το body στο terminal          │
+│ curl -G --data-urlencode \       │ GET με ?q=web+app στο URL          │
+│   'q=web app' URL                │                                    │
+│ curl --json '{"name":"web"}' URL │ POST με JSON και τα σωστά headers  │
+│ curl --json @item.json URL       │ το JSON από αρχείο (@- = stdin)    │
+│ curl -X PATCH --json '{…}' URL   │ άλλη μέθοδος: PUT, PATCH           │
+│ curl -X DELETE URL               │ διαγραφή                           │
+│ curl -d 'name=web&n=2' URL       │ POST φόρμας (urlencoded)           │
+│ curl -F file=@a.png URL          │ ανέβασμα αρχείου (multipart)       │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ curl -H 'X-Api-Key: …' URL       │ πρόσθεσε ένα header                │
+│ curl --oauth2-bearer "$TOKEN" \  │ Authorization: Bearer <token>      │
+│   URL                            │                                    │
+│ curl -u alice URL                │ Basic auth· ζητά τον κωδικό        │
+├──────────────────────────────────┼────────────────────────────────────┤
+│ curl -i URL                      │ τα headers και μετά το body        │
+│ curl -v URL                      │ ό,τι στέλνεται και λαμβάνεται      │
+│ curl -sS -o /dev/null \          │ μόνο το status code                │
+│   -w '%{http_code}\n' URL        │                                    │
+│ curl -fsS URL                    │ για scripts: exit 22 σε 4xx / 5xx  │
+│ curl -L URL                      │ ακολούθησε τα redirects            │
+│ curl -o out.json URL             │ αποθήκευσε το body σε αρχείο       │
+└──────────────────────────────────┴────────────────────────────────────┘
+
+  -s χωρίς progress bar | -S δείξε τα λάθη | -k χωρίς έλεγχο certificate!
+  Διάβασε το JSON με jq:  curl -s URL | jq .name
+  Τι σημαίνει κάθε flag, και πλήρη παραδείγματα για APIs: curlRules

@@ -24,6 +24,7 @@ REFS · κατάλογος                               ~/.convTools | AGENTS.m
   terraform │       ref        │ state, modules
   opentofu  │       ref        │ tofu, state encryption
   bicep     │       ref        │ Azure Bicep, az deployment
+  curl      │       ref        │ APIs: POST με JSON, flags, scripts
   net       │       ref  conv  │ δίκτυα για DevOps: ξεκίνα από εδώ
   dns       │       ref  conv  │ records, dig
   http      │       ref  conv  │ status codes, headers, curl
