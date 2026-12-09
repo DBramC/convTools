@@ -13,6 +13,8 @@ REGEX · what to know
 │ [abc] [a-z]      │ one of these | [^0-9] = not a digit                │
 │ \d \w \s         │ digit / letter-digit-_ / whitespace. \d needs      │
 │                  │ grep -P: in grep -E write [0-9]                    │
+│ \<  \>           │ start / end of a word: \<cat\> not in category.    │
+│                  │ GNU grep, sed, vim. In grep -P: \b                 │
 │ a|b              │ a or b                                             │
 │ ( )              │ group: (ab)+ , and keeps the piece for \1          │
 │ \.  \*           │ the character itself                               │

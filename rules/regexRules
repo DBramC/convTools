@@ -49,6 +49,7 @@ Knowledge: regexconv | See also: bashRules, posixRules
 │ \s           │ [[:space:]]  │ space, tab, new line                    │
 │ \D \W \S     │ [^[:digit:]] │ the opposite                            │
 │ \b           │ \b (GNU)     │ word boundary: \bcat\b not in category  │
+│              │ \<  \>       │ word start / end (GNU grep, sed, vim)   │
 │              │ [[:upper:]]  │ a capital letter                        │
 └──────────────┴──────────────┴─────────────────────────────────────────┘
 
