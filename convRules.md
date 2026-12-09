@@ -17,7 +17,7 @@ This file is the source. A language branch also has it translated as `<language>
 
 **Want a different format?** Change this file (and its translations), then the same numbers or words in `check.py` (`MAX_COLS`, `TABLE_COLS`, `MAX_LINES`, `WORDS`), then bring the sheets and the templates in line until `check.py` prints `OK` again.
 
-**Rules only for you?** Copy this file to `local/convRules.md` and change the copy. Git ignores `local/`, and on your machine it replaces this file, for you and for agents. The numbers and words that `check.py` checks change in a ```` ```check ```` block in the copy (`localDev/README.md`). A sheet you send to the repo must still pass the repo's rules: `python3 check.py --repo`.
+**Rules only for you?** Copy this file to `local/convRules.md` and change the copy. Git ignores `local/`, and on your machine it replaces this file, for you and for agents. The numbers and words that `check.py` checks change in a ```` ```check ```` block in the copy (`localDev/README.md`). For more than numbers and words, make your own check too: copy `check.py` to `local/check.py` and change it; `check.py` then runs your copy. A sheet you send to the repo must still pass the repo's check and rules: `python3 check.py --repo`.
 
 ## 1. Names
 

@@ -4,20 +4,24 @@
 
     python3 ~/.convTools/check.py            every sheet (keys/ ref/ conv/ rules/ local/) and the catalog
     python3 ~/.convTools/check.py dockerref  one sheet (local/ first, like the alias)
-    python3 ~/.convTools/check.py --repo     with the repo's rules, even if local/convRules.md exists
+    python3 ~/.convTools/check.py --repo     the repo's check and rules, even if local/ has its own
 
 A full check also checks the templates in localDev/, always with the repo's rules: they must stay in line.
 local/convRules.md, if it exists, holds the user's own rules (git ignores local/); a ```check block in it
-(JSON) changes MAX_COLS, TABLE_COLS, MAX_LINES or WORDS below. See localDev/README.md.
+(JSON) changes MAX_COLS, TABLE_COLS, MAX_LINES or WORDS below. local/check.py, if it exists, runs in place
+of this file: start it as a copy of this one (it works from local/ as is). See localDev/README.md.
 
 Only for writing sheets: the aliases and refs do not need Python.
 """
 import json
 import re
+import runpy
 import sys
 from pathlib import Path
 
 DIR = Path(__file__).resolve().parent
+if DIR.name == "local":  # a copy of this file in local/ checks the same folders
+    DIR = DIR.parent
 LOCAL = DIR / "local"
 MAX_COLS, TABLE_COLS = 78, 73
 MAX_LINES = {"keys": 40, "ref": 40, "conv": 40, "Rules": 200}
@@ -188,6 +192,11 @@ def check_catalog():
 
 
 if __name__ == "__main__":
+    own_check = LOCAL / "check.py"
+    if own_check.is_file() and "--repo" not in sys.argv and Path(__file__).resolve() != own_check.resolve():
+        print("check: local/check.py (--repo for the repo's check)", file=sys.stderr)
+        runpy.run_path(str(own_check), run_name="__main__")
+        sys.exit(0)
     args = [a for a in sys.argv[1:] if a != "--repo"]
     own = own_rules()
     if OWN_RULES.is_file() and "--repo" not in sys.argv:
