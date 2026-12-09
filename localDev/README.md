@@ -9,7 +9,7 @@ These are templates for people who write their own sheets without an AI agent. A
 | `template.conv` | `<topic>conv` | knowledge: concepts and errors to recognize |
 | `template.Rules` | `<topic>Rules` | everything about the topic; every topic has one |
 
-The templates have a dot in their names, so they never become aliases and `check.py` skips them.
+The templates have a dot in their names, so they never become aliases. `check.py` checks them on every full run, with the repo's rules, so they always match `convRules.md`.
 
 ## Steps
 
@@ -40,3 +40,27 @@ The templates have a dot in their names, so they never become aliases and `check
 6. **Use it:** open a new terminal, then `mytoolref`, `refs`, `refs mytoolref`.
 
 To send a sheet to the repo, open a pull request with the sheet(s) and the catalog row. Sheets go into both branches, each in its language (`AGENTS.md` §1); if you can write only one, say so in the pull request.
+
+## Your own rules
+
+To write your sheets in another format, make your own rules: copy `convRules.md` to `localDev/convRules.md` and change the copy.
+
+- Git ignores the copy, so `git pull` never touches it, and it holds only on your machine, like the sheets of `local/`.
+- On your machine it replaces `convRules.md`, for you and for any agent (`AGENTS.md` says so).
+- `check.py` reads the numbers and words it checks from a `check` block in the copy, in JSON. Write only what you change:
+
+  ````markdown
+  ```check
+  {"MAX_COLS": 100, "TABLE_COLS": 95, "MAX_LINES": {"Rules": 300}}
+  ```
+  ````
+
+  The keys are `MAX_COLS` (line width), `TABLE_COLS` (table width), `MAX_LINES` (per kind: `keys`, `ref`, `conv`, `Rules`) and `WORDS` (the words of line 1 and the link line, as in `check.py`). Another key, or JSON that does not parse, stops `check.py` with a message.
+- While the copy exists, `check.py` prints `rules: localDev/convRules.md` on every run, so you always know which rules it uses.
+
+Watch for these:
+
+- Your rules apply to every sheet on your machine, the repo's sheets too: rules stricter than the repo's report errors in them.
+- A sheet you send to the repo must pass the repo's rules: `python3 ~/.convTools/check.py --repo`.
+- The templates always follow the repo's rules (tables 73 columns wide). With other widths, change your copy of the template after you copy it.
+- The shape of a catalog row (`convRules.md` §8) cannot change: `refs` reads it.

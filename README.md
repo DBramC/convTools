@@ -100,7 +100,7 @@ rm -rf ~/.convTools          # deletes the sheets, and the backups inside it
 
 Put them in `~/.convTools/local/`, which git ignores: they become aliases like the others, a sheet there takes precedence over a repo sheet with the same name, and `git pull` never touches them. Rows in `local/refs` are added to the catalog.
 
-To write a sheet by hand, start from the templates in [`localDev/`](localDev): one per kind, with the steps in its README.
+To write a sheet by hand, start from the templates in [`localDev/`](localDev): one per kind, with the steps in its README. Your own format rules go in `localDev/convRules.md`, which git ignores: on your machine it replaces `convRules.md`.
 
 ## Contributing
 
