@@ -102,6 +102,29 @@ To give your own sheets another look (other widths, other sections, other words)
 
 The repo's sheets keep the repo's look and rules. To an agent, one sentence is enough, e.g. "make my sheets 100 columns wide, with a Security section in every Rules": its instructions (`AGENTS.md` §9) give it these steps.
 
+## Example: your own `kubectlref`
+
+**Only the content changes** (other commands, your aliases), the look stays: no rules, templates or check are needed.
+
+```bash
+cp ~/.convTools/ref/kubectlref ~/.convTools/local/kubectlref     # then change it
+python3 ~/.convTools/check.py                                      # OK
+```
+
+From now on `kubectlref`, `refs kubectlref` and `check.py` use yours; `git pull` never touches it. To an agent: "make me my own kubectlref with …". Your copy still links to the repo's `kubectlRules`, which is allowed: a sheet of `local/` may point to the repo's sheets.
+
+**The look changes too** (e.g. 100 columns wide): follow [Changing how your sheets look](#changing-how-your-sheets-look), only the steps you need:
+
+| Step | When |
+|---|---|
+| `local/convRules.md` | always: it says what the new look is |
+| its `check` block, e.g. `{"MAX_COLS": 100, "TABLE_COLS": 95}` | when numbers or words change |
+| `local/templates/ref` | when more `ref` sheets will get this look; for one sheet it is a help, not a must |
+| `local/check.py` | rarely: only for a rule that is not a number or a word, e.g. "every `ref` has a row for namespaces" |
+| the new `local/kubectlref` | always, last; `check.py` must print `OK` |
+
+To an agent: "make my kubectlref 100 columns wide, with …". Its instructions give it these steps.
+
 ## Your own check
 
 The `check` block changes numbers and words. To check anything else (a section every `Rules` must have, a word that must never appear), make your own `check.py`:
