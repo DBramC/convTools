@@ -79,3 +79,20 @@ cp ~/.convTools/check.py ~/.convTools/local/check.py
 - Το `python3 ~/.convTools/check.py --repo` τρέχει τον έλεγχο του repo με τους κανόνες του repo: χρησιμοποίησέ το πριν στείλεις οτιδήποτε στο repo.
 - Το αντίγραφό σου δεν αλλάζει όταν αλλάζει το `check.py` του repo. Μετά από `git pull`, σύγκρινέ τα: `diff ~/.convTools/check.py ~/.convTools/local/check.py`.
 - Το αντίγραφό σου ελέγχει και τα templates, με τους δικούς του αριθμούς: αν αλλάξεις τα πλάτη, θα τα αναφέρει.
+
+## Δικά σου templates και οδηγίες
+
+**Templates.** Τα templates εδώ είναι του repo. Για να ξεκινάς τα δικά σου sheets από δικά σου templates, βάλε τα στο `local/templates/`, ένα αρχείο για κάθε είδος, με το όνομα του είδους:
+
+```bash
+mkdir -p ~/.convTools/local/templates
+cp ~/.convTools/localDev/template.ref ~/.convTools/local/templates/ref    # μετά άλλαξέ το
+```
+
+- Ένας agent ξεκινά ένα προσωπικό sheet από το `local/templates/<kind>` όταν υπάρχει, αλλιώς από το `localDev/`. Ένα sheet για το repo ξεκινά πάντα από το `localDev/`.
+- Το `check.py` ελέγχει τα templates σου με τους κανόνες που ισχύουν: τους δικούς σου στο `local/convRules.md`, αν υπάρχουν. Ένα αρχείο εκεί με άλλο όνομα είναι λάθος.
+- Ένας φάκελος μέσα στο `local/` δεν γίνεται ποτέ alias.
+
+**Οδηγίες για agents.** Για να δώσεις στους agents δικές σου οδηγίες, γράψε το `local/AGENTS.md` (ξεκίνα από αντίγραφο του `AGENTS.md`). Το `AGENTS.md` του repo λέει στους agents να ακολουθούν το δικό σου στη θέση του, εκτός από τρεις κανόνες που προστατεύουν το repo: τίποτα από το `local/` δεν μπαίνει στο repo, ό,τι πάει στο repo περνά το `check.py --repo`, και το framework (aliases, κατάλογος, scripts εγκατάστασης) μένει όπως είναι.
+
+**Το framework.** Τα aliases, ο κατάλογος και τα scripts εγκατάστασης δεν αντικαθίστανται από το `local/`: αυτά κάνουν τα sheets να δουλεύουν παντού με τον ίδιο τρόπο. Για να τα αλλάξεις, κάνε fork το repo.

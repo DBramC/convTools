@@ -100,7 +100,18 @@ rm -rf ~/.convTools          # σβήνει τα sheets, μαζί με τα αν
 
 Βάλε τα δικά σου sheets στο `~/.convTools/local/`, τον οποίο αγνοεί το git: γίνονται aliases όπως τα υπόλοιπα, αν έχουν το ίδιο όνομα με ένα sheet του repo προτιμώνται αυτά, και το `git pull` δεν τα αγγίζει ποτέ. Οι γραμμές του `local/refs` προστίθενται στον κατάλογο.
 
-Για να γράψεις ένα sheet χωρίς agent, ξεκίνα από τα templates στο [`localDev/`](localDev): ένα για κάθε είδος, με τα βήματα στο README του φακέλου. Τους δικούς σου κανόνες μορφής τους βάζεις στο `local/convRules.md`, που το αγνοεί το git: στο μηχάνημά σου αντικαθιστά το `convRules.md`. Το δικό σου `local/check.py`, αντίγραφο του `check.py`, τρέχει αντί για του repo.
+Για να γράψεις ένα sheet χωρίς agent, ξεκίνα από τα templates στο [`localDev/`](localDev): ένα για κάθε είδος, με τα βήματα στο README του φακέλου.
+
+Το `local/` μπορεί να έχει και δικές σου εκδόσεις των αρχείων γύρω από τα sheets. Στο μηχάνημά σου η καθεμία παίρνει τη θέση του αρχείου του repo, και αν τη σβήσεις επιστρέφει αυτό του repo:
+
+| Στο `local/` | Παίρνει τη θέση του |
+|---|---|
+| `convRules.md` | τους κανόνες μορφής |
+| `check.py` | τον έλεγχο (το `check.py --repo` τρέχει του repo) |
+| `AGENTS.md` | τις οδηγίες για τους agents |
+| `templates/ref`, `templates/Rules`, `templates/keys`, `templates/conv` | τα templates του `localDev/`, για τα δικά σου sheets |
+
+Το framework μένει ίδιο: τα aliases (`convtools.zsh`, `convtools.bash`), ο κατάλογος (`catalog.awk`) και τα scripts εγκατάστασης. Για να αλλάξεις αυτά, κάνε fork το repo. Οι λεπτομέρειες είναι στο [`localDev/README.md`](localDev/README.md).
 
 ## Συνεισφορά
 
