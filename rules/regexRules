@@ -1,5 +1,5 @@
 REGEX · όλα
-Γνώση: regexconv | Δες και: bashRules
+Γνώση: regexconv | Δες και: bashRules, posixRules
 
 1. Βασικά
 ═════════
@@ -51,6 +51,9 @@ REGEX · όλα
 │ \b           │ \b (GNU)     │ όριο λέξης: \bcat\b όχι στο category    │
 │              │ [[:upper:]]  │ κεφαλαίο                                │
 └──────────────┴──────────────┴─────────────────────────────────────────┘
+
+  Οι POSIX δουλεύουν σε grep, grep -E, sed, awk, tr, bash και globs.
+  Και οι 12, πού δουλεύουν, τα λάθη:  posixconv | posixRules
 
 4. Ομάδες
 ═════════

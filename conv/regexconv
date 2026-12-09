@@ -1,6 +1,6 @@
 REGEX · ό,τι πρέπει να ξέρεις
 
-  Όλα: regexRules | Δες και: bashref
+  Όλα: regexRules | Δες και: bashref, posixconv
   Μοτίβα για κείμενο: grep, sed, awk, logs, validation.
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
@@ -24,4 +24,6 @@ REGEX · ό,τι πρέπει να ξέρεις
   sed -E 's/v([0-9]+)/version \1/' f        αντικατάσταση με ομάδα
   [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]   έλεγχος στο bash
 
+  Οι κλάσεις POSIX [[:digit:]] [[:alpha:]] [[:space:]] δουλεύουν σε
+  grep -E, sed, awk, tr και bash. Όλες:  posixconv | posixRules
   Πάντα -E (grep, sed) και μονά εισαγωγικά.  Δοκιμή:  regex101.com

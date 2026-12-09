@@ -41,5 +41,6 @@ REFS · κατάλογος                               ~/.convTools | AGENTS.m
   db        │            conv  │ βάσεις: SQL, psql, backups
   cron      │            conv  │ cron, systemd timers
   regex     │            conv  │ μοτίβα σε grep, sed, bash
+  posix     │            conv  │ κλάσεις χαρακτήρων: [[:alnum:]] κ.ά.
   ──────────┴──────────────────┴─────────────────────────────────────────
   → γνώση (conv) για αυτά και άλλα θέματα:  refs conv
