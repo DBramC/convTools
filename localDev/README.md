@@ -11,10 +11,35 @@ These are templates for people who write their own sheets without an AI agent. A
 
 The templates have a dot in their names, so they never become aliases. `check.py` checks them on every full run, with the repo's rules, so they always match `convRules.md`.
 
+## `localDev/` and `local/`
+
+**`localDev/` is part of the repo.** It is on GitHub and in every clone, and `git pull` updates it. The templates are in the branch's language (`TOPIC · commands` on `main`, `ΘΕΜΑ · εντολές` on `greek`). When a rule of `convRules.md` changes, the templates change with it, in both branches. Nothing personal goes here: it is the same for everyone.
+
+**`local/` is never on GitHub.** `.gitignore` lists it, so git does not see it: `git status` does not show it, `git pull` never touches it, and nothing in it reaches the repo (never `git add -f` a file of it). To keep it safe and take it to other machines, keep a copy elsewhere, e.g. in your dotfiles.
+
+**What `local/` can hold.** Each file takes the place of the repo's on your machine only; delete it and the repo's comes back:
+
+| In `local/` | Takes the place of | More |
+|---|---|---|
+| `<topic><kind>` | the repo's sheet with that name | [Steps](#steps) |
+| `refs` | adds your rows to the catalog | [Steps](#steps) |
+| `convRules.md` | `convRules.md` | [Your own rules](#your-own-rules) |
+| `check.py` | `check.py` (`--repo` runs the repo's) | [Your own check](#your-own-check) |
+| `AGENTS.md` | the instructions for agents | [below](#your-own-templates-and-instructions) |
+| `templates/<kind>` | `localDev/template.<kind>`, for your own sheets | [below](#your-own-templates-and-instructions) |
+
+**The framework stays.** The aliases (`convtools.zsh`, `convtools.bash`), the catalog (`catalog.awk`) and the install scripts (`install.sh`, `uninstall.sh`) cannot be replaced from `local/`: they make the sheets work the same everywhere. To change them, fork the repo.
+
+**Which template a sheet starts from:**
+
+1. A sheet for the repo: always `localDev/template.<kind>`.
+2. Your own sheet, and you have `local/templates/<kind>`: yours.
+3. Your own sheet otherwise: `localDev/template.<kind>`.
+
 ## Steps
 
 1. **Choose a topic and the kinds.** The topic is lowercase letters and digits (`docker`, `k8s`). Check that it is not a command already: `type <topic>`.
-2. **Copy the templates.** Your own sheets go in `local/`, which git ignores. A sheet for the repo goes in the folder of its kind.
+2. **Copy the templates** (yours from `local/templates/` if you made them). Your own sheets go in `local/`, which git ignores. A sheet for the repo goes in the folder of its kind.
 
    ```bash
    cd ~/.convTools
@@ -91,8 +116,10 @@ cp ~/.convTools/localDev/template.ref ~/.convTools/local/templates/ref    # then
 
 - An agent starts a personal sheet from `local/templates/<kind>` when it exists, and from `localDev/` otherwise. A sheet for the repo always starts from `localDev/`.
 - `check.py` checks your templates with the rules in use: your own `local/convRules.md` if you have one. A file there with another name is an error.
+- A kind you did not copy keeps the repo's template.
 - A folder in `local/` never becomes an alias.
+- After `git pull` the repo's templates may change; yours do not. To see what changed: `diff ~/.convTools/localDev/template.ref ~/.convTools/local/templates/ref`.
 
 **Instructions for agents.** To give agents instructions of your own, write `local/AGENTS.md` (start from a copy of `AGENTS.md`). The repo's `AGENTS.md` tells agents to follow yours in its place, apart from three rules that protect the repo: nothing from `local/` goes into the repo, anything for the repo passes `check.py --repo`, and the framework (aliases, catalog, install scripts) stays as it is.
 
-**The framework.** The aliases, the catalog and the install scripts cannot be replaced from `local/`: they are what makes the sheets work the same everywhere. To change them, fork the repo.
+The framework (aliases, catalog, install scripts) cannot be replaced from `local/`: see [`localDev/` and `local/`](#localdev-and-local).
