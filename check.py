@@ -9,7 +9,8 @@
 A full check also checks the templates in localDev/, always with the repo's rules: they must stay in line.
 local/convRules.md, if it exists, holds the user's own rules (git ignores local/); a ```check block in it
 (JSON) changes MAX_COLS, TABLE_COLS, MAX_LINES or WORDS below. local/check.py, if it exists, runs in place
-of this file: start it as a copy of this one (it works from local/ as is). See localDev/README.md.
+of this file: start it as a copy of this one (it works from local/ as is). Templates of the user's own,
+local/templates/<kind>, are checked with the rules in use. See localDev/README.md.
 
 Only for writing sheets: the aliases and refs do not need Python.
 """
@@ -96,7 +97,7 @@ def check_links(f, n, line, w):
         seen = order.index(m[1])
         for target in m[2].split(", "):
             names[target] = m[1]
-            if f.parent.name == "localDev" and PLACEHOLDER.fullmatch(target):
+            if f.parent in (DIR / "localDev", LOCAL / "templates") and PLACEHOLDER.fullmatch(target):
                 continue
             k = kind_of(target)
             if not path(target).is_file():
@@ -219,6 +220,14 @@ if __name__ == "__main__":
             else:
                 check(t, t.suffix[1:])
     use(own)
+    if not args:
+        # the user's own templates follow the rules in use, their own if they have them
+        own_t = LOCAL / "templates"
+        for t in sorted(own_t.iterdir()) if own_t.is_dir() else []:
+            if t.name not in KINDS:
+                err(t, 1, f"a template in local/templates/ is named after its kind: {', '.join(KINDS)}")
+            else:
+                check(t, t.name)
     for f in targets:
         if f.parent != LOCAL and f != repo_path(f.name):
             err(f, 1, f"a {kind_of(f.name) or 'file without a kind'} goes in "

@@ -79,3 +79,20 @@ cp ~/.convTools/check.py ~/.convTools/local/check.py
 - `python3 ~/.convTools/check.py --repo` runs the repo's check with the repo's rules: use it before you send anything to the repo.
 - Your copy does not change when the repo's `check.py` does. After `git pull`, compare them: `diff ~/.convTools/check.py ~/.convTools/local/check.py`.
 - Your copy checks the templates too, with its own numbers: if you change the widths, it reports them.
+
+## Your own templates and instructions
+
+**Templates.** The templates here are the repo's. To start your own sheets from templates of your own, put them in `local/templates/`, one file per kind, named after the kind:
+
+```bash
+mkdir -p ~/.convTools/local/templates
+cp ~/.convTools/localDev/template.ref ~/.convTools/local/templates/ref    # then change it
+```
+
+- An agent starts a personal sheet from `local/templates/<kind>` when it exists, and from `localDev/` otherwise. A sheet for the repo always starts from `localDev/`.
+- `check.py` checks your templates with the rules in use: your own `local/convRules.md` if you have one. A file there with another name is an error.
+- A folder in `local/` never becomes an alias.
+
+**Instructions for agents.** To give agents instructions of your own, write `local/AGENTS.md` (start from a copy of `AGENTS.md`). The repo's `AGENTS.md` tells agents to follow yours in its place, apart from three rules that protect the repo: nothing from `local/` goes into the repo, anything for the repo passes `check.py --repo`, and the framework (aliases, catalog, install scripts) stays as it is.
+
+**The framework.** The aliases, the catalog and the install scripts cannot be replaced from `local/`: they are what makes the sheets work the same everywhere. To change them, fork the repo.
