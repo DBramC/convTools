@@ -4,10 +4,10 @@
 
     python3 ~/.convTools/check.py            every sheet (keys/ ref/ conv/ rules/ local/) and the catalog
     python3 ~/.convTools/check.py dockerref  one sheet (local/ first, like the alias)
-    python3 ~/.convTools/check.py --repo     with the repo's rules, even if localDev/convRules.md exists
+    python3 ~/.convTools/check.py --repo     with the repo's rules, even if local/convRules.md exists
 
 A full check also checks the templates in localDev/, always with the repo's rules: they must stay in line.
-localDev/convRules.md, if it exists, holds the user's own rules (git ignores it); a ```check block in it
+local/convRules.md, if it exists, holds the user's own rules (git ignores local/); a ```check block in it
 (JSON) changes MAX_COLS, TABLE_COLS, MAX_LINES or WORDS below. See localDev/README.md.
 
 Only for writing sheets: the aliases and refs do not need Python.
@@ -33,23 +33,23 @@ WORDS = [
      "see": "Δες και", "more": "Περισσότερα"},
 ]
 REPO_RULES = {"MAX_COLS": MAX_COLS, "TABLE_COLS": TABLE_COLS, "MAX_LINES": MAX_LINES, "WORDS": WORDS}
-OWN_RULES = DIR / "localDev" / "convRules.md"
+OWN_RULES = LOCAL / "convRules.md"
 # the placeholders of the templates: they name no real sheet
 PLACEHOLDER = re.compile(r"(topic|other)(keys|ref|conv|Rules)")
 errors = []
 
 
 def own_rules():
-    """The ```check block of localDev/convRules.md, checked: only the keys of REPO_RULES."""
+    """The ```check block of local/convRules.md, checked: only the keys of REPO_RULES."""
     if "--repo" in sys.argv or not OWN_RULES.is_file():
         return {}
     m = re.search(r"^```check\n(.*?)^```", OWN_RULES.read_text(), re.M | re.S)
     try:
         own = json.loads(m[1]) if m else {}
     except json.JSONDecodeError as e:
-        sys.exit(f"localDev/convRules.md: the ```check block is not valid JSON: {e}")
+        sys.exit(f"local/convRules.md: the ```check block is not valid JSON: {e}")
     if not isinstance(own, dict) or set(own) - set(REPO_RULES):
-        sys.exit(f"localDev/convRules.md: the ```check block takes only {', '.join(REPO_RULES)}")
+        sys.exit(f"local/convRules.md: the ```check block takes only {', '.join(REPO_RULES)}")
     if "MAX_LINES" in own:
         own["MAX_LINES"] = {**MAX_LINES, **own["MAX_LINES"]}
     return own
@@ -191,7 +191,7 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if a != "--repo"]
     own = own_rules()
     if OWN_RULES.is_file() and "--repo" not in sys.argv:
-        print("rules: localDev/convRules.md (--repo for the repo's rules)", file=sys.stderr)
+        print("rules: local/convRules.md (--repo for the repo's rules)", file=sys.stderr)
     if args:
         targets = [path(a) for a in args]
     else:

@@ -43,9 +43,9 @@ To send a sheet to the repo, open a pull request with the sheet(s) and the catal
 
 ## Your own rules
 
-To write your sheets in another format, make your own rules: copy `convRules.md` to `localDev/convRules.md` and change the copy.
+To write your sheets in another format, make your own rules: copy `convRules.md` to `local/convRules.md` and change the copy.
 
-- Git ignores the copy, so `git pull` never touches it, and it holds only on your machine, like the sheets of `local/`.
+- The copy is in `local/` with your own sheets: git ignores it, `git pull` never touches it, and it holds only on your machine. If you keep `local/` elsewhere (e.g. in your dotfiles), it goes with it.
 - On your machine it replaces `convRules.md`, for you and for any agent (`AGENTS.md` says so).
 - `check.py` reads the numbers and words it checks from a `check` block in the copy, in JSON. Write only what you change:
 
@@ -56,7 +56,7 @@ To write your sheets in another format, make your own rules: copy `convRules.md`
   ````
 
   The keys are `MAX_COLS` (line width), `TABLE_COLS` (table width), `MAX_LINES` (per kind: `keys`, `ref`, `conv`, `Rules`) and `WORDS` (the words of line 1 and the link line, as in `check.py`). Another key, or JSON that does not parse, stops `check.py` with a message.
-- While the copy exists, `check.py` prints `rules: localDev/convRules.md` on every run, so you always know which rules it uses.
+- While the copy exists, `check.py` prints `rules: local/convRules.md` on every run, so you always know which rules it uses.
 
 Watch for these:
 
