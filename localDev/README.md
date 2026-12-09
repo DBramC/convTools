@@ -64,3 +64,18 @@ Watch for these:
 - A sheet you send to the repo must pass the repo's rules: `python3 ~/.convTools/check.py --repo`.
 - The templates always follow the repo's rules (tables 73 columns wide). With other widths, change your copy of the template after you copy it.
 - The shape of a catalog row (`convRules.md` §8) cannot change: `refs` reads it.
+
+## Your own check
+
+The `check` block changes numbers and words. To check anything else (a section every `Rules` must have, a word that must never appear), make your own `check.py`:
+
+```bash
+cp ~/.convTools/check.py ~/.convTools/local/check.py
+```
+
+- `python3 ~/.convTools/check.py` then runs `local/check.py` in place of the repo's, with the same arguments and exit code, and prints `check: local/check.py` first.
+- The copy works from `local/` as it is: it checks the same folders as the original. Add your checks to `check()` with `err(f, line, "message")`.
+- It is in `local/`, so git ignores it, and if you keep `local/` in your dotfiles it goes with them.
+- `python3 ~/.convTools/check.py --repo` runs the repo's check with the repo's rules: use it before you send anything to the repo.
+- Your copy does not change when the repo's `check.py` does. After `git pull`, compare them: `diff ~/.convTools/check.py ~/.convTools/local/check.py`.
+- Your copy checks the templates too, with its own numbers: if you change the widths, it reports them.
