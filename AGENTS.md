@@ -20,7 +20,7 @@ refs gitref helmref   several in one window, as pages: :n next, :p previous
 
 Read this whole file, and `convRules.md`, before you change or add anything. **`convRules.md` is the format: names, the layout of each kind, the words, tables, the catalog.** Every sheet you write follows it, and `python3 ~/.convTools/check.py` must print `OK` when you finish.
 
-**The user's own rules.** If `local/convRules.md` exists, it is the user's own version of `convRules.md`. It is in `local/` with the personal sheets, so git ignores it and it holds only on this machine. Here it replaces `convRules.md` and `<language>convRules.md`: read it instead, and tell the user that you follow it. `check.py` follows it too, and says so (`rules: local/convRules.md`). In the same way, if `local/check.py` exists, `python3 ~/.convTools/check.py` runs it in place of the repo's check, and says so (`check: local/check.py`). Two limits keep them from breaking the repo:
+**The user's own rules.** If `local/convRules.md` exists, it is the user's own version of `convRules.md`. It is in `local/` with the personal sheets, so git ignores it and it holds only on this machine. Here it replaces `convRules.md` and `<language>convRules.md` **for the sheets and templates of `local/`**: read it for those, and tell the user that you follow it. The repo's sheets and templates always follow `convRules.md`. `check.py` does the same, and says so (`rules: local/convRules.md`). In the same way, if `local/check.py` exists, `python3 ~/.convTools/check.py` runs it in place of the repo's check, and says so (`check: local/check.py`). Two limits keep them from breaking the repo:
 - A sheet or template that goes into the repo is shared with everyone, so it must also pass the repo's check and rules: `python3 ~/.convTools/check.py --repo` before every commit to convTools.
 - Never commit `local/convRules.md` or `local/check.py`, and change them only when the user asks.
 - A change to the repo's `check.py` goes into the repo's file, never into `local/check.py`.
@@ -264,6 +264,17 @@ localDev/
 
 Then, whichever it is: replace `TOPIC` (`ΘΕΜΑ`), `topic`, `other…` and every `<…>`; keep in the link lines only sheets that exist; expand a `Rules` to the sections its topic needs; add the catalog row; run `check.py` (§6).
 
+**When the user wants their sheets to look different.** Follow these steps in this order, so the rules, the templates and the sheets always agree:
+
+1. **Agree on the change.** Ask what should look different (widths, the length of a kind, the sections of a `Rules`, the words of line 1 and the link line, a new part every sheet must have) and say what it will change.
+2. **Change the rules.** Copy `convRules.md` to `local/convRules.md` if it does not exist (on a language branch, start from `<language>convRules.md`), and write the change there. Numbers and words also go into its `check` block (`localDev/README.md`), so `check.py` checks them. A rule that is not a number or a word is checked only if the user wants their own `local/check.py`: ask.
+3. **Make the templates.** For every kind the change touches, copy `localDev/template.<kind>` to `local/templates/<kind>` (or change the one there) and reshape it to the new rules.
+4. **Check them.** `python3 ~/.convTools/check.py` checks `local/templates/` and the sheets of `local/` with the new rules: it must print `OK`. Fix the rules or the templates until it does.
+5. **Write the new content** from `local/templates/<kind>`, into `local/` (§6). Run `check.py` again.
+6. **The sheets already in `local/`.** `check.py` lists the ones that no longer match. Offer to bring them in line; do not change them unasked.
+
+The repo's sheets and templates do not change: they keep the repo's rules. A personal sheet that the user later wants in the repo must pass `check.py --repo`, so it may need the repo's layout again.
+
 **When the user wants templates of their own:**
 
 ```bash
@@ -272,6 +283,6 @@ cp ~/.convTools/localDev/template.ref ~/.convTools/local/templates/ref     # one
 ```
 
 - The file is named after its kind only: `ref`, `Rules`, `keys`, `conv`. Another name is an error in `check.py`.
-- Change it as the user asks. It follows the rules in use: `local/convRules.md` if it exists, otherwise `convRules.md`. `check.py` checks it with those.
+- Change it as the user asks. It follows `local/convRules.md` if it exists, otherwise `convRules.md`. `check.py` checks it with those.
 - A kind they did not copy keeps the repo's template.
 - After `git pull`, the repo's templates may change; theirs do not. If the user wants the changes, show them with `diff ~/.convTools/localDev/template.ref ~/.convTools/local/templates/ref`.

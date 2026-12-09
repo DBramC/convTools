@@ -8,9 +8,10 @@
 
 A full check also checks the templates in localDev/, always with the repo's rules: they must stay in line.
 local/convRules.md, if it exists, holds the user's own rules (git ignores local/); a ```check block in it
-(JSON) changes MAX_COLS, TABLE_COLS, MAX_LINES or WORDS below. local/check.py, if it exists, runs in place
+(JSON) changes MAX_COLS, TABLE_COLS, MAX_LINES or WORDS below, for the sheets and templates of local/ only:
+the repo's sheets and templates always follow the repo's rules. local/check.py, if it exists, runs in place
 of this file: start it as a copy of this one (it works from local/ as is). Templates of the user's own,
-local/templates/<kind>, are checked with the rules in use. See localDev/README.md.
+local/templates/<kind>, are checked with the user's rules. See localDev/README.md.
 
 Only for writing sheets: the aliases and refs do not need Python.
 """
@@ -221,7 +222,7 @@ if __name__ == "__main__":
                 check(t, t.suffix[1:])
     use(own)
     if not args:
-        # the user's own templates follow the rules in use, their own if they have them
+        # the user's own templates follow the user's own rules, if they have them
         own_t = LOCAL / "templates"
         for t in sorted(own_t.iterdir()) if own_t.is_dir() else []:
             if t.name not in KINDS:
@@ -229,6 +230,7 @@ if __name__ == "__main__":
             else:
                 check(t, t.name)
     for f in targets:
+        use(own if f.parent == LOCAL else {})  # the repo's sheets always follow the repo's rules
         if f.parent != LOCAL and f != repo_path(f.name):
             err(f, 1, f"a {kind_of(f.name) or 'file without a kind'} goes in "
                       f"{repo_path(f.name).parent.relative_to(DIR)}/")
