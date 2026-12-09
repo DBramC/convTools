@@ -14,7 +14,7 @@ refs gitref helmref   several in one window, as pages: :n next, :p previous
 
 Read this whole file, and `convRules.md`, before you change or add anything. **`convRules.md` is the format: names, the layout of each kind, the words, tables, the catalog.** Every sheet you write follows it, and `python3 ~/.convTools/check.py` must print `OK` when you finish.
 
-**The user's own rules.** If `local/convRules.md` exists, it is the user's own version of `convRules.md`. Git ignores it, and like the sheets of `local/` it holds only on this machine. Here it replaces `convRules.md` and `<language>convRules.md`: read it instead, and tell the user that you follow it. `check.py` follows it too, and says so (`rules: local/convRules.md`). Two limits keep it from breaking the repo:
+**The user's own rules.** If `local/convRules.md` exists, it is the user's own version of `convRules.md`. It is in `local/` with the personal sheets, so git ignores it and it holds only on this machine. Here it replaces `convRules.md` and `<language>convRules.md`: read it instead, and tell the user that you follow it. `check.py` follows it too, and says so (`rules: local/convRules.md`). Two limits keep it from breaking the repo:
 - A sheet that goes into the repo is shared with everyone, so it must also pass the repo's rules: `python3 ~/.convTools/check.py --repo` before every commit to convTools.
 - Never commit `local/convRules.md`, and change it only when the user asks.
 
@@ -204,8 +204,8 @@ The root holds only these: the sheets are in `keys/`, `ref/`, `conv/`, `rules/` 
 | `check.py` | checks sheets and catalog against `convRules.md`. Needs Python 3, only to write sheets |
 | `<language>convRules.md` | `convRules.md` translated, only on that language's branch (`greekconvRules.md` on `greek`, §1) |
 | `localDev/` | a template per kind (`template.ref` …), the start of every new sheet (§6), and `README.md`: how to write a sheet by hand, without an agent. In the branch's language |
-| `local/convRules.md` | the user's own rules, if they made one: on this machine they replace `convRules.md`. Outside git |
+| `local/convRules.md` | the user's own rules, if they made one: on this machine they replace `convRules.md`. Outside git, with `local/` |
 | `keys/`, `ref/`, `conv/`, `rules/` | the sheets, one folder per kind (`rules/` holds the `Rules` sheets) |
-| `.gitignore` | keeps `local/`, `backup/` and `local/convRules.md` out of the repo |
+| `.gitignore` | keeps `local/` and `backup/` out of the repo |
 | `backup/` | copies of the rc from before install.sh and uninstall.sh changed it, outside git |
 | `local/` | the personal sheets and `local/refs` (§4), outside git |

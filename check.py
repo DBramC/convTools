@@ -7,7 +7,7 @@
     python3 ~/.convTools/check.py --repo     with the repo's rules, even if local/convRules.md exists
 
 A full check also checks the templates in localDev/, always with the repo's rules: they must stay in line.
-local/convRules.md, if it exists, holds the user's own rules (git ignores it); a ```check block in it
+local/convRules.md, if it exists, holds the user's own rules (git ignores local/); a ```check block in it
 (JSON) changes MAX_COLS, TABLE_COLS, MAX_LINES or WORDS below. See localDev/README.md.
 
 Only for writing sheets: the aliases and refs do not need Python.
@@ -33,7 +33,7 @@ WORDS = [
      "see": "Δες και", "more": "Περισσότερα"},
 ]
 REPO_RULES = {"MAX_COLS": MAX_COLS, "TABLE_COLS": TABLE_COLS, "MAX_LINES": MAX_LINES, "WORDS": WORDS}
-OWN_RULES = DIR / "localDev" / "convRules.md"
+OWN_RULES = LOCAL / "convRules.md"
 # the placeholders of the templates: they name no real sheet
 PLACEHOLDER = re.compile(r"(topic|other)(keys|ref|conv|Rules)")
 errors = []
