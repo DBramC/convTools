@@ -85,10 +85,22 @@ To write your sheets in another format, make your own rules: copy `convRules.md`
 
 Watch for these:
 
-- Your rules apply to every sheet on your machine, the repo's sheets too: rules stricter than the repo's report errors in them.
+- Your rules apply to the sheets and templates of `local/`. The repo's sheets and templates keep the repo's rules, so your rules never report errors in them.
 - A sheet you send to the repo must pass the repo's rules: `python3 ~/.convTools/check.py --repo`.
-- The templates always follow the repo's rules (tables 73 columns wide). With other widths, change your copy of the template after you copy it.
+- The templates of `localDev/` keep the repo's rules (tables 73 columns wide). With other widths, make your own in `local/templates/` ([below](#changing-how-your-sheets-look)).
 - The shape of a catalog row (`convRules.md` §8) cannot change: `refs` reads it.
+
+## Changing how your sheets look
+
+To give your own sheets another look (other widths, other sections, other words), do it in this order, by hand or by asking your agent:
+
+1. **Rules:** copy `convRules.md` to `local/convRules.md` and write the change there, with the numbers and words in its `check` block ([Your own rules](#your-own-rules)).
+2. **Templates:** copy the templates of the kinds you change to `local/templates/<kind>` and reshape them to your rules ([Your own templates](#your-own-templates-and-instructions)).
+3. **Check:** `python3 ~/.convTools/check.py` checks your templates and the sheets of `local/` with your rules. It must print `OK`.
+4. **Content:** write your new sheets from `local/templates/`, as in [Steps](#steps).
+5. **Older sheets:** the ones in `local/` that no longer match are listed by `check.py`; bring them in line when you like.
+
+The repo's sheets keep the repo's look and rules. To an agent, one sentence is enough, e.g. "make my sheets 100 columns wide, with a Security section in every Rules": its instructions (`AGENTS.md` §9) give it these steps.
 
 ## Your own check
 
