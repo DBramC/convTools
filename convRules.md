@@ -11,11 +11,13 @@ python3 ~/.convTools/check.py dockerref  # one sheet
 
 It must print `OK`. The rest (what goes in a sheet, the style) is for the writer.
 
-Templates of every kind, and the steps to write a sheet by hand, are in `localDev/`.
+Templates of every kind, and the steps to write a sheet by hand, are in `localDev/`. `check.py` checks the templates too, with the repo's rules, so **a change to a rule is also a change to the templates**, in both branches.
 
 This file is the source. A language branch also has it translated as `<language>convRules.md` (`greekconvRules.md` on `greek`): it says the same, with examples in that language.
 
-**Want a different format?** Change this file (and its translations), then the same numbers or words in `check.py` (`MAX_COLS`, `TABLE_COLS`, `MAX_LINES`, `WORDS`), then bring the sheets in line until `check.py` prints `OK` again.
+**Want a different format?** Change this file (and its translations), then the same numbers or words in `check.py` (`MAX_COLS`, `TABLE_COLS`, `MAX_LINES`, `WORDS`), then bring the sheets and the templates in line until `check.py` prints `OK` again.
+
+**Rules only for you?** Copy this file to `localDev/convRules.md` and change the copy. Git ignores it, and on your machine it replaces this file, for you and for agents. The numbers and words that `check.py` checks change in a ```` ```check ```` block in the copy (`localDev/README.md`). A sheet you send to the repo must still pass the repo's rules: `python3 check.py --repo`.
 
 ## 1. Names
 
