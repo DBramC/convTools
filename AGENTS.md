@@ -1,5 +1,11 @@
 # convTools: instructions for agents
 
+**The user's own instructions first.** If `~/.convTools/local/AGENTS.md` exists, the user wrote their own instructions for agents: read it and follow it in place of this file. Three rules hold even then, because they protect the repo and the framework:
+
+1. Nothing from `local/` is ever committed to the convTools repo.
+2. Anything that goes into the repo passes `python3 ~/.convTools/check.py --repo` first.
+3. `local/` cannot replace the framework: the aliases (`convtools.zsh`, `convtools.bash`), the catalog (`catalog.awk`) and the rc block (`install.sh`, `uninstall.sh`). To change those, the user forks the repo.
+
 `~/.convTools` is a git repo of cheat sheets in plain text, to read in the terminal. It is a generic tool: it works on any Linux with zsh or bash and needs only `cat`, `awk` and `less` (and kitty, if there is one). The sheets are in four folders, one per kind (`keys/`, `ref/`, `conv/`, `rules/`), and every sheet becomes an alias of the same name that prints it:
 
 ```
@@ -161,7 +167,7 @@ Every line of a sheet must be true **on this machine**. Never write from memory 
 
 ## 6. New topic, step by step
 
-Start every new sheet from the template of its kind in `localDev/` (`template.keys`, `template.ref`, `template.conv`, `template.Rules`): the same templates people use without an agent (`localDev/README.md`). The template gives the layout; `convRules.md` decides everything else. Watch for these:
+Start every new sheet from the template of its kind: the user's own in `local/templates/<kind>` (`local/templates/ref` …) if it exists, for a personal sheet; otherwise the repo's in `localDev/` (`template.keys`, `template.ref`, `template.conv`, `template.Rules`). A sheet for the repo always starts from `localDev/`: the same templates people use without an agent (`localDev/README.md`). The template gives the layout; `convRules.md` decides everything else. Watch for these:
 
 - **The templates are skeletons.** `template.Rules` has 3 sections; a real `Rules` has as many as the topic needs (usually 6 to 8), with `1. How it works` first and `More` last. Expand it, do not only fill the gaps. A short sheet gets the rows its topic needs, in groups, up to the line limit.
 - **No placeholder stays.** Replace `TOPIC`, `topic`, `other…` and every `<…>`. In the link lines keep only sheets that exist; `check.py` reports a link to `topicRules` or `otherref` in a real sheet.
@@ -210,4 +216,6 @@ The root holds only these: the sheets are in `keys/`, `ref/`, `conv/`, `rules/` 
 | `keys/`, `ref/`, `conv/`, `rules/` | the sheets, one folder per kind (`rules/` holds the `Rules` sheets) |
 | `.gitignore` | keeps `local/` and `backup/` out of the repo |
 | `backup/` | copies of the rc from before install.sh and uninstall.sh changed it, outside git |
+| `local/AGENTS.md` | the user's own instructions for agents, if they wrote them: followed in place of this file, apart from the three rules at its top. Outside git, with `local/` |
+| `local/templates/<kind>` | the user's own templates (`ref`, `Rules`, `keys`, `conv`), if they made them: the start of their personal sheets. `check.py` checks them with the rules in use. Outside git, with `local/` |
 | `local/` | the personal sheets and `local/refs` (§4), outside git |
