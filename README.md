@@ -100,7 +100,18 @@ rm -rf ~/.convTools          # deletes the sheets, and the backups inside it
 
 Put them in `~/.convTools/local/`, which git ignores: they become aliases like the others, a sheet there takes precedence over a repo sheet with the same name, and `git pull` never touches them. Rows in `local/refs` are added to the catalog.
 
-To write a sheet by hand, start from the templates in [`localDev/`](localDev): one per kind, with the steps in its README. Your own format rules go in `local/convRules.md`, which git ignores: on your machine it replaces `convRules.md`. Your own `local/check.py`, a copy of `check.py`, runs in place of the repo's.
+To write a sheet by hand, start from the templates in [`localDev/`](localDev): one per kind, with the steps in its README.
+
+`local/` can also hold your own version of the files around the sheets. On your machine each one takes the place of the repo's, and deleting it brings the repo's back:
+
+| In `local/` | Takes the place of |
+|---|---|
+| `convRules.md` | the format rules |
+| `check.py` | the check (`check.py --repo` runs the repo's) |
+| `AGENTS.md` | the instructions for agents |
+| `templates/ref`, `templates/Rules`, `templates/keys`, `templates/conv` | the templates in `localDev/`, for your own sheets |
+
+The framework stays the same: the aliases (`convtools.zsh`, `convtools.bash`), the catalog (`catalog.awk`) and the install scripts. To change those, fork the repo. The details are in [`localDev/README.md`](localDev/README.md).
 
 ## Contributing
 
