@@ -41,5 +41,6 @@ SYNOPSIS
   db        │            conv  │ databases: SQL, psql, backups
   cron      │            conv  │ cron, systemd timers
   regex     │            conv  │ patterns in grep, sed, bash
+  posix     │            conv  │ character classes: [[:alnum:]] and more
   ──────────┴──────────────────┴─────────────────────────────────────────
   → knowledge (conv) on these and other topics:  refs conv

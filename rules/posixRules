@@ -1,0 +1,137 @@
+POSIX · everything
+Knowledge: posixconv | See also: regexRules
+
+1. How it works
+═══════════════
+
+  A bracket [ ] matches ONE character. Inside it, [:name:] is a class:
+
+    [ [:digit:] _ - ]      one character: a digit, _ or -
+      └─ class  └─ plain characters
+
+┌─────────────────────┬─────────────────────────────────────────────────┐
+│ Term                │ What it is                                      │
+├─────────────────────┼─────────────────────────────────────────────────┤
+│ bracket expression  │ [ ... ]: one character from the list inside     │
+│ character class     │ [:name:], a named group: only inside a bracket  │
+│ negation            │ [^ ... ]: one character NOT in the list         │
+│ locale              │ LANG, LC_ALL: decides what counts as a letter   │
+│ BRE / ERE           │ basic (grep, sed) / extended (grep -E,          │
+│                     │ sed -E): the classes work the same in both      │
+└─────────────────────┴─────────────────────────────────────────────────┘
+
+  POSIX is the standard that most Unix tools follow, so the same class
+  works in grep, sed, awk, tr, bash and find.
+
+2. The classes
+══════════════
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Class            │ Matches (the ASCII part, as in LC_ALL=C)           │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ [:alnum:]        │ letters and digits: [A-Za-z0-9]                    │
+│ [:alpha:]        │ letters: [A-Za-z]                                  │
+│ [:digit:]        │ digits: [0-9]                                      │
+│ [:xdigit:]       │ hex digits: [0-9A-Fa-f]                            │
+│ [:lower:]        │ small letters: [a-z]                               │
+│ [:upper:]        │ capital letters: [A-Z]                             │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ [:space:]        │ space, \t \n \v \f \r                              │
+│ [:blank:]        │ only space and \t: the spaces inside a line        │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ [:punct:]        │ printable, not a letter, a digit or a space:       │
+│                  │ ! " # $ % & ' ( ) * + , - . / : ; < = > ? @        │
+│                  │ [ \ ] ^ _ ` { | } ~                                │
+│ [:cntrl:]        │ control characters: \0 to \x1f, and DEL            │
+│ [:print:]        │ printable: [:graph:] and the space                 │
+│ [:graph:]        │ printable, without the space: alnum + punct        │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  Exactly these 12 names. Another name is an error:
+  grep: Invalid character class name
+
+3. Where they work
+══════════════════
+
+┌──────────────────────┬────────────────────────────────────────────────┐
+│ Tool                 │ How                                            │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ grep, grep -E        │ grep -E '^[[:digit:]]+$' f                     │
+│ sed, sed -E          │ sed 's/[[:space:]]*$//' f   (trailing spaces)  │
+│ awk (gawk, mawk)     │ awk '/^[[:upper:]]/ {print $1}' f              │
+│ tr                   │ without the outer [ ]:                         │
+│                      │ tr '[:lower:]' '[:upper:]'                     │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ bash [[ =~ ]]        │ [[ $v =~ ^[[:digit:]]+$ ]], no quotes          │
+│ bash glob, case      │ ls [[:digit:]]*   case $c in [[:alpha:]])      │
+│ find -name           │ find . -name '[[:upper:]]*'   (quoted)         │
+├──────────────────────┼────────────────────────────────────────────────┤
+│ grep -P (PCRE)       │ yes, next to \d \w \s                          │
+│ vim / nvim           │ /[[:alpha:]]\+                                 │
+│ Python re, JavaScript│ NO: there [[:digit:]] is not a class.          │
+│                      │ Write \d, \w, \s                               │
+└──────────────────────┴────────────────────────────────────────────────┘
+
+4. Examples
+═══════════
+
+  grep -E '^[[:upper:]][[:alnum:]_]*$' f       a name, capital first
+  grep -Ec '^[[:space:]]*$' f                  how many empty lines
+  grep -Eo '[[:xdigit:]]{40}' f                git commit hashes
+  sed -E 's/[[:blank:]]+/ /g' f                many spaces into one
+  sed -E 's/[^[:alnum:]_-]//g' <<< "$name"     keep safe characters
+  tr -d '[:cntrl:]' < f                        delete control characters
+  tr -s '[:space:]' '\n' < f                   one word per line
+  [[ $port =~ ^[[:digit:]]{1,5}$ ]] && echo ok   a check in bash
+
+5. Locale
+═════════
+
+  The locale decides what a letter is. In a UTF-8 locale [[:alpha:]]
+  also matches é, ü, α, ж; in LC_ALL=C only the ASCII letters.
+
+  printf 'é\n' | grep -c '[[:alpha:]]'           1  (en_US.UTF-8)
+  printf 'é\n' | LC_ALL=C grep -c '[[:alpha:]]'  0
+
+  In scripts that must give the same result on every machine (logs,
+  CI), set the locale:  LC_ALL=C grep …   Check yours with: locale
+
+6. Common mistakes
+══════════════════
+
+┌───────────────────────────┬───────────────────────────────────────────┐
+│ Mistake                   │ What happens / what to write              │
+├───────────────────────────┼───────────────────────────────────────────┤
+│ grep '[:digit:]'          │ error: character class syntax is          │
+│                           │ [[:space:]], not [:space:]                │
+│                           │ Write [[:digit:]]                         │
+│ [[:digits:]]              │ Invalid character class name: only the 12 │
+│ grep -E '\d'              │ no error, but \d matches the letter d!    │
+│                           │ Write [[:digit:]] (or grep -P '\d')       │
+├───────────────────────────┼───────────────────────────────────────────┤
+│ [[ $v =~ "[[:digit:]]" ]] │ bash: with quotes it is plain text, so    │
+│                           │ it matches only that text. No quotes      │
+│ ls '[[:digit:]]*'         │ quoted: a file with exactly that name.    │
+│                           │ Without quotes: the glob                  │
+│ find . -name [[:digit:]]* │ unquoted: the shell expands it first.     │
+│                           │ Quote it for find                         │
+├───────────────────────────┼───────────────────────────────────────────┤
+│ [[:alnum:]-_]             │ error: Invalid range end. The - makes a   │
+│                           │ range: put it last, [[:alnum:]_-]         │
+│ [A-Za-z] in Greek text    │ misses é, α: use [[:alpha:]]              │
+└───────────────────────────┴───────────────────────────────────────────┘
+
+7. The rare ones: [= =] and [. .]
+═════════════════════════════════
+
+  [[=e=]]    an equivalence class: e and its forms in the locale (e é è)
+  [[.-.]]    a collating symbol: one character as an element (here -)
+
+  echo 'e é è x' | grep -o '[[=e=]]'      e, é, è
+
+8. More
+═══════
+
+  man 7 regex | man grep | man tr | man bash (Pattern Matching)
+  pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap09.html
+  regular-expressions.info/posixbrackets.html

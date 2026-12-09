@@ -1,5 +1,5 @@
 REGEX · everything
-Knowledge: regexconv | See also: bashRules
+Knowledge: regexconv | See also: bashRules, posixRules
 
 1. Basics
 ═════════
@@ -51,6 +51,9 @@ Knowledge: regexconv | See also: bashRules
 │ \b           │ \b (GNU)     │ word boundary: \bcat\b not in category  │
 │              │ [[:upper:]]  │ a capital letter                        │
 └──────────────┴──────────────┴─────────────────────────────────────────┘
+
+  The POSIX ones work in grep, grep -E, sed, awk, tr, bash and globs.
+  All 12, where they work, the mistakes:  posixconv | posixRules
 
 4. Groups
 ═════════

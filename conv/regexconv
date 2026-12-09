@@ -1,6 +1,6 @@
 REGEX · what to know
 
-  Everything: regexRules | See also: bashref
+  Everything: regexRules | See also: bashref, posixconv
   Patterns for text: grep, sed, awk, logs, validation.
 
 ┌──────────────────┬────────────────────────────────────────────────────┐
@@ -24,4 +24,6 @@ REGEX · what to know
   sed -E 's/v([0-9]+)/version \1/' f        replace, with a group
   [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]   a check in bash
 
+  POSIX classes [[:digit:]] [[:alpha:]] [[:space:]] work in grep -E, sed,
+  awk, tr and bash. All of them:  posixconv | posixRules
   Always -E (grep, sed) and single quotes.  Try it:  regex101.com

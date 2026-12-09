@@ -1,0 +1,32 @@
+POSIX · what to know
+
+  Everything: posixRules | See also: regexconv
+  Named groups of characters, [[:name:]]: grep, sed, awk, tr, bash and
+  globs know them, and they follow the locale (é and α are letters too).
+
+┌──────────────────┬────────────────────────────────────────────────────┐
+│ Class            │ Matches                                            │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ [:alnum:]        │ a letter or a digit: [A-Za-z0-9]                   │
+│ [:alpha:]        │ a letter: [A-Za-z]                                 │
+│ [:digit:]        │ a digit: [0-9]                                     │
+│ [:xdigit:]       │ a hex digit: [0-9A-Fa-f]                           │
+│ [:lower:]        │ a small letter: [a-z]                              │
+│ [:upper:]        │ a capital letter: [A-Z]                            │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ [:space:]        │ space, tab, new line, \r \v \f                     │
+│ [:blank:]        │ only space and tab                                 │
+│ [:punct:]        │ punctuation: ! " # , . : ; - _ / @ and the rest    │
+│ [:cntrl:]        │ control characters: \0 to \x1f, DEL                │
+│ [:print:]        │ anything printable, space included                 │
+│ [:graph:]        │ anything printable, space not included             │
+├──────────────────┼────────────────────────────────────────────────────┤
+│ [[:digit:]]      │ the class goes INSIDE a bracket: [ [:digit:] ]     │
+│ [^[:space:]]     │ anything but whitespace                            │
+│ [[:alnum:]_-]    │ with other characters: a letter, a digit, _ or -   │
+└──────────────────┴────────────────────────────────────────────────────┘
+
+  grep -E '^[[:upper:]][[:alnum:]_]*$' f    a name with a capital first
+  tr -d '[:space:]' < f                     tr: without the outer [ ]
+  grep: "character class syntax is [[:space:]]": a pair of [ ] is missing
+  \d \w \s are not POSIX: in grep -E and sed -E write [[:digit:]]
